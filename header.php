@@ -885,7 +885,7 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
 </script>
 <?php wp_body_open(); ?>
 <header class="nk-header">
-  <a class="nk-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="Ndaki Pharmacy logo"><span>Ndaki <em>Pharmacy</em></span></a>
+  <a class="nk-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="Ndaki Pharmacy logo"><span>Ndaki <em>Pharmacy</em><small>Care Beyond Medicine</small></span></a>
   <nav class="nk-nav" aria-label="Primary"><?php foreach ( nk_links() as $t => $l ) echo '<a class="' . ( 'Contact' === $t ? 'nk-btn' : '' ) . '" href="' . $l[0] . '">' . $t . '</a>'; ?></nav>
   <div class="nk-s"><form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
     <input type="search" name="s" placeholder="Search medicines, health products..." aria-label="Search products"><input type="hidden" name="post_type" value="product">

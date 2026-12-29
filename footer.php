@@ -1,5 +1,5 @@
 <footer class="nk-footer">
-  <div><h2>Ndaki Pharmacy</h2><p>Your health, our priority.</p></div>
+  <div><h2>Ndaki Pharmacy</h2><p>Care Beyond Medicine</p></div>
   <div><h3>Quick links</h3><?php foreach ( nk_links() as $t => $l ) echo '<a href="' . $l[0] . '">' . $t . '</a>'; ?></div>
   <div><h3>Contact us</h3>
     <a href="tel:<?php echo str_replace( ' ', '', nk_info( 'phone' ) ); ?>"><i class="fa-solid fa-phone"></i> <?php echo nk_info( 'phone' ); ?></a>

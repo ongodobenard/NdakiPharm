@@ -20,9 +20,9 @@ function nk_tiles( $rows ) {
     foreach ( $rows as $r ) echo '<div class="nk-tile"><i class="fa-solid fa-' . $r[0] . '"></i><h3>' . $r[1] . '</h3><p>' . $r[2] . '</p></div>';
 }
 $slides = array(
-    array( 'homehero_bg.webp', 'Your health, our priority', 'Quality medicines and professional care.', 'Pharmacy shelves with medicines' ),
-    array( 'jamieson_hero.webp', 'Vitamins and supplements', 'Support your everyday wellbeing.', 'Jamieson supplements' ),
-    array( 'skincare_hero.webp', 'Skincare you can trust', 'Gentle cleansers for every skin type.', 'Facial cleansers for skincare' ),
+    array( 'homehero_bg.webp', 'Your health, our priority', 'Genuine medicines and friendly professional advice for you and your family. Order online or send us your prescription, and we will help you get what you need.', 'Pharmacy shelves with medicines' ),
+    array( 'jamieson_hero.webp', 'Vitamins and supplements', 'Explore vitamins, minerals and supplements for children and adults. Ask our team which option suits your daily routine before you buy.', 'Jamieson supplements' ),
+    array( 'skincare_hero.webp', 'Skincare you can trust', 'Discover cleansers, creams and lotions from brands you know. Whether your skin is dry, oily or sensitive, we can help you choose with confidence.', 'Facial cleansers for skincare' ),
 );
 ?>
 <main class="nk" id="main">
@@ -44,10 +44,10 @@ $slides = array(
 <section><h2>Our services</h2><p class="nk-sub">Healthcare for you and your family.</p><div class="nk-grid">
 <?php nk_tiles( array( array( 'pills', 'Pharmacy services', 'A wide range of quality medicines.' ), array( 'user-doctor', 'Health consultation', 'Advice from qualified professionals.' ), array( 'house-medical', 'Home delivery', 'Medicines delivered safely.' ), array( 'headset', 'Customer support', 'We are here to help you.' ) ) ); ?>
 </div></section>
-<section><h2>Featured products</h2><div class="nk-grid"><?php
+<section><h2 class="nk-left">Featured products</h2><div class="nk-grid"><?php
 $f = function_exists( 'wc_get_featured_product_ids' ) ? wc_get_featured_product_ids() : array();
 nk_products( array( 'posts_per_page' => 8 ) + ( $f ? array( 'post__in' => $f ) : array() ) ); ?></div></section>
-<section><h2>Trending products</h2><div class="nk-grid"><?php nk_products( array( 'posts_per_page' => 4, 'meta_key' => 'total_sales', 'orderby' => 'meta_value_num' ) ); ?></div></section>
+<section><h2 class="nk-left">Trending products</h2><div class="nk-grid"><?php nk_products( array( 'posts_per_page' => 4, 'meta_key' => 'total_sales', 'orderby' => 'meta_value_num' ) ); ?></div></section>
 <section class="nk-about"><img src="<?php echo nk_img( 'pharmacare_healthcare_banner.webp' ); ?>" alt="Pharmacist at Ndaki Pharmacy" loading="lazy">
   <div><h2>About Ndaki Pharmacy</h2><p>Ndaki Pharmacy is a pharmacy in Nairobi providing quality medicines, professional healthcare advice and reliable delivery.</p><a class="nk-btn" href="<?php echo nk_url( 'about-us' ); ?>">Learn more</a></div></section>
 <section><h2>Why choose us</h2><div class="nk-grid">
