@@ -9,7 +9,7 @@ global $wp_query, $wpdb;
 $sh_wa   = preg_replace( '/\D+/', '', (string) get_option( 'travotech_wa', get_option( 'trovatech_wa', '254720737151' ) ) );
 $sh_page = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'shop' ) : 0;
 $sh_shop = $sh_page > 0 ? get_permalink( $sh_page ) : home_url( '/shop/' );
-$sh_hero = get_template_directory_uri() . '/assets/js/images/shopbg.png';
+$sh_hero = get_template_directory_uri() . '/assets/js/images/shophero_bg.webp';
 
 /* Page title + intro (good for SEO) */
 $sh_term  = is_product_category() ? get_queried_object() : null;
@@ -416,11 +416,11 @@ if ( is_wp_error( $sh_cats ) ) { $sh_cats = array(); }
 <main class="sh" id="main">
 
     <section class="sh-hero" aria-labelledby="sh-h1">
-        <img src="<?php echo esc_url( $sh_hero ); ?>" alt="Laboratory and hospital equipment on sale at Ndaki Pharmacy" width="1600" height="400" fetchpriority="high" decoding="async">
+        <img src="<?php echo esc_url( $sh_hero ); ?>" alt="Medicines and health products at Ndaki Pharmacy" width="1600" height="400" fetchpriority="high" decoding="async">
         <div class="sh-hero-in">
             <div class="sh-hero-box">
-                <h1 id="sh-h1"><?php echo esc_html( $sh_title ); ?></h1>
-                <p><?php echo esc_html( $sh_intro ); ?></p>
+                <h1 id="sh-h1"><?php echo esc_html( woocommerce_page_title( false ) ); ?></h1>
+                <p>Order medicines, vitamins and skincare from Ndaki Pharmacy.</p>
             </div>
         </div>
     </section>

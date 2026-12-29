@@ -921,67 +921,7 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
     <a href="https://wa.me/<?php echo nk_info( 'wa' ); ?>"><i class="fa-brands fa-whatsapp"></i>WhatsApp us<i class="fa-solid fa-chevron-right"></i></a>
     <a href="tel:<?php echo str_replace( ' ', '', nk_info( 'phone' ) ); ?>"><i class="fa-solid fa-phone"></i>Call us<i class="fa-solid fa-chevron-right"></i></a></div>
 </div>
-<script>
-/* cv-ajax-atc-v1: add to cart in the background, no reload, no scroll */
-(function(){
-    var SEL='.sh-atc,.hp-atc,#sp-main-atc,.travotech-rel-atc';
-    var timer=null;
-    function toast(name){
-        var t=document.getElementById('travotech-toast');if(!t)return;
-        var n=document.getElementById('cv-toast-name');if(n)n.textContent=name||'';
-        var bar=document.getElementById('cv-toast-bar');
-        if(bar){bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';}
-        t.classList.add('cv-show');
-        if(timer)clearTimeout(timer);
-        timer=setTimeout(function(){t.classList.remove('cv-show');},5000);
-    }
-    function swapCart(html){
-        try{
-            var doc=new DOMParser().parseFromString(html,'text/html');
-            var fresh=doc.querySelector('.th-cartwrap'),cur=document.querySelector('.th-cartwrap');
-            if(!fresh||!cur)return false;
-            cur.innerHTML=fresh.innerHTML;
-            return true;
-        }catch(e){return false;}
-    }
-    document.addEventListener('click',function(e){
-        var btn=e.target.closest?e.target.closest(SEL):null;
-        if(!btn)return;
-        e.preventDefault();e.stopImmediatePropagation();
-        if(btn.getAttribute('data-busy'))return;
-        var pid=btn.getAttribute('data-pid');if(!pid)return;
-        var qi=document.getElementById('sp-qty-input');
-        var qty=(btn.id==='sp-main-atc'&&qi)?Math.max(1,parseInt(qi.value,10)||1):1;
-        var name=btn.getAttribute('data-name')||'Product';
-        var u=new URL(window.location.href);
-        ['add-to-cart','added-to-cart','quantity','cv_added_name'].forEach(function(k){u.searchParams.delete(k);});
-        u.hash='';
-        u.searchParams.set('add-to-cart',pid);
-        u.searchParams.set('quantity',qty);
-        var tx=btn.querySelector('.t'),old=tx?tx.textContent:'';
-        btn.setAttribute('data-busy','1');
-        btn.classList.add('cv-loading');
-        if(btn.id==='sp-main-atc')btn.classList.add('atc-loading');
-        if(tx)tx.textContent='Adding...';
-        function done(){
-            btn.removeAttribute('data-busy');
-            btn.classList.remove('cv-loading','atc-loading');
-        }
-        fetch(u.toString(),{credentials:'same-origin',headers:{'X-Requested-With':'XMLHttpRequest'}})
-        .then(function(r){if(!r.ok)throw new Error('http');return r.text();})
-        .then(function(html){
-            if(!swapCart(html))throw new Error('nocart');
-            done();
-            if(tx){tx.textContent='Added';setTimeout(function(){tx.textContent=old;},1400);}
-            toast(name);
-        })
-        .catch(function(){
-            done();if(tx)tx.textContent=old;
-            window.location.href=u.toString();
-        });
-    },true);
-})();
-</script>
+
 <script>
 (function(){
     var li=document.querySelector('.th-has-dd'),side=document.getElementById('thSide'),nav=document.querySelector('.th-nav-in');

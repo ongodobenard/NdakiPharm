@@ -232,3 +232,27 @@ html body main.nk .nk-slide .nk-copy h1,html body main.nk .nk-slide .nk-copy h2{
 html body main.nk .nk-slide .nk-copy p{font-size:.84rem}
 html body main.nk .nk-slide .nk-btn{height:36px;font-size:.85rem}
 }
+/* nk-fix-9: popup and shop page */
+.nk-toast{position:fixed;right:20px;bottom:90px;z-index:100002;width:min(340px,calc(100vw - 24px));background:#082a6b;color:#fff;border-radius:12px;padding:14px 16px 18px;overflow:hidden;box-shadow:0 14px 34px rgba(8,42,107,.35);visibility:hidden;opacity:0;transform:translateY(16px);transition:.3s}
+.nk-toast.on{visibility:visible;opacity:1;transform:none}
+.nk-toast i{color:#6fe083}
+html body .nk-toast p{margin:4px 30px 10px 0;font-size:.85rem;color:#fff}
+.nk-toast a{display:inline-block;margin-right:8px;padding:8px 14px;border-radius:10px;background:#24913a;color:#fff!important;font-size:.82rem;font-weight:700;text-decoration:none}
+.nk-toast a.c{background:#0a55d9}
+.nk-toast button{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}
+.nk-toast span{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#6fe083;transform-origin:left}
+.nk-toast.on span{animation:nk-count 5s linear forwards}
+@keyframes nk-count{to{transform:scaleX(0)}}
+html body #travotech-toast{display:none!important}
+:root{--th-dk:#082a6b!important;--th-g:#0a55d9!important;--th-gd:#082a6b!important;--th-lt:#eef5ff!important}
+html body .sh-atc{border-radius:10px!important}
+html body main.sh#main section.sh-hero.sh-hero{background:#eef5ff}
+html body main.sh#main section.sh-hero>img{object-position:right center}
+html body main.sh#main section.sh-hero .sh-hero-box{background:rgba(255,255,255,.9);border-left:5px solid #24913a;max-width:480px}
+html body main.sh#main section.sh-hero .sh-hero-box h1,html body main.sh#main section.sh-hero .sh-hero-box p{color:#082a6b!important;text-shadow:none!important}
+@media(max-width:600px){
+.nk-toast{left:12px;right:12px;width:auto;bottom:76px}
+html body main.sh#main section.sh-hero .sh-hero-box{max-width:72%;padding:10px 12px}
+html body main.sh#main section.sh-hero .sh-hero-box h1{font-size:1.25rem!important}
+html body main.sh#main section.sh-hero .sh-hero-box p{font-size:.8rem!important}
+}

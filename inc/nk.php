@@ -24,3 +24,12 @@ add_action( 'wp_enqueue_scripts', function () {
     wp_enqueue_script( 'nk', $u . '/assets/js/nk.js', array(), '1.0', true );
     if ( function_exists( 'WC' ) ) { wp_enqueue_script( 'wc-add-to-cart' ); wp_enqueue_script( 'wc-cart-fragments' ); }
 }, 30 );
+
+add_action( 'wp_enqueue_scripts', function () {
+    if ( ! class_exists( 'WC_AJAX' ) ) return;
+    wp_localize_script( 'nk', 'NK', array(
+        'add' => WC_AJAX::get_endpoint( 'add_to_cart' ),
+        'cart' => wc_get_cart_url(),
+        'checkout' => wc_get_checkout_url(),
+    ) );
+}, 31 );
