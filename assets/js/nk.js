@@ -101,3 +101,15 @@
     else row.scrollBy({left:step,behavior:'smooth'});
   },3000);
 })();
+/* nk-price-bar: green fill and value at the tip */
+(function(){
+  var r=document.querySelector('.nk-track input'),o=document.querySelector('.nk-track output');
+  if(!r||!o)return;
+  function paint(){
+    var p=(r.value-r.min)/((r.max-r.min)||1),w=o.offsetWidth;
+    r.style.setProperty('--p',(p*100)+'%');
+    o.textContent='KSh '+(+r.value).toLocaleString('en-KE');
+    o.style.left='calc('+(p*100)+'% - '+(p*w)+'px)';
+  }
+  r.addEventListener('input',paint);window.addEventListener('resize',paint);paint();
+})();

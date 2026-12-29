@@ -3,11 +3,14 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 
 function nk_cat_icon( $name ) {
-    $map = array( 'pain' => 'pills', 'fever|flu|cold|cough' => 'temperature-half', 'vitamin|supplement' => 'capsules', 'heart|pressure' => 'heart-pulse',
-        'baby|child' => 'baby', 'skin|beauty|personal|cosmetic' => 'pump-soap', 'first aid' => 'kit-medical', 'diabet' => 'droplet',
-        'women|fertil' => 'venus', 'men' => 'mars', 'device|equipment' => 'stethoscope', 'oral|dental' => 'tooth', 'eye' => 'eye' );
+    $map = array( 'prescription' => 'file-prescription', 'mother|maternity|pregnan' => 'person-breastfeeding', 'infant|baby|formula' => 'baby-carriage',
+        'beauty|personal|cosmetic' => 'spa', 'skin' => 'hand-sparkles', 'hair' => 'spray-can-sparkles', 'diabet|weight' => 'weight-scale',
+        'lubricant|an(a)?esthe' => 'syringe', 'device|equipment' => 'stethoscope', 'ortho|physio' => 'bone', 'reproduct|sexual|fertil' => 'venus-mars',
+        'vitamin|supplement' => 'capsules', 'pain' => 'tablets', 'cold|flu|cough|fever' => 'head-side-cough', 'respirat|asthma' => 'lungs',
+        'heart|pressure|cardi' => 'heart-circle-check', 'digest|stomach|gastro' => 'bacteria', 'first aid|wound' => 'kit-medical',
+        'oral|dental' => 'tooth', 'eye' => 'eye', 'allerg|infect' => 'virus-slash', 'wom[ae]n' => 'venus', 'general|health' => 'heart-pulse' );
     foreach ( $map as $k => $icon ) if ( preg_match( '/\b(' . $k . ')/i', $name ) ) return $icon;
-    return 'prescription-bottle-medical';
+    return 'hand-holding-medical';
 }
 $shop = nk_shop();
 $cats = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true ) );
@@ -38,7 +41,7 @@ $max = isset( $_GET['max_price'] ) && '' !== $_GET['max_price'] ? absint( $_GET[
   <label class="nk-f-cat">Category<select name="product_cat"><option value="" data-url="<?php echo $shop; ?>">All categories</option>
     <?php foreach ( $cats as $c ) echo '<option data-url="' . esc_url( get_term_link( $c ) ) . '" value="' . esc_attr( $c->slug ) . '"' . selected( $current, $c->slug, false ) . '>' . esc_html( $c->name ) . '</option>'; ?></select></label>
   <?php global $wpdb; $top = (float) $wpdb->get_var( "SELECT MAX(max_price) FROM {$wpdb->prefix}wc_product_meta_lookup" ); $top = $top > 0 ? (int) ceil( $top / 500 ) * 500 : 10000; $val = '' === $max ? $top : min( $max, $top ); ?>
-  <label class="nk-range"><span>Price: KSh 0 to <b>KSh <?php echo number_format( $val ); ?></b></span><input type="range" name="max_price" min="0" max="<?php echo $top; ?>" step="50" value="<?php echo $val; ?>"></label>
+  <label class="nk-range"><span>Price: KSh 0 to <b>KSh <?php echo number_format( $val ); ?></b></span><span class="nk-track"><input type="range" name="max_price" min="0" max="<?php echo $top; ?>" step="50" value="<?php echo $val; ?>"><output>KSh <?php echo number_format( $val ); ?></output></span></label>
   <input type="hidden" name="post_type" value="product">
   <button class="nk-btn" type="submit"><i class="fa-solid fa-filter"></i> Filter</button>
 </form>

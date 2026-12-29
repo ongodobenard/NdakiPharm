@@ -21,7 +21,7 @@ add_filter( 'woocommerce_add_to_cart_fragments', function ( $f ) { $f['b.nk-coun
 add_action( 'wp_enqueue_scripts', function () {
     $u = get_template_directory_uri();
     wp_enqueue_style( 'nk', $u . '/assets/css/nk.css', array(), filemtime( get_template_directory() . '/assets/css/nk.css' ) );
-    wp_enqueue_script( 'nk', $u . '/assets/js/nk.js', array(), '1.0', true );
+    wp_enqueue_script( 'nk', $u . '/assets/js/nk.js', array(), filemtime( get_template_directory() . '/assets/js/nk.js' ), true );
     if ( function_exists( 'WC' ) ) { wp_enqueue_script( 'wc-add-to-cart' ); wp_enqueue_script( 'wc-cart-fragments' ); }
 }, 30 );
 
