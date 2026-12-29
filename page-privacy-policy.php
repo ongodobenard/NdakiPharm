@@ -17,7 +17,7 @@ wp_enqueue_style( 'dashicons' );
 
 /* ── Banner ──────────────────────────────────────── */
 .privacy-policy-page .pp-banner {
-  background: #22adb0;
+  background: #0a55d9;
   color: #fff;
   padding: 64px 0 52px;
   text-align: center;
@@ -98,7 +98,7 @@ wp_enqueue_style( 'dashicons' );
 }
 .privacy-policy-page .policy-inner h2:first-of-type { margin-top: 0; }
 .privacy-policy-page .policy-inner p {
-  color: #22adb0;
+  color: #0a55d9;
   font-size: .88rem;
   line-height: 1.85;
   margin-bottom: 14px;
@@ -109,7 +109,7 @@ wp_enqueue_style( 'dashicons' );
   color: #103837;
   font-weight: 600;
   background: #eefcfc;
-  border-left: 4px solid #22adb0;
+  border-left: 4px solid #0a55d9;
   padding: 16px 20px;
   border-radius: 0 10px 10px 0;
   margin-bottom: 28px;
@@ -122,11 +122,11 @@ wp_enqueue_style( 'dashicons' );
   display: block;
 }
 .privacy-policy-page .policy-inner a {
-  color: #22adb0;
+  color: #0a55d9;
   text-decoration: underline;
   font-weight: 700;
 }
-.privacy-policy-page .policy-inner a:hover { color: #22adb0; }
+.privacy-policy-page .policy-inner a:hover { color: #0a55d9; }
 
 /* ── Contact box ─────────────────────────────────── */
 .privacy-policy-page .policy-inner .pp-contact-box {
@@ -143,13 +143,13 @@ wp_enqueue_style( 'dashicons' );
   gap: 10px;
   margin-bottom: 10px;
   font-size: .88rem;
-  color: #22adb0;
+  color: #0a55d9;
   font-weight: 500;
   min-width: 0; /* allow flex children to shrink */
 }
 .privacy-policy-page .policy-inner .pp-contact-box .pp-contact-row:last-child { margin-bottom: 0; }
 .privacy-policy-page .policy-inner .pp-contact-box .pp-contact-row .dashicons {
-  color: #22adb0;
+  color: #0a55d9;
   font-size: 18px;
   width: 18px;
   height: 18px;
@@ -162,7 +162,7 @@ wp_enqueue_style( 'dashicons' );
   min-width: 0;
 }
 .privacy-policy-page .policy-inner .pp-contact-box .pp-contact-row a {
-  color: #22adb0;
+  color: #0a55d9;
   font-weight: 700;
   text-decoration: none;
   word-break: break-all;
@@ -170,7 +170,7 @@ wp_enqueue_style( 'dashicons' );
   min-width: 0;
 }
 .privacy-policy-page .policy-inner .pp-contact-box .pp-contact-row a:hover {
-  color: #22adb0;
+  color: #0a55d9;
   text-decoration: underline;
 }
 

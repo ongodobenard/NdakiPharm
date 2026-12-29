@@ -4,14 +4,14 @@
 
   /* styles for the dropdown */
   var st=document.createElement('style');
-  st.textContent='.th-search{position:relative}.ls-box{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1.5px solid #d7f0f0;border-radius:10px;box-shadow:0 14px 36px rgba(9,60,60,.22);z-index:99999;overflow:hidden;display:none;font-family:var(--th-fb,Inter,sans-serif);color:#183332}'
+  st.textContent='.th-search{position:relative}.ls-box{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1.5px solid #d5e4fb;border-radius:10px;box-shadow:0 14px 36px rgba(9,60,60,.22);z-index:99999;overflow:hidden;display:none;font-family:var(--th-fb,Inter,sans-serif);color:#183332}'
    +'.ls-box.on{display:block}.ls-list{max-height:min(420px,60vh);overflow-y:auto}'
-   +'.ls-item{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid #edf8f8;text-decoration:none;color:inherit}.ls-item:hover,.ls-item.hl{background:#e4fafa}'
-   +'.ls-item img,.ls-ph{width:44px;height:44px;object-fit:contain;background:#f1fafa;border-radius:6px;flex-shrink:0}'
-   +'.ls-name{flex:1;min-width:0;font-size:.85rem;font-weight:600;line-height:1.3;color:#093c3c}'
-   +'.ls-price{font-weight:800;font-size:.82rem;color:#22adb0;white-space:nowrap}'
+   +'.ls-item{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid #f2f7ff;text-decoration:none;color:inherit}.ls-item:hover,.ls-item.hl{background:#eef5ff}'
+   +'.ls-item img,.ls-ph{width:44px;height:44px;object-fit:contain;background:#f5f9ff;border-radius:6px;flex-shrink:0}'
+   +'.ls-name{flex:1;min-width:0;font-size:.85rem;font-weight:600;line-height:1.3;color:#082a6b}'
+   +'.ls-price{font-weight:800;font-size:.82rem;color:#0a55d9;white-space:nowrap}'
    +'.ls-msg{padding:16px;font-size:.85rem;color:#6b7280;text-align:center}'
-   +'.ls-all{display:block;padding:11px 12px;text-align:center;font:600 13px var(--th-fh,Oswald,sans-serif);letter-spacing:.04em;text-transform:uppercase;background:#093c3c;color:#fff;text-decoration:none}'
+   +'.ls-all{display:block;padding:11px 12px;text-align:center;font:600 13px var(--th-fh,Oswald,sans-serif);letter-spacing:.04em;text-transform:uppercase;background:#082a6b;color:#fff;text-decoration:none}'
    +'.ls-busy{opacity:.45;transition:opacity .15s}';
   document.head.appendChild(st);
 

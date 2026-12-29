@@ -38,8 +38,8 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 .lp-answer p{margin:0;font-size:1.08rem}
 .lp .tt-hero + .lp-wrap .lp-answer{margin-top:16px}
 .lp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:22px 0}
-.lp-card{background:#fff;border:1px solid #d7f0f0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(9,60,60,.07)}
-.lp-card img{width:100%;height:200px;object-fit:contain;background:#f1fafa;border-radius:8px}
+.lp-card{background:#fff;border:1px solid #d5e4fb;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(9,60,60,.07)}
+.lp-card img{width:100%;height:200px;object-fit:contain;background:#f5f9ff;border-radius:8px}
 .lp-card h3{font-size:.98rem;margin:0}
 .lp-card h3 a{color:var(--th-dk);text-decoration:none}
 .lp-card strong{margin-top:auto;color:var(--th-g)}
@@ -47,9 +47,9 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
 .lp-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .lp-text>p:first-child{grid-column:1/-1;font-size:1.08rem}
 .lp-text>h2{grid-column:1/-1;margin-top:20px}
-.lp-text>h2+*{grid-column:1/-1;background:#fff;border:1px solid #d7f0f0;border-radius:12px;padding:20px 24px;margin:0}
+.lp-text>h2+*{grid-column:1/-1;background:#fff;border:1px solid #d5e4fb;border-radius:12px;padding:20px 24px;margin:0}
 .lp-text ul{padding-left:40px!important}
-.lp details{background:#fff;border:1px solid #d7f0f0;border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.lp details{background:#fff;border:1px solid #d5e4fb;border-radius:10px;padding:14px 18px;margin-bottom:10px}
 .lp summary{cursor:pointer;font-weight:700;color:var(--th-dk)}
 @media(max-width:1000px){.lp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.lp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lp-card img{height:130px}.lp-card h3{font-size:.85rem}}

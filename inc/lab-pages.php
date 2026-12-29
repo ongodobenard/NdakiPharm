@@ -130,7 +130,7 @@ function th_lab_menu( $where ) {
 }
 
 add_action( 'wp_head', function () {
-    echo '<style>.th-labs{position:relative}.th-labs ul{position:absolute;top:100%;left:0;min-width:270px;margin:0;padding:6px;list-style:none;background:#fff;border-top:3px solid #e53935;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:600;visibility:hidden;opacity:0;transition:.2s}.th-labs:hover ul,.th-labs:focus-within ul{visibility:visible;opacity:1}.th-labs ul a{display:block;padding:10px 12px;color:#093c3c;text-decoration:none;font-weight:600}.th-labs ul a:hover{background:#e4fafa}</style>';
+    echo '<style>.th-labs{position:relative}.th-labs ul{position:absolute;top:100%;left:0;min-width:270px;margin:0;padding:6px;list-style:none;background:#fff;border-top:3px solid #e53935;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:600;visibility:hidden;opacity:0;transition:.2s}.th-labs:hover ul,.th-labs:focus-within ul{visibility:visible;opacity:1}.th-labs ul a{display:block;padding:10px 12px;color:#082a6b;text-decoration:none;font-weight:600}.th-labs ul a:hover{background:#eef5ff}</style>';
     if ( defined( 'WPSEO_VERSION' ) ) { return; }
     foreach ( th_lab_pages() as $slug => $p ) {
         if ( is_page( $slug ) ) { echo '<meta name="description" content="' . esc_attr( $p['desc'] ) . '">'; }

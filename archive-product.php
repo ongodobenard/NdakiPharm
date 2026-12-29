@@ -25,7 +25,7 @@ $max = isset( $_GET['max_price'] ) && '' !== $_GET['max_price'] ? absint( $_GET[
   <div>
     <span class="nk-pill">Care Beyond Medicine</span>
     <h1><?php if ( is_product_category() || is_search() && get_search_query() ) { echo esc_html( woocommerce_page_title( false ) ); } else { echo 'Quality medicines. <em>Better health.</em>'; } ?></h1>
-    <p>Shop trusted medicines and healthcare essentials.</p>
+    <p>Browse medicines, vitamins and skincare from Ndaki Pharmacy in Nairobi. Search, filter by price or category, and order what you need online.</p>
     <a class="nk-btn" href="#products">Shop now <i class="fa-solid fa-chevron-right"></i></a>
   </div>
 </section>

@@ -371,3 +371,25 @@ html body .nk-footer .nk-copyr{display:flex;flex-wrap:wrap;align-items:center;co
 html body .nk-footer .nk-copyr a{margin:0}
 html body .nk-footer .nk-credit{margin:0 0 0 auto}
 }
+/* nk-fix-15 */
+body.page-template-default .site-breadcrumb{display:none}
+html body main.nk .nk-abanner{position:relative;display:flex;align-items:center;min-height:360px;border:1px solid #d5e4fb;border-radius:14px;overflow:hidden}
+html body .nk-abanner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;margin:0}
+html body .nk-abanner>div{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:55%;padding:24px 4%;background:rgba(255,255,255,.9)}
+html body main.nk .nk-abanner h1{margin:10px 0;font-size:clamp(1.6rem,3vw,2.6rem);color:#082a6b}
+html body main.nk section.nk-story{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+html body .nk-story>div{background:#eef5ff;border-radius:14px;padding:24px}
+html body main.nk .nk-story h2{text-align:left}
+html body .nk-story>img{width:100%;height:100%;min-height:260px;object-fit:cover;object-position:4% center;border-radius:14px}
+html body main.nk section.nk-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nk-duo>div{background:#0a55d9;color:#fff;border-radius:14px;padding:22px;text-align:center}.nk-duo>div+div{background:#24913a}.nk-duo i{font-size:2rem}
+html body main.nk .nk-duo h2,html body main.nk .nk-duo p{color:#fff}
+@media(max-width:900px){html body main.nk section.nk-story,html body main.nk section.nk-duo{grid-template-columns:1fr}}
+@media(max-width:600px){
+html body main.nk .nk-abanner{min-height:270px}
+html body .nk-abanner>div{width:78%;padding:16px}
+html body main.nk .nk-shead{min-height:330px}
+html body main.nk section.nk-matters{flex-direction:column;justify-content:center;text-align:center;min-height:250px;padding:24px 18px;background:linear-gradient(rgba(13,92,51,.86),rgba(13,92,51,.86)),url("../js/images/shophero_bg.webp") center/cover}
+html body main.nk section.nk-matters>div{flex:none;min-width:0}
+html body main.nk section.nk-matters h2{text-align:center}
+}
