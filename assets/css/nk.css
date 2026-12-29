@@ -256,3 +256,46 @@ html body main.sh#main section.sh-hero .sh-hero-box{max-width:72%;padding:10px 1
 html body main.sh#main section.sh-hero .sh-hero-box h1{font-size:1.25rem!important}
 html body main.sh#main section.sh-hero .sh-hero-box p{font-size:.8rem!important}
 }
+/* nk-shop */
+html body main.nk .nk-shead{position:relative;display:flex;align-items:center;min-height:340px;border-radius:14px;overflow:hidden;background:#eef5ff}
+html body .nk-shead>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;margin:0}
+html body .nk-shead>div{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:56%;padding:24px 4%;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.92) 65%,rgba(255,255,255,0) 100%)}
+.nk-pill{background:#24913a;color:#fff;border-radius:30px;padding:5px 14px;font-size:.8rem;font-weight:700}
+html body main.nk .nk-shead h1{margin:10px 0;font-size:clamp(1.5rem,3.2vw,2.8rem);line-height:1.1;color:#082a6b}
+.nk-shead h1 em{display:block;font-style:normal;color:#24913a}
+html body .nk-cats{display:flex;overflow-x:auto;background:#fff;border:1px solid #d5e4fb;border-radius:12px;padding:10px 4px;margin-bottom:18px}
+html body .nk-cats a{flex:1 0 110px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;text-align:center;font-size:.8rem;font-weight:700;color:#082a6b;text-decoration:none;border-right:1px solid #d5e4fb}
+.nk-cats a:last-child{border-right:0!important}
+html body .nk-cats i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#eef5ff;color:#0a55d9;font-size:1.2rem}
+html body .nk-cats a:nth-child(even) i{color:#24913a;background:#eaf7ec}
+html body .nk-cats a.on i{background:#24913a;color:#fff}
+html body .nk-filter{display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr auto;gap:10px;align-items:end;background:#eef5ff;border-radius:12px;padding:14px;margin-bottom:24px}
+html body .nk-filter label{display:flex;flex-direction:column;gap:4px;margin:0;font-size:.75rem;font-weight:700;min-width:0}
+html body .nk-filter input,html body .nk-filter select{width:100%;height:42px;margin:0;border:1px solid #d5e4fb;border-radius:10px;padding:0 10px;background:#fff;color:#082a6b;font-size:.9rem}
+html body .nk-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+html body .nk-head a{color:#24913a;font-weight:700;font-size:.85rem;text-decoration:none}
+html body main.nk .nk-head h2{text-align:left}
+html body .nk-shop .nk-card .nk-btn{background:#24913a}
+.nk-stars{font-size:.8rem;margin-bottom:8px}.nk-stars i{color:#f5a623}
+.nk-pages{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:18px}
+.nk-pages .page-numbers{padding:8px 13px;border:1px solid #d5e4fb;border-radius:10px;text-decoration:none;color:#082a6b}.nk-pages .current{background:#0a55d9;color:#fff}
+html body main.nk section.nk-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#eaf7ec;border-radius:12px;padding:16px}
+.nk-trust div{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:.85rem}.nk-trust i{font-size:1.6rem;color:#24913a}
+html body main.nk section.nk-matters{background:#0d5c33}
+html body .nk-matters>div{flex:1}
+html body main.nk .nk-matters h2{font-size:1.25rem}
+@media(max-width:900px){
+html body .nk-filter{grid-template-columns:1fr 1fr}
+html body .nk-f-search,html body .nk-f-cat,html body .nk-filter button{grid-column:1/-1}
+html body main.nk section.nk-trust{grid-template-columns:1fr 1fr}
+.nk-trust div{justify-content:flex-start}
+}
+@media(max-width:600px){
+html body main.nk .nk-shead{min-height:270px}
+html body .nk-shead>img{object-position:72% center}
+html body .nk-shead>div{width:74%;padding:14px}
+html body main.nk .nk-shead h1{font-size:1.45rem}
+html body .nk-shead p{font-size:.82rem}
+html body .nk-cats a{flex:0 0 88px}
+html body .nk-head h2{font-size:1.15rem}
+}
