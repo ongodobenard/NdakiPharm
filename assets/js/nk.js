@@ -83,3 +83,21 @@
   });
   form.addEventListener('submit',function(e){e.preventDefault();clearTimeout(timer);load();});
 })();
+/* nk-cats-slide: move one category at a time */
+(function(){
+  var row=document.querySelector('.nk-cats');
+  if(!row||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var paused=false,resume;
+  function hold(){paused=true;clearTimeout(resume);}
+  function go(){resume=setTimeout(function(){paused=false;},2500);}
+  row.addEventListener('mouseenter',hold);row.addEventListener('mouseleave',go);
+  row.addEventListener('focusin',hold);row.addEventListener('focusout',go);
+  row.addEventListener('touchstart',hold,{passive:true});row.addEventListener('touchend',go);
+  setInterval(function(){
+    var a=row.querySelectorAll('a');
+    if(paused||a.length<2||row.scrollWidth<=row.clientWidth+2)return;
+    var step=a[1].offsetLeft-a[0].offsetLeft;
+    if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4)row.scrollTo({left:0,behavior:'smooth'});
+    else row.scrollBy({left:step,behavior:'smooth'});
+  },3000);
+})();

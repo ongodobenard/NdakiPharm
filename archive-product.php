@@ -11,7 +11,7 @@ function nk_cat_icon( $name ) {
 }
 $shop = nk_shop();
 $cats = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true ) );
-$cats = is_wp_error( $cats ) ? array() : $cats;
+$cats = is_wp_error( $cats ) ? array() : array_filter( $cats, function ( $c ) { return 'uncategorized' !== $c->slug; } );
 $current = is_product_category() ? get_queried_object()->slug : ( isset( $_GET['product_cat'] ) ? sanitize_title( wp_unslash( $_GET['product_cat'] ) ) : '' );
 $min = isset( $_GET['min_price'] ) && '' !== $_GET['min_price'] ? absint( $_GET['min_price'] ) : '';
 $max = isset( $_GET['max_price'] ) && '' !== $_GET['max_price'] ? absint( $_GET['max_price'] ) : '';

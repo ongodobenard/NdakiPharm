@@ -33,3 +33,10 @@ add_action( 'wp_enqueue_scripts', function () {
         'checkout' => wc_get_checkout_url(),
     ) );
 }, 31 );
+
+function nk_per_page() { return wp_is_mobile() ? 6 : 12; }
+add_filter( 'loop_shop_per_page', 'nk_per_page', PHP_INT_MAX );
+add_action( 'pre_get_posts', function ( $q ) {
+    if ( is_admin() || ! $q->is_main_query() ) return;
+    if ( $q->is_post_type_archive( 'product' ) || $q->is_tax( get_object_taxonomies( 'product' ) ) ) $q->set( 'posts_per_page', nk_per_page() );
+}, PHP_INT_MAX );

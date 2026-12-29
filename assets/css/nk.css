@@ -314,3 +314,20 @@ html body .nk-filter>*{grid-column:1/-1!important}
 html body .nk-cats{scroll-snap-type:x mandatory;padding:10px 0}
 html body .nk-cats a{flex:0 0 33.333%;scroll-snap-align:start;padding:8px;font-size:.78rem;overflow-wrap:anywhere}
 }
+/* nk-fix-11 */
+/* same margins and banner shape as the home page */
+html body main.nk.nk-shop{width:100%;max-width:1360px;margin:0 auto;padding:12px 18px 24px}
+html body main.nk section.nk-shead{margin:0 0 28px;padding:0;min-height:390px;border:1px solid #d5e4fb;border-radius:14px;box-shadow:none}
+body.woocommerce-shop .site-breadcrumb,body.tax-product_cat .site-breadcrumb{display:none}
+/* six categories at a time, sliding */
+html body .nk-cats{gap:14px;padding:2px;background:none;border:0;border-radius:0;scrollbar-width:none;scroll-snap-type:x mandatory}
+html body .nk-cats::-webkit-scrollbar{display:none}
+html body .nk-cats a,html body .nk-cats a:last-child{flex:0 0 calc((100% - 70px)/6);min-width:0;padding:16px 8px;background:#fff;border:1px solid #d5e4fb!important;border-radius:12px;scroll-snap-align:start}
+html body main.nk .nk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){
+html body main.nk.nk-shop{padding:10px 12px 20px}
+html body .nk-cats{gap:8px}
+html body .nk-cats a,html body .nk-cats a:last-child{flex-basis:calc((100% - 16px)/3);padding:10px 4px}
+html body main.nk .nk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){html body main.nk section.nk-shead{min-height:270px}}
