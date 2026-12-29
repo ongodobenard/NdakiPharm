@@ -192,3 +192,23 @@ html body .nk-flogo{display:inline-grid;place-items:center;width:72px;height:72p
 html body .nk-flogo img{width:58px;height:58px;object-fit:contain}
 html body .nk-fbrand p{font-size:.85rem;line-height:1.6;margin:0 0 8px}
 html body .nk-cta .nk-plus img{width:44px;height:44px;object-fit:contain;margin:0}
+/* nk-fix-6 */
+html body .nk-credit{display:block;margin-top:6px;font-size:.8rem}
+html body .nk-credit a{display:inline;margin:0;color:#6fe083;font-weight:700}
+html body .nk-social a{border-radius:50%!important}
+@media(max-width:900px){
+html body{padding-bottom:0!important;margin-bottom:0!important}
+html body .nk-footer{margin:0;padding:20px 16px calc(70px + env(safe-area-inset-bottom));gap:14px}
+html body .nk-footer a{margin:3px 0}
+html body .nk-copyr{margin:0;padding:10px 60px 0 0}
+}
+@media(max-width:600px){
+html body main.nk .nk-slide{min-height:0;padding-top:138px;background:#eef5ff}
+html body main.nk .nk-slide>img{position:static;width:100%;aspect-ratio:16/9;object-fit:cover}
+html body main.nk .nk-slide .nk-copy{position:absolute;top:0;left:0;right:0;bottom:auto;width:100%;height:152px;justify-content:flex-start;padding:12px 14px;background:linear-gradient(180deg,#eef5ff 85%,transparent)}
+html body main.nk .nk-slide .nk-copy h1,html body main.nk .nk-slide .nk-copy h2{font-size:1.25rem;line-height:1.2}
+html body main.nk .nk-slide .nk-copy p{margin:4px 0 8px;font-size:.78rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body main.nk .nk-slide .nk-btn{height:32px;font-size:.78rem}
+html body main.nk .nk-slide:nth-child(3){background:#0844b8}
+html body main.nk .nk-slide:nth-child(3) .nk-copy{background:linear-gradient(180deg,#0844b8 85%,transparent)}
+}

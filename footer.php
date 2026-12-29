@@ -11,7 +11,7 @@
     <a href="mailto:<?php echo nk_info( 'email' ); ?>"><i class="fa-solid fa-envelope"></i> <?php echo nk_info( 'email' ); ?></a>
     <p><i class="fa-solid fa-location-dot"></i> <?php echo nk_info( 'addr' ); ?></p></div>
   <div class="nk-social"><h3>Follow us</h3><?php foreach ( array( 'facebook-f', 'whatsapp', 'x-twitter', 'linkedin-in', 'youtube' ) as $s ) echo '<a aria-label="' . $s . '" href="' . ( 'whatsapp' === $s ? 'https://wa.me/' . nk_info( 'wa' ) : '#' ) . '"><i class="fa-brands fa-' . $s . '"></i></a>'; ?></div>
-  <p class="nk-copyr">&copy; <?php echo gmdate( 'Y' ); ?> Ndaki Pharmacy. <a href="<?php echo nk_url( 'terms' ); ?>">Terms</a> <a href="<?php echo nk_url( 'privacy-policy' ); ?>">Privacy</a></p>
+  <p class="nk-copyr">&copy; <?php echo gmdate( 'Y' ); ?> Ndaki Pharmacy. <a href="<?php echo nk_url( 'terms' ); ?>">Terms</a> <a href="<?php echo nk_url( 'privacy-policy' ); ?>">Privacy</a><span class="nk-credit">Designed and developed by <a href="https://devnovatech.co.ke" target="_blank" rel="noopener">Devnovatech Software Developers</a></span></p>
 </footer>
 <a class="nk-wa" href="https://wa.me/<?php echo nk_info( 'wa' ); ?>" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 <nav class="nk-bar" aria-label="Quick actions">
