@@ -1,0 +1,26 @@
+<?php
+/* Contact details: change them here only */
+function nk_info( $k ) {
+    $d = array( 'phone' => '+254 799 443 065', 'phone2' => '+254 769 297 121', 'wa' => '254799443065',
+        'email' => 'info@devnovatech.co.ke', 'addr' => 'High Point Plaza, Nairobi' );
+    return $d[ $k ];
+}
+function nk_img( $f ) { return esc_url( get_template_directory_uri() . '/' . ( 'skincare_hero.webp' === $f ? '' : 'assets/js/images/' ) . $f ); }
+function nk_url( $slug ) { return esc_url( home_url( '/' . $slug . '/' ) ); }
+function nk_shop() { return esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' ) ); }
+function nk_cart() {
+    $n = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+    return '<b class="nk-count">' . (int) $n . '</b>';
+}
+function nk_links() {
+    return array( 'Home' => array( esc_url( home_url( '/' ) ), 'house' ), 'Shop' => array( nk_shop(), 'bag-shopping' ),
+        'About Us' => array( nk_url( 'about-us' ), 'circle-info' ), 'Submit Prescription' => array( nk_url( 'submit-prescription' ), 'file-arrow-up' ),
+        'Contact' => array( nk_url( 'contact' ), 'phone' ) );
+}
+add_filter( 'woocommerce_add_to_cart_fragments', function ( $f ) { $f['b.nk-count'] = nk_cart(); return $f; } );
+add_action( 'wp_enqueue_scripts', function () {
+    $u = get_template_directory_uri();
+    wp_enqueue_style( 'nk', $u . '/assets/css/nk.css', array(), filemtime( get_template_directory() . '/assets/css/nk.css' ) );
+    wp_enqueue_script( 'nk', $u . '/assets/js/nk.js', array(), '1.0', true );
+    if ( function_exists( 'WC' ) ) { wp_enqueue_script( 'wc-add-to-cart' ); wp_enqueue_script( 'wc-cart-fragments' ); }
+}, 30 );

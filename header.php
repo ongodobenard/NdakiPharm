@@ -884,204 +884,22 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
 })();
 </script>
 <?php wp_body_open(); ?>
-
-<!-- ==================== MOBILE DRAWER ==================== -->
-<div class="th-movl" id="thOvl"></div>
-<nav class="th-mnav" id="thMnav" aria-label="Mobile navigation">
-    <div class="th-mtop"><div class="th-mhead">
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="th-logo" style="padding:0;border:0;background:none;"><span class="th-logo-box"><img src="<?php echo esc_url( $th_logo ); ?>" alt="<?php bloginfo( 'name' ); ?>"></span></a>
-        <button class="th-mclose" id="thMclose" aria-label="Close menu">&#x2715;</button>
-    </div>
-    <div class="th-mflag"><?php echo $th_flag; ?> Delivery in Nairobi, Thika &amp; across Kenya</div></div>
-
-    <details>
-        <summary>Shop By Category</summary>
-        <a class="th-mall" href="<?php echo esc_url( $th_shop ); ?>">View all products</a>
-        <?php foreach ( $th_cats as $c ) : ?>
-            <?php if ( ! empty( $c[2] ) ) : ?>
-                <details>
-                    <summary><?php echo esc_html( $c[0] ); ?></summary>
-                    <a class="th-mall" href="<?php echo esc_url( $c[1] ); ?>">View all <?php echo esc_html( $c[0] ); ?></a>
-                    <?php foreach ( $c[2] as $k ) : ?>
-                        <a href="<?php echo esc_url( $k[1] ); ?>"><?php echo esc_html( $k[0] ); ?></a>
-                    <?php endforeach; ?>
-                </details>
-            <?php else : ?>
-                <a href="<?php echo esc_url( $c[1] ); ?>"><?php echo esc_html( $c[0] ); ?></a>
-            <?php endif; ?>
-        <?php endforeach; ?>
-    </details>
-
-    <?php if ( function_exists( 'th_lab_menu' ) ) { th_lab_menu( 'mobile' ); } ?>
-    <?php foreach ( $th_links as $l ) : ?>
-        <a href="<?php echo esc_url( $l[0] ); ?>"<?php echo $l[2] ? ' class="active"' : ''; ?>><?php echo esc_html( $l[1] ); ?></a>
-    <?php endforeach; ?>
-    <a href="<?php echo esc_url( $th_contact_url ); ?>" class="th-mcontact"><i class="fa-solid fa-phone" aria-hidden="true"></i> Contact Us</a>
-</nav>
-
-<!-- ==================== TOP BAR ==================== -->
-<div class="th-top">
-    <div class="th-marq">
-        <div class="th-marq-track">
-            <?php
-            $th_items = function () use ( $th_phone, $th_wa, $th_email, $th_addr, $th_hours, $th_flag ) {
-                ?>
-                <span class="th-mi"><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+<?php echo esc_attr( $th_wa ); ?>"><?php echo esc_html( $th_phone ); ?></a></span><span class="th-msep">&#9679;</span>
-                <span class="th-mi"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:<?php echo esc_attr( $th_email ); ?>"><?php echo esc_html( $th_email ); ?></a></span><span class="th-msep">&#9679;</span>
-                <span class="th-mi"><?php echo $th_flag; ?><?php echo esc_html( $th_addr ); ?></span><span class="th-msep">&#9679;</span>
-                <span class="th-mi"><i class="fa-solid fa-clock" aria-hidden="true"></i><?php echo esc_html( $th_hours ); ?></span><span class="th-msep">&#9679;</span>
-                <span class="th-mi"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i>Lab and hospital equipment delivered in Nairobi, Thika and across Kenya</span><span class="th-msep">&#9679;</span>
-                <?php
-            };
-            $th_items();
-            $th_items();
-            ?>
-        </div>
-    </div>
-    <div class="th-soc-wrap">
-        <?php foreach ( $th_socials as $s ) : ?>
-            <a href="<?php echo esc_url( $s[1] ); ?>" class="th-soc th-soc-<?php echo esc_attr( $s[0] ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $s[3] ); ?>"><i class="<?php echo esc_attr( $s[2] ); ?>" aria-hidden="true"></i></a>
-        <?php endforeach; ?>
-        <a href="https://wa.me/<?php echo esc_attr( $th_wa ); ?>" class="th-soc th-soc-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
-    </div>
+<header class="nk-header">
+  <a class="nk-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="Ndaki Pharmacy logo"><span>Ndaki <em>Pharmacy</em></span></a>
+  <nav class="nk-nav" aria-label="Primary"><?php foreach ( nk_links() as $t => $l ) echo '<a class="' . ( 'Contact' === $t ? 'nk-btn' : '' ) . '" href="' . $l[0] . '">' . $t . '</a>'; ?></nav>
+  <div class="nk-s"><form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+    <input type="search" name="s" placeholder="Search medicines, health products..." aria-label="Search products"><input type="hidden" name="post_type" value="product">
+    <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form></div>
+  <a class="nk-cart" href="<?php echo function_exists( 'wc_get_cart_url' ) ? esc_url( wc_get_cart_url() ) : '#'; ?>" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><?php echo nk_cart(); ?></a>
+</header>
+<div class="nk-drawer" id="nkDrawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="nk-top"><strong>Ndaki Pharmacy</strong><button type="button" data-nk-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+  <a class="nk-btn nk-green" href="<?php echo nk_url( 'submit-prescription' ); ?>"><i class="fa-solid fa-file-arrow-up"></i> Upload a Prescription</a>
+  <div class="nk-group"><h2>Menu</h2><?php foreach ( nk_links() as $t => $l ) echo '<a href="' . $l[0] . '"><i class="fa-solid fa-' . $l[1] . '"></i>' . $t . '<i class="fa-solid fa-chevron-right"></i></a>'; ?></div>
+  <div class="nk-group"><h2>Help</h2>
+    <a href="https://wa.me/<?php echo nk_info( 'wa' ); ?>"><i class="fa-brands fa-whatsapp"></i>WhatsApp us<i class="fa-solid fa-chevron-right"></i></a>
+    <a href="tel:<?php echo str_replace( ' ', '', nk_info( 'phone' ) ); ?>"><i class="fa-solid fa-phone"></i>Call us<i class="fa-solid fa-chevron-right"></i></a></div>
 </div>
-
-<!-- ==================== STICKY HEADER ==================== -->
-<div class="th-sticky" id="thSticky">
-
-<div class="th-bar">
-    <button class="th-burger" id="thBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-
-    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="th-logo" aria-label="Ndaki Pharmacy - Go to homepage">
-        <span class="th-logo-box"><img src="<?php echo esc_url( $th_logo ); ?>" alt="Ndaki Pharmacy" width="160" height="48" loading="eager" decoding="async"></span>
-    </a>
-
-    <div class="th-search">
-        <form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-            <input type="search" name="s" placeholder="Search lab and hospital equipment..." value="<?php echo esc_attr( get_search_query() ); ?>">
-            <input type="hidden" name="post_type" value="product">
-            <button type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
-        </form>
-    </div>
-
-    <div class="th-right">
-        <div class="th-deliv"><?php echo $th_flag; ?><span><strong>Delivery</strong>Nairobi &amp; Kenya</span></div>
-
-        <?php
-        $th_wl_url = function_exists( 'YITH_WCWL' ) ? YITH_WCWL()->get_wishlist_url() : home_url( '/wishlist/' );
-        $th_wl_cnt = function_exists( 'yith_wcwl_count_products_in_wishlist' ) ? (int) yith_wcwl_count_products_in_wishlist() : 0;
-        ?>
-        <a href="<?php echo esc_url( $th_wl_url ); ?>" class="th-wish" aria-label="Wishlist">
-            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-            <?php if ( $th_wl_cnt > 0 ) : ?><span class="th-badge"><?php echo (int) $th_wl_cnt; ?></span><?php endif; ?>
-        </a>
-
-        <?php if ( function_exists( 'WC' ) && WC()->cart ) :
-            $th_items_in = WC()->cart->get_cart();
-            $th_cnt      = WC()->cart->get_cart_contents_count();
-            $th_total    = WC()->cart->get_cart_total();
-            $th_cart_url = wc_get_cart_url();
-            $th_chk_url  = wc_get_checkout_url();
-        ?>
-        <div class="th-cartwrap">
-            <a href="<?php echo esc_url( $th_cart_url ); ?>" class="th-cart" aria-label="View cart">
-                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                <span class="th-cart-amt"><?php echo wp_kses_post( $th_total ); ?></span>
-                <?php if ( $th_cnt > 0 ) : ?><span class="th-badge"><?php echo (int) $th_cnt; ?></span><?php endif; ?>
-            </a>
-
-            <div class="th-cdrop" role="region" aria-label="Cart preview">
-                <div class="th-cd-head"><span><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Your Cart</span><b><?php echo (int) $th_cnt; ?> item<?php echo 1 !== $th_cnt ? 's' : ''; ?></b></div>
-                <div class="th-cd-items">
-                    <?php if ( ! empty( $th_items_in ) ) : foreach ( $th_items_in as $it ) :
-                        $pr   = $it['data'];
-                        $qty  = (int) $it['quantity'];
-                        $iid  = $pr->get_image_id();
-                        $iurl = $iid ? wp_get_attachment_image_url( $iid, 'thumbnail' ) : '';
-                    ?>
-                    <div class="th-cd-item">
-                        <?php if ( $iurl ) : ?><img src="<?php echo esc_url( $iurl ); ?>" alt="<?php echo esc_attr( $pr->get_name() ); ?>"><?php else : ?><span class="th-cd-ph"><i class="fa-regular fa-image" aria-hidden="true"></i></span><?php endif; ?>
-                        <div class="th-cd-info">
-                            <div class="th-cd-name" title="<?php echo esc_attr( $pr->get_name() ); ?>"><?php echo esc_html( $pr->get_name() ); ?></div>
-                            <div class="th-cd-meta"><em>&times;<?php echo $qty; ?></em><?php echo esc_html( wp_strip_all_tags( wc_price( $pr->get_price() ) ) ); ?> each</div>
-                        </div>
-                        <div class="th-cd-price"><?php echo wp_kses_post( wc_price( $pr->get_price() * $qty ) ); ?></div>
-                    </div>
-                    <?php endforeach; else : ?>
-                    <div class="th-cd-empty"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>Your cart is currently empty</div>
-                    <?php endif; ?>
-                </div>
-                <?php if ( ! empty( $th_items_in ) ) : ?>
-                <div class="th-cd-foot">
-                    <div class="th-cd-total"><span>Order Total</span><span><?php echo wp_kses_post( $th_total ); ?></span></div>
-                    <div class="th-cd-btns">
-                        <a href="<?php echo esc_url( $th_cart_url ); ?>" class="th-cd-view">View Cart</a>
-                        <a href="<?php echo esc_url( $th_chk_url ); ?>" class="th-cd-go">Checkout <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-                <?php endif; ?>
-            </div>
-        </div>
-        <?php endif; ?>
-    </div>
-</div>
-
-<!-- ==================== DESKTOP MENU ==================== -->
-<nav class="th-nav" aria-label="Primary navigation">
-    <div class="th-nav-in">
-        <ul class="th-list">
-
-            <li class="th-has-dd">
-                <a href="<?php echo esc_url( $th_shop ); ?>"><i class="fa-solid fa-bars" aria-hidden="true"></i> Shop By Category <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
-                <div class="th-dd" id="thDd">
-                    <div class="th-main">
-                        <?php if ( empty( $th_cats ) ) : ?>
-                            <ul class="th-col"><li><a href="<?php echo esc_url( $th_shop ); ?>"><span>All Products</span></a></li></ul>
-                        <?php else :
-                            foreach ( array( false, true ) as $want_sub ) :
-                                $th_has_col = false;
-                                foreach ( $th_cats as $c ) { if ( ( ! empty( $c[2] ) ) === $want_sub ) { $th_has_col = true; break; } }
-                                if ( ! $th_has_col ) { continue; }
-                        ?>
-                        <ul class="th-col">
-                            <?php foreach ( $th_cats as $i => $c ) :
-                                $has = ! empty( $c[2] );
-                                if ( $has !== $want_sub ) { continue; } ?>
-                            <li data-cat="<?php echo (int) $i; ?>"<?php echo $has ? ' class="has-sub"' : ''; ?>>
-                                <a href="<?php echo esc_url( $c[1] ); ?>"><span><?php echo esc_html( $c[0] ); ?></span><?php if ( $has ) : ?><span class="th-arrow" aria-hidden="true">&rsaquo;</span><?php endif; ?></a>
-                            </li>
-                            <?php endforeach; ?>
-                        </ul>
-                        <?php endforeach; endif; ?>
-                    </div>
-                    <div class="th-subwrap">
-                        <?php foreach ( $th_cats as $i => $c ) : if ( empty( $c[2] ) ) { continue; } ?>
-                        <div class="th-sub" data-cat="<?php echo (int) $i; ?>">
-                            <h3><?php echo esc_html( $c[0] ); ?></h3>
-                            <a class="th-sub-all" href="<?php echo esc_url( $c[1] ); ?>">View all</a>
-                            <ul class="th-sublist">
-                                <?php foreach ( $c[2] as $k ) : ?>
-                                <li><a href="<?php echo esc_url( $k[1] ); ?>"><?php echo esc_html( $k[0] ); ?></a></li>
-                                <?php endforeach; ?>
-                            </ul>
-                        </div>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-            </li>
-
-            <?php if ( function_exists( 'th_lab_menu' ) ) { th_lab_menu( 'desktop' ); } ?>
-            <?php foreach ( $th_links as $l ) : ?>
-            <li><a href="<?php echo esc_url( $l[0] ); ?>"<?php echo $l[2] ? ' class="active"' : ''; ?>><?php echo esc_html( $l[1] ); ?></a></li>
-            <?php endforeach; ?>
-
-            <li class="th-spacer" aria-hidden="true"></li>
-            <li class="th-contact"><a href="<?php echo esc_url( $th_contact_url ); ?>"<?php echo $th_contact_on ? ' class="active"' : ''; ?>><i class="fa-solid fa-phone" aria-hidden="true"></i> Contact Us</a></li>
-        </ul>
-    </div>
-</nav>
-
-</div><!-- /.th-sticky -->
 <script>
 /* cv-ajax-atc-v1: add to cart in the background, no reload, no scroll */
 (function(){
@@ -1143,34 +961,6 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
     },true);
 })();
 </script>
-
-<?php
-$th_ic = function ( $n ) {
-    $n   = strtolower( $n );
-    $map = array( 'glove' => 'fa-hand', 'consum' => 'fa-hand', 'furnit' => 'fa-bed', 'hospital' => 'fa-bed', 'bed' => 'fa-bed', 'surg' => 'fa-scissors', 'diagnos' => 'fa-stethoscope', 'lab' => 'fa-flask', 'monitor' => 'fa-heart-pulse', 'pharm' => 'fa-pills', 'medic' => 'fa-pills', 'access' => 'fa-kit-medical', 'test' => 'fa-vial', 'ppe' => 'fa-mask-face', 'protect' => 'fa-mask-face', 'well' => 'fa-heart' );
-    foreach ( $map as $k => $i ) { if ( strpos( $n, $k ) !== false ) { return $i; } }
-    return 'fa-box-open';
-};
-?>
-<aside class="th-side" id="thSide" aria-label="Product categories">
-    <div class="th-side-head"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i> Products Categories</div>
-    <ul class="th-side-list">
-        <?php foreach ( $th_cats as $th_c ) : $has = ! empty( $th_c[2] ); ?>
-        <li class="th-side-item">
-            <div class="th-side-row">
-                <a href="<?php echo esc_url( $th_c[1] ); ?>"><i class="fa-solid <?php echo esc_attr( $th_ic( $th_c[0] ) ); ?>" aria-hidden="true"></i><span><?php echo esc_html( $th_c[0] ); ?></span></a>
-                <?php if ( $has ) : ?><button type="button" class="th-side-tg" aria-expanded="false" aria-label="Show <?php echo esc_attr( $th_c[0] ); ?> sub-categories"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button><?php endif; ?>
-            </div>
-            <?php if ( $has ) : ?>
-            <ul class="th-side-sub">
-                <?php foreach ( $th_c[2] as $k ) : ?><li><a href="<?php echo esc_url( $k[1] ); ?>"><?php echo esc_html( $k[0] ); ?></a></li><?php endforeach; ?>
-            </ul>
-            <?php endif; ?>
-        </li>
-        <?php endforeach; ?>
-    </ul>
-    <div class="th-side-foot"><a href="<?php echo esc_url( $th_shop ); ?>">View all products <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
-</aside>
 <script>
 (function(){
     var li=document.querySelector('.th-has-dd'),side=document.getElementById('thSide'),nav=document.querySelector('.th-nav-in');
@@ -1223,7 +1013,6 @@ $th_ic = function ( $n ) {
     window.addEventListener('load',function(){mark();setTimeout(mark,1500);});
 })();
 </script>
-
 <script>
 (function(){
     var b=document.getElementById('thBurger'),n=document.getElementById('thMnav'),o=document.getElementById('thOvl'),c=document.getElementById('thMclose');
@@ -1255,7 +1044,6 @@ $th_ic = function ( $n ) {
     holder.addEventListener('mouseleave',reset);
 })();
 </script>
-
 <?php if ( ! is_front_page() ) : ?>
 <div class="site-breadcrumb">
     <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>

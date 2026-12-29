@@ -1326,3 +1326,5 @@ html body .th-side-row > a{padding-left:14px;}
 }, 99 );
 
 require_once get_template_directory() . '/inc/lab-pages.php';
+
+require_once get_template_directory() . '/inc/nk.php';
