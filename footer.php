@@ -7,7 +7,6 @@
   <div><h3>Quick links</h3><?php foreach ( nk_links() as $t => $l ) echo '<a href="' . $l[0] . '">' . $t . '</a>'; ?></div>
   <div><h3>Contact us</h3>
     <a href="tel:<?php echo str_replace( ' ', '', nk_info( 'phone' ) ); ?>"><i class="fa-solid fa-phone"></i> <?php echo nk_info( 'phone' ); ?></a>
-    <a href="tel:<?php echo str_replace( ' ', '', nk_info( 'phone2' ) ); ?>"><i class="fa-solid fa-phone"></i> <?php echo nk_info( 'phone2' ); ?></a>
     <a href="mailto:<?php echo nk_info( 'email' ); ?>"><i class="fa-solid fa-envelope"></i> <?php echo nk_info( 'email' ); ?></a>
     <p><i class="fa-solid fa-location-dot"></i> <?php echo nk_info( 'addr' ); ?></p></div>
   <div class="nk-social"><h3>Follow us</h3><?php foreach ( array( 'facebook-f', 'whatsapp', 'x-twitter', 'linkedin-in', 'youtube' ) as $s ) echo '<a aria-label="' . $s . '" href="' . ( 'whatsapp' === $s ? 'https://wa.me/' . nk_info( 'wa' ) : '#' ) . '"><i class="fa-brands fa-' . $s . '"></i></a>'; ?></div>

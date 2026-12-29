@@ -1,7 +1,7 @@
 <?php
 /* Contact details: change them here only */
 function nk_info( $k ) {
-    $d = array( 'phone' => '+254 799 443 065', 'phone2' => '+254 769 297 121', 'wa' => '254713864580',
+    $d = array( 'phone' => '+254 769 297 121', 'phone2' => '+254 769 297 121', 'wa' => '254713864580',
         'email' => 'info@devnovatech.co.ke', 'addr' => 'High Point Plaza, Nairobi', 'hours' => 'Mon-Fri 8am-6pm, Sat 8:30am-1pm' );
     return $d[ $k ];
 }

@@ -487,3 +487,14 @@ html body .nk-reach{grid-template-columns:1fr;grid-template-areas:"form" "info"}
 html body .nk-reach-info{padding:16px}
 .nk-map iframe{height:280px}
 }
+/* nk-fix-18 */
+.nk-shopdrop summary{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:10px 0;cursor:pointer;list-style:none;color:#082a6b;font-weight:700;font-size:.85rem}
+.nk-shopdrop summary::-webkit-details-marker{display:none}
+.nk-shopdrop[open] summary .fa-chevron-down{transform:rotate(180deg)}
+html body .nk-drawer .nk-group .nk-shopdrop>div>a{display:block;margin-left:38px;padding:8px 0;font-size:.8rem;font-weight:600;border-top:1px solid #eef5ff}
+/* phones: let the banner pictures show through */
+@media(max-width:600px){
+html body main.nk.nk-rx-page .nk-abanner>div{background:rgba(255,255,255,.64)}
+html body main.nk.nk-rx-page .nk-abanner h1,html body main.nk.nk-rx-page .nk-abanner p{text-shadow:0 0 8px #fff,0 0 3px #fff!important}
+html body main.nk.nk-rx-page .nk-abanner p{font-weight:600}
+}

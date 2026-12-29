@@ -916,7 +916,14 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
 <div class="nk-drawer" id="nkDrawer" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="nk-top"><strong><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="">Ndaki Pharmacy</strong><button type="button" data-nk-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
   <a class="nk-btn nk-green" href="<?php echo nk_url( 'submit-prescription' ); ?>"><i class="fa-solid fa-file-arrow-up"></i> Upload a Prescription</a>
-  <div class="nk-group"><h2>Menu</h2><?php foreach ( nk_links() as $t => $l ) echo '<a href="' . $l[0] . '"><i class="fa-solid fa-' . $l[1] . '"></i>' . $t . '<i class="fa-solid fa-chevron-right"></i></a>'; ?></div>
+  <div class="nk-group"><h2>Menu</h2><?php foreach ( nk_links() as $label => $l ) {
+      $row = '<i class="fa-solid fa-' . $l[1] . '"></i>' . $label;
+      if ( 'Shop' !== $label ) { echo '<a href="' . $l[0] . '">' . $row . '<i class="fa-solid fa-chevron-right"></i></a>'; continue; }
+      echo '<details class="nk-shopdrop"><summary>' . $row . '<i class="fa-solid fa-chevron-down"></i></summary><div><a href="' . $l[0] . '">All products</a>';
+      $cats = taxonomy_exists( 'product_cat' ) ? get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true ) ) : array();
+      if ( ! is_wp_error( $cats ) ) foreach ( $cats as $c ) if ( 'uncategorized' !== $c->slug ) echo '<a href="' . esc_url( get_term_link( $c ) ) . '">' . esc_html( $c->name ) . '</a>';
+      echo '</div></details>';
+    } ?></div>
   <div class="nk-group"><h2>Help</h2>
     <a href="https://wa.me/<?php echo nk_info( 'wa' ); ?>"><i class="fa-brands fa-whatsapp"></i>WhatsApp us<i class="fa-solid fa-chevron-right"></i></a>
     <a href="tel:<?php echo str_replace( ' ', '', nk_info( 'phone' ) ); ?>"><i class="fa-solid fa-phone"></i>Call us<i class="fa-solid fa-chevron-right"></i></a></div>

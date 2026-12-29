@@ -12,7 +12,7 @@ $tel = str_replace( ' ', '', nk_info( 'phone' ) );
 <section class="nk-abanner">
   <img src="<?php echo nk_img( 'contacthero_bg.webp' ); ?>" alt="Contact Ndaki Pharmacy in Nairobi">
   <div><span class="nk-pill">Care Beyond Medicine</span><h1>Contact us</h1>
-    <p>Ask about medicines, prescriptions or delivery. We are happy to help.</p>
+    <p>Have a question about a medicine, a prescription or a delivery? The Ndaki Pharmacy team in Nairobi is ready to help. Send us a WhatsApp message, give us a call or fill in the form below, and tell us what you need so that we can guide you.</p>
     <div class="nk-actions"><a class="nk-btn nk-green" target="_blank" rel="noopener" href="<?php echo esc_url( $wa ); ?>"><i class="fa-brands fa-whatsapp"></i> WhatsApp us</a><a class="nk-btn" href="tel:<?php echo esc_attr( $tel ); ?>">Call us</a></div></div>
 </section>
 <div class="nk-reach">
@@ -24,8 +24,8 @@ $tel = str_replace( ' ', '', nk_info( 'phone' ) );
       <input type="hidden" name="action" value="nk_contact"><?php wp_nonce_field( 'nk_contact', 'nk_nonce' ); ?>
       <input type="text" name="website" class="nk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="wide">Full name<input type="text" name="name" required autocomplete="name"></label>
-      <label>Email address<input type="email" name="email" required autocomplete="email"></label>
-      <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Phone number<input type="tel" name="phone" required autocomplete="tel"></label>
+      <label>Email (optional)<input type="email" name="email" autocomplete="email"></label>
       <label class="wide">Message<textarea name="message" rows="5" required></textarea></label>
       <button class="nk-btn wide" type="submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
     </form>

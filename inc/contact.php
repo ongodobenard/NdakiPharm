@@ -11,8 +11,8 @@ function nk_contact_send() {
     $phone = sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) );
     $email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
     $msg = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
-    if ( ! $name || ! $msg || ! is_email( $email ) ) $done( 'error' );
-    $sent = wp_mail( get_option( 'admin_email' ), 'Website message from ' . $name, "Name: $name\nPhone: $phone\nEmail: $email\n\n$msg\n", array( 'Reply-To: ' . $email ) );
+    if ( ! $name || ! $phone || ! $msg ) $done( 'error' );
+    $sent = wp_mail( get_option( 'admin_email' ), 'Website message from ' . $name, "Name: $name\nPhone: $phone\nEmail: $email\n\n$msg\n", $email ? array( 'Reply-To: ' . $email ) : array() );
     $done( $sent ? 'ok' : 'error' );
 }
 add_action( 'admin_post_nk_contact', 'nk_contact_send' );
