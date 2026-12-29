@@ -26,7 +26,7 @@ $slides = array(
 );
 ?>
 <main class="nk" id="main">
-<section class="nk-hero">
+<section class="nk-banner">
   <div class="nk-slider" aria-roledescription="carousel">
     <?php foreach ( $slides as $i => $s ) : $tag = 0 === $i ? 'h1' : 'h2'; ?>
     <div class="nk-slide<?php echo 0 === $i ? ' on' : ''; ?>">
@@ -53,6 +53,9 @@ nk_products( array( 'posts_per_page' => 8 ) + ( $f ? array( 'post__in' => $f ) :
 <section><h2>Why choose us</h2><div class="nk-grid">
 <?php nk_tiles( array( array( 'shield-halved', 'Quality assured', 'Genuine and safe products.' ), array( 'user-nurse', 'Professional care', 'Qualified, caring staff.' ), array( 'bolt', 'Fast service', 'Quick and reliable.' ), array( 'heart', 'Customer focus', 'Your health comes first.' ) ) ); ?>
 </div></section>
-<section class="nk-cta"><div><h2>Your health is our priority</h2><p>Visit us or order online.</p></div><a class="nk-btn nk-white" href="<?php echo nk_url( 'contact' ); ?>">Contact us</a></section>
+<section class="nk-cta"><span class="nk-plus"><i class="fa-solid fa-plus"></i></span>
+  <div><h2>Your health is our priority</h2><p>Visit us today or order online for fast and reliable service.</p></div>
+  <svg class="nk-wave" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,34 120,34 132,22 144,44 158,4 174,56 186,28 196,34 214,34 224,24 236,34 320,34" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+  <a class="nk-btn nk-white" href="<?php echo nk_url( 'contact' ); ?>">Contact us <i class="fa-solid fa-chevron-right"></i></a></section>
 </main>
 <?php get_footer();
