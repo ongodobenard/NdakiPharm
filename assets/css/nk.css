@@ -412,3 +412,13 @@ html body main.nk .nk-abanner{min-height:360px}
 html body .nk-abanner>div{width:86%}
 html body .nk-slogan{min-height:300px}
 }
+/* nk-fix-17: one full-width About banner on phones */
+@media(max-width:600px){
+html body main.nk .nk-abanner{display:block;min-height:0;background:#eef5ff}
+html body main.nk .nk-abanner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+html body main.nk .nk-abanner>div{position:relative;width:100%;min-height:360px;align-items:center;justify-content:center;text-align:center;padding:26px 18px;background:rgba(255,255,255,.78)}
+html body main.nk .nk-abanner .nk-pill{white-space:nowrap}
+html body main.nk .nk-abanner h1{font-size:1.6rem;line-height:1.2;text-align:center}
+html body main.nk .nk-abanner p{font-size:.9rem;line-height:1.6;text-align:center}
+html body main.nk .nk-abanner .nk-actions{justify-content:center}
+}
