@@ -1,5 +1,9 @@
 <footer class="nk-footer">
-  <div><h2>Ndaki Pharmacy</h2><p>Care Beyond Medicine</p></div>
+  <div class="nk-fbrand">
+    <span class="nk-flogo"><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="Ndaki Pharmacy logo"></span>
+    <h2>Ndaki Pharmacy</h2><p><em>Care Beyond Medicine</em></p>
+    <p>Ndaki Pharmacy is a licensed pharmacy in Nairobi. We supply genuine medicines and health products, and our team is ready to guide you on their safe use.</p>
+  </div>
   <div><h3>Quick links</h3><?php foreach ( nk_links() as $t => $l ) echo '<a href="' . $l[0] . '">' . $t . '</a>'; ?></div>
   <div><h3>Contact us</h3>
     <a href="tel:<?php echo str_replace( ' ', '', nk_info( 'phone' ) ); ?>"><i class="fa-solid fa-phone"></i> <?php echo nk_info( 'phone' ); ?></a>

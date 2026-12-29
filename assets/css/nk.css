@@ -187,3 +187,8 @@ html body .nk-footer h3{font-size:.95rem;margin:0 0 4px}
 html body .nk-social a{width:36px;height:36px;margin:4px 6px 0 0}
 }
 @media(prefers-reduced-motion:reduce){html body .nk-ticker span{animation:none;padding-left:0;white-space:normal}}
+/* nk-fix-5 */
+html body .nk-flogo{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;margin-bottom:8px}
+html body .nk-flogo img{width:58px;height:58px;object-fit:contain}
+html body .nk-fbrand p{font-size:.85rem;line-height:1.6;margin:0 0 8px}
+html body .nk-cta .nk-plus img{width:44px;height:44px;object-fit:contain;margin:0}
