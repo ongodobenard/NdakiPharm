@@ -20,7 +20,7 @@ $max = isset( $_GET['max_price'] ) && '' !== $_GET['max_price'] ? absint( $_GET[
 <section class="nk-shead">
   <img src="<?php echo nk_img( 'shophero_bg.webp' ); ?>" alt="Medicines and health products at Ndaki Pharmacy">
   <div>
-    <span class="nk-pill">Your health, our priority</span>
+    <span class="nk-pill">Care Beyond Medicine</span>
     <h1><?php if ( is_product_category() || is_search() && get_search_query() ) { echo esc_html( woocommerce_page_title( false ) ); } else { echo 'Quality medicines. <em>Better health.</em>'; } ?></h1>
     <p>Shop trusted medicines and healthcare essentials.</p>
     <a class="nk-btn" href="#products">Shop now <i class="fa-solid fa-chevron-right"></i></a>
@@ -33,12 +33,12 @@ $max = isset( $_GET['max_price'] ) && '' !== $_GET['max_price'] ? absint( $_GET[
 </nav>
 <?php endif; ?>
 
-<form class="nk-filter" role="search" method="get" action="<?php echo $shop; ?>">
+<form class="nk-filter" method="get" action="<?php echo $shop; ?>">
   <label class="nk-f-search">Search<input type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Search for medicines..."></label>
-  <label class="nk-f-cat">Category<select name="product_cat"><option value="">All categories</option>
-    <?php foreach ( $cats as $c ) echo '<option value="' . esc_attr( $c->slug ) . '"' . selected( $current, $c->slug, false ) . '>' . esc_html( $c->name ) . '</option>'; ?></select></label>
-  <label>Min price (KSh)<input type="number" name="min_price" min="0" value="<?php echo esc_attr( $min ); ?>" placeholder="0"></label>
-  <label>Max price (KSh)<input type="number" name="max_price" min="0" value="<?php echo esc_attr( $max ); ?>" placeholder="Any"></label>
+  <label class="nk-f-cat">Category<select name="product_cat"><option value="" data-url="<?php echo $shop; ?>">All categories</option>
+    <?php foreach ( $cats as $c ) echo '<option data-url="' . esc_url( get_term_link( $c ) ) . '" value="' . esc_attr( $c->slug ) . '"' . selected( $current, $c->slug, false ) . '>' . esc_html( $c->name ) . '</option>'; ?></select></label>
+  <?php global $wpdb; $top = (float) $wpdb->get_var( "SELECT MAX(max_price) FROM {$wpdb->prefix}wc_product_meta_lookup" ); $top = $top > 0 ? (int) ceil( $top / 500 ) * 500 : 10000; $val = '' === $max ? $top : min( $max, $top ); ?>
+  <label class="nk-range"><span>Price: KSh 0 to <b>KSh <?php echo number_format( $val ); ?></b></span><input type="range" name="max_price" min="0" max="<?php echo $top; ?>" step="50" value="<?php echo $val; ?>"></label>
   <input type="hidden" name="post_type" value="product">
   <button class="nk-btn" type="submit"><i class="fa-solid fa-filter"></i> Filter</button>
 </form>

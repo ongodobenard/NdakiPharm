@@ -20,7 +20,7 @@ function nk_tiles( $rows ) {
     foreach ( $rows as $r ) echo '<div class="nk-tile"><i class="fa-solid fa-' . $r[0] . '"></i><h3>' . $r[1] . '</h3><p>' . $r[2] . '</p></div>';
 }
 $slides = array(
-    array( 'homehero_bg.webp', 'Your health, our priority', 'Genuine medicines and friendly professional advice for you and your family. Order online or send us your prescription, and we will help you get what you need.', 'Pharmacy shelves with medicines' ),
+    array( 'homehero_bg.webp', 'Care Beyond Medicine', 'Genuine medicines and friendly professional advice for you and your family. Order online or send us your prescription, and we will help you get what you need.', 'Pharmacy shelves with medicines' ),
     array( 'jamieson_hero.webp', 'Vitamins and supplements', 'Explore vitamins, minerals and supplements for children and adults. Ask our team which option suits your daily routine before you buy.', 'Jamieson supplements' ),
     array( 'skincare_hero.webp', 'Skincare you can trust', 'Discover cleansers, creams and lotions from brands you know. Whether your skin is dry, oily or sensitive, we can help you choose with confidence.', 'Facial cleansers for skincare' ),
 );
@@ -54,7 +54,7 @@ nk_products( array( 'posts_per_page' => 8 ) + ( $f ? array( 'post__in' => $f ) :
 <?php nk_tiles( array( array( 'shield-halved', 'Quality assured', 'Genuine and safe products.' ), array( 'user-nurse', 'Professional care', 'Qualified, caring staff.' ), array( 'bolt', 'Fast service', 'Quick and reliable.' ), array( 'heart', 'Customer focus', 'Your health comes first.' ) ) ); ?>
 </div></section>
 <section class="nk-cta"><span class="nk-plus"><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt=""></span>
-  <div><h2>Your health is our priority</h2><p>Visit us today or order online for fast and reliable service.</p></div>
+  <div><h2>Care Beyond Medicine</h2><p>Visit us today or order online for fast and reliable service.</p></div>
   <svg class="nk-wave" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,34 120,34 132,22 144,44 158,4 174,56 186,28 196,34 214,34 224,24 236,34 320,34" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
   <a class="nk-btn nk-white" href="<?php echo nk_url( 'contact' ); ?>">Contact us <i class="fa-solid fa-chevron-right"></i></a></section>
 </main>

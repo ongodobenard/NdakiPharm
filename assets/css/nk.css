@@ -299,3 +299,18 @@ html body .nk-shead p{font-size:.82rem}
 html body .nk-cats a{flex:0 0 88px}
 html body .nk-head h2{font-size:1.15rem}
 }
+/* nk-fix-10 */
+html body .nk-filter{grid-template-columns:2fr 1.4fr 2fr auto}
+html body .nk-filter input[type=range]{padding:0;border:0;background:none;accent-color:#24913a;cursor:pointer}
+html body .nk-range b{color:#24913a}
+html body .nk-footer .nk-social{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+html body .nk-footer .nk-social h3{flex-basis:100%;margin:0}
+html body .nk-footer .nk-social a{flex:none;width:40px;height:40px;margin:0}
+@media(max-width:900px){
+html body .nk-filter{grid-template-columns:1fr}
+html body .nk-filter>*{grid-column:1/-1!important}
+}
+@media(max-width:600px){
+html body .nk-cats{scroll-snap-type:x mandatory;padding:10px 0}
+html body .nk-cats a{flex:0 0 33.333%;scroll-snap-align:start;padding:8px;font-size:.78rem;overflow-wrap:anywhere}
+}

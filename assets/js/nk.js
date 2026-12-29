@@ -49,3 +49,37 @@
     }).catch(function(){window.location.href=NK.cart;}).then(function(){b.removeAttribute('data-busy');b.style.opacity='';});
   },true);
 })();
+/* nk-shop-live: filter quietly while typing or sliding */
+(function(){
+  var form=document.querySelector('.nk-filter'),list=document.getElementById('products');
+  if(!form||!list)return;
+  var q=form.querySelector('[name="s"]'),range=form.querySelector('[name="max_price"]'),
+      cat=form.querySelector('[name="product_cat"]'),label=form.querySelector('.nk-range b'),timer,seq=0;
+  function url(){
+    var u=new URL(form.action,location.origin);
+    if(q.value.trim()){u.searchParams.set('s',q.value.trim());u.searchParams.set('post_type','product');}
+    if(cat.value)u.searchParams.set('product_cat',cat.value);
+    if(+range.value<+range.max)u.searchParams.set('max_price',range.value);
+    return u;
+  }
+  function load(){
+    var u=url(),my=++seq;
+    list.style.opacity='.5';
+    fetch(u,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){
+      if(my!==seq)return;
+      var found=new DOMParser().parseFromString(html,'text/html').getElementById('products');
+      if(!found){location.href=u;return;}
+      list.innerHTML=found.innerHTML;list.style.opacity='';
+      history.replaceState(null,'',u);
+    }).catch(function(){if(my===seq)list.style.opacity='';});
+  }
+  function later(){clearTimeout(timer);timer=setTimeout(load,400);}
+  q.addEventListener('input',later);
+  range.addEventListener('input',function(){label.textContent='KSh '+(+range.value).toLocaleString('en-KE');later();});
+  cat.addEventListener('change',function(){
+    var u=new URL(cat.options[cat.selectedIndex].getAttribute('data-url'),location.origin);
+    if(+range.value<+range.max)u.searchParams.set('max_price',range.value);
+    location.href=u;
+  });
+  form.addEventListener('submit',function(e){e.preventDefault();clearTimeout(timer);load();});
+})();
