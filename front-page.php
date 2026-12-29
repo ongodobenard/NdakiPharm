@@ -49,7 +49,10 @@ $f = function_exists( 'wc_get_featured_product_ids' ) ? wc_get_featured_product_
 nk_products( array( 'posts_per_page' => 8 ) + ( $f ? array( 'post__in' => $f ) : array() ) ); ?></div></section>
 <section><h2 class="nk-left">Trending products</h2><div class="nk-grid"><?php nk_products( array( 'posts_per_page' => 4, 'meta_key' => 'total_sales', 'orderby' => 'meta_value_num' ) ); ?></div></section>
 <section class="nk-about"><figure class="nk-care"><img src="<?php echo nk_img( 'pharmacare_healthcare_banner.webp' ); ?>" alt="Pharmacist at Ndaki Pharmacy" loading="lazy"><figcaption>Care Beyond Medicine</figcaption></figure>
-  <div><h2>About Ndaki Pharmacy</h2><p>Ndaki Pharmacy is a pharmacy in Nairobi providing quality medicines, professional healthcare advice and reliable delivery.</p><a class="nk-btn" href="<?php echo nk_url( 'about-us' ); ?>">Learn more</a></div></section>
+  <div><h2>About Ndaki Pharmacy</h2>
+    <p>Ndaki Pharmacy is a pharmacy in Nairobi, Kenya, providing genuine medicines, vitamins, supplements and skincare products for individuals and families.</p>
+    <p>Shop our online pharmacy from your phone or computer, send us your prescription and ask our team how to use your medicines safely. We offer delivery so that getting what you need is simple.</p>
+    <p>Our promise is Care Beyond Medicine: friendly advice, clear answers and service that puts your health first.</p><a class="nk-btn" href="<?php echo nk_url( 'about-us' ); ?>">Learn more</a></div></section>
 <section><h2>Why choose us</h2><div class="nk-grid">
 <?php nk_tiles( array( array( 'shield-halved', 'Quality assured', 'Genuine and safe products.' ), array( 'user-nurse', 'Professional care', 'Qualified, caring staff.' ), array( 'bolt', 'Fast service', 'Quick and reliable.' ), array( 'heart', 'Customer focus', 'Your health comes first.' ) ) ); ?>
 </div></section>
