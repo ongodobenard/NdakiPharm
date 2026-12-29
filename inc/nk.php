@@ -40,3 +40,5 @@ add_action( 'pre_get_posts', function ( $q ) {
     if ( is_admin() || ! $q->is_main_query() ) return;
     if ( $q->is_post_type_archive( 'product' ) || $q->is_tax( get_object_taxonomies( 'product' ) ) ) $q->set( 'posts_per_page', nk_per_page() );
 }, PHP_INT_MAX );
+
+require_once __DIR__ . '/rx.php';

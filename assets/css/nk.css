@@ -422,3 +422,16 @@ html body main.nk .nk-abanner h1{font-size:1.6rem;line-height:1.2;text-align:cen
 html body main.nk .nk-abanner p{font-size:.9rem;line-height:1.6;text-align:center}
 html body main.nk .nk-abanner .nk-actions{justify-content:center}
 }
+/* nk-rx */
+html body .nk-form{max-width:720px;margin:0 auto 28px;background:#fff;border:1px solid #d5e4fb;border-radius:14px;padding:24px}
+html body .nk-form form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 0}
+html body .nk-form label{display:flex;flex-direction:column;gap:6px;margin:0;font-weight:700;font-size:.85rem;min-width:0}
+html body .nk-form .wide{grid-column:1/-1}
+html body .nk-form input[type=text],html body .nk-form input[type=tel],html body .nk-form textarea{width:100%;margin:0;border:1px solid #d5e4fb;border-radius:10px;padding:11px 12px;font-size:16px;background:#fff}
+html body .nk-form .nk-drop-file{border:2px dashed #0a55d9;border-radius:10px;background:#eef5ff;padding:16px}
+html body .nk-drop-file input{max-width:100%}
+html body .nk-form .nk-consent{flex-direction:row;align-items:flex-start;font-weight:400}
+html body .nk-form .nk-hp{position:absolute;left:-9999px}
+.nk-note{border-radius:10px;padding:12px 14px;font-weight:700}.nk-note.ok{background:#eaf7ec;color:#14632a}.nk-note.bad{background:#fdecee;color:#9b1c2e}
+@media(max-width:900px){html body main.nk section.nk-grid.nk-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){html body .nk-form{padding:16px}html body .nk-form form{grid-template-columns:1fr}}
