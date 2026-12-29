@@ -17,12 +17,10 @@ $faqs = array(
 <section class="nk-abanner">
   <img src="<?php echo nk_img( 'prescription_hero.webp' ); ?>" alt="Prescription and medicines at Ndaki Pharmacy">
   <div><span class="nk-pill">Care Beyond Medicine</span><h1>Submit your prescription</h1>
-    <p>Upload your prescription to Ndaki Pharmacy in Nairobi. We check it and contact you.</p>
+    <p>Order prescription medicines from Ndaki Pharmacy in Nairobi without queuing. Upload a clear photo or PDF of your prescription, and our team will check it, confirm availability and price, and arrange collection or delivery. You can also send it to us on WhatsApp.</p>
     <div class="nk-actions"><a class="nk-btn" href="#rx-form">Upload now</a><a class="nk-btn nk-green" target="_blank" rel="noopener" href="<?php echo esc_url( $wa ); ?>"><i class="fa-brands fa-whatsapp"></i> Contact us</a></div></div>
 </section>
-<section class="nk-grid nk-steps">
-  <?php foreach ( array( array( 'file-arrow-up', '1. Upload', 'Attach a clear photo or PDF.' ), array( 'user-doctor', '2. We check', 'Our team reviews it.' ), array( 'phone', '3. We call', 'We confirm price and availability.' ), array( 'truck-fast', '4. Receive', 'Collect it or ask for delivery.' ) ) as $s ) echo '<div class="nk-tile"><i class="fa-solid fa-' . $s[0] . '"></i><h3>' . $s[1] . '</h3><p>' . $s[2] . '</p></div>'; ?>
-</section>
+<div class="nk-rx-wrap">
 <section class="nk-form" id="rx-form">
   <h2>Prescription form</h2>
   <?php if ( 'ok' === $r ) echo '<p class="nk-note ok">Thank you. We have received your prescription and will contact you.</p>';
@@ -39,6 +37,17 @@ $faqs = array(
     <button class="nk-btn wide" type="submit"><i class="fa-solid fa-paper-plane"></i> Send prescription</button>
   </form>
 </section>
+<aside class="nk-how">
+  <h2>How to order prescription medicines</h2>
+  <ol>
+    <li><h3>Take a clear photo</h3><p>Show the whole prescription, including the date, medicines, doses and prescriber's signature.</p></li>
+    <li><h3>Upload it</h3><p>Fill in your name and phone number, attach the photo or PDF and press Send.</p></li>
+    <li><h3>Pharmacist check</h3><p>Our team reviews the prescription and may call you with a question.</p></li>
+    <li><h3>Confirm your order</h3><p>We tell you what is available and the price before you pay.</p></li>
+    <li><h3>Delivery or pickup</h3><p>Choose delivery to your location or collect from the pharmacy.</p></li>
+  </ol>
+</aside>
+</div>
 <section class="nk-faq"><h2>Prescription questions</h2><div>
   <?php foreach ( $faqs as $q => $a ) echo '<details><summary>' . esc_html( $q ) . '</summary><p>' . esc_html( $a ) . '</p></details>'; ?>
 </div></section>

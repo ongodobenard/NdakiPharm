@@ -435,3 +435,30 @@ html body .nk-form .nk-hp{position:absolute;left:-9999px}
 .nk-note{border-radius:10px;padding:12px 14px;font-weight:700}.nk-note.ok{background:#eaf7ec;color:#14632a}.nk-note.bad{background:#fdecee;color:#9b1c2e}
 @media(max-width:900px){html body main.nk section.nk-grid.nk-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){html body .nk-form{padding:16px}html body .nk-form form{grid-template-columns:1fr}}
+/* nk-rx-2 */
+/* one full-width banner, no split */
+html body main.nk.nk-rx-page .nk-abanner{display:block;min-height:0;background:#eef5ff}
+html body main.nk.nk-rx-page .nk-abanner>div{position:relative;width:100%;min-height:390px;justify-content:center;align-items:center;text-align:center;padding:30px 8%;background:rgba(255,255,255,.84)}
+html body main.nk.nk-rx-page .nk-abanner h1{text-align:center}
+html body main.nk.nk-rx-page .nk-abanner p{max-width:720px;text-align:center;line-height:1.7}
+html body .nk-rx-page .nk-actions{justify-content:center}
+/* form beside the steps */
+html body .nk-rx-wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start;margin-bottom:28px}
+html body main.nk section.nk-form{width:100%;max-width:none;margin:0;padding:26px}
+html body main.nk .nk-form h2{text-align:left}
+html body .nk-form input[type=text],html body .nk-form input[type=tel]{height:46px}
+html body .nk-how{background:#eef5ff;border-radius:14px;padding:26px}
+html body main.nk .nk-how h2{text-align:left;font-size:1.25rem;margin-bottom:16px}
+html body .nk-how ol{list-style:none;margin:0;padding:0;counter-reset:s}
+html body .nk-how li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+html body .nk-how li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0a55d9;color:#fff;font-weight:800}
+html body .nk-how li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:#d5e4fb}
+html body .nk-how li:last-child{padding-bottom:0}
+html body main.nk .nk-how h3{margin:0 0 2px;font-size:.95rem}
+html body main.nk .nk-how p{margin:0;font-size:.86rem;line-height:1.55}
+@media(max-width:900px){html body .nk-rx-wrap{grid-template-columns:1fr}}
+@media(max-width:600px){
+html body main.nk.nk-rx-page .nk-abanner>div{min-height:400px;padding:24px 16px}
+html body main.nk.nk-rx-page .nk-abanner h1{font-size:1.5rem}
+html body main.nk section.nk-form,html body .nk-how{padding:16px}
+}
