@@ -221,3 +221,14 @@ html body main.nk .nk-slide .nk-copy h1,html body main.nk .nk-slide .nk-copy h2{
 html body main.nk .nk-slide .nk-copy p{margin:6px 0 10px;font-size:.76rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 html body main.nk .nk-slide:nth-child(3) .nk-copy{background:linear-gradient(90deg,rgba(8,68,184,.94) 0%,rgba(8,68,184,.78) 65%,rgba(8,68,184,0) 100%)}
 }
+/* nk-fix-8 */
+html body main.nk section.nk-about{grid-template-columns:1fr}
+html body .nk-care{position:relative;margin:0;container-type:inline-size}
+html body .nk-care img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;margin:0}
+html body .nk-care figcaption{position:absolute;left:36%;right:22%;top:40%;transform:translateY(-50%);text-align:center;color:#082a6b;font-weight:900;font-style:italic;line-height:1.15;font-size:1.1rem;font-size:5cqw}
+@media(max-width:600px){
+html body main.nk .nk-slide{height:295px}
+html body main.nk .nk-slide .nk-copy h1,html body main.nk .nk-slide .nk-copy h2{font-size:1.45rem}
+html body main.nk .nk-slide .nk-copy p{font-size:.84rem}
+html body main.nk .nk-slide .nk-btn{height:36px;font-size:.85rem}
+}
