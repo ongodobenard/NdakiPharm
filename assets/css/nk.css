@@ -462,3 +462,14 @@ html body main.nk.nk-rx-page .nk-abanner>div{min-height:400px;padding:24px 16px}
 html body main.nk.nk-rx-page .nk-abanner h1{font-size:1.5rem}
 html body main.nk section.nk-form,html body .nk-how{padding:16px}
 }
+/* nk-rx-3 */
+html body .nk-form input[type=email]{width:100%;height:46px;margin:0;border:1px solid #d5e4fb;border-radius:10px;padding:11px 12px;font-size:16px;background:#fff}
+@media(min-width:901px){
+/* steps box exactly as tall as the form */
+html body .nk-rx-wrap{align-items:stretch}
+html body main.nk .nk-rx-wrap>section.nk-form,html body .nk-rx-wrap>.nk-how{height:100%;margin:0}
+html body .nk-rx-wrap>.nk-how{display:flex;flex-direction:column}
+html body .nk-how ol{flex:1;display:flex;flex-direction:column}
+html body .nk-how li{flex:1}
+html body .nk-how li:last-child{flex:none}
+}

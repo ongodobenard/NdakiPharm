@@ -7,7 +7,7 @@ get_header();
 $wa = 'https://wa.me/' . nk_info( 'wa' ) . '?text=' . rawurlencode( 'Hello Ndaki Pharmacy, I want to send my prescription.' );
 $r = isset( $_GET['rx'] ) ? sanitize_key( $_GET['rx'] ) : '';
 $faqs = array(
-    'How do I submit a prescription online?' => 'Fill in your name and phone number, attach a clear photo or PDF of the prescription and press Send. You can also send it on WhatsApp.',
+    'How do I submit a prescription online?' => 'Fill in your name, phone number and email, attach a clear photo or PDF of the prescription and press Send. You can also send it on WhatsApp.',
     'What files can I upload?' => 'JPG, PNG, WEBP or PDF files up to 5MB.',
     'What should the prescription show?' => 'The patient name, the medicines and doses, the date and the prescriber\'s name and signature.',
     'What happens after I send it?' => 'Our team checks the prescription and contacts you about availability, price and collection or delivery.',
@@ -30,7 +30,8 @@ $faqs = array(
     <input type="text" name="website" class="nk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>Full name<input type="text" name="name" required autocomplete="name"></label>
     <label>Phone number<input type="tel" name="phone" required autocomplete="tel"></label>
-    <label class="wide">Delivery location (optional)<input type="text" name="location"></label>
+    <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+    <label>Delivery location (optional)<input type="text" name="location" autocomplete="street-address"></label>
     <label class="wide nk-drop-file">Prescription (photo or PDF, up to 5MB)<input type="file" name="rx_file" accept=".jpg,.jpeg,.png,.webp,.pdf" required></label>
     <label class="wide">Notes or allergies (optional)<textarea name="notes" rows="3"></textarea></label>
     <label class="wide nk-consent"><input type="checkbox" name="consent" value="1" required> I agree that Ndaki Pharmacy may use these details to process my prescription.</label>
@@ -41,7 +42,7 @@ $faqs = array(
   <h2>How to order prescription medicines</h2>
   <ol>
     <li><h3>Take a clear photo</h3><p>Show the whole prescription, including the date, medicines, doses and prescriber's signature.</p></li>
-    <li><h3>Upload it</h3><p>Fill in your name and phone number, attach the photo or PDF and press Send.</p></li>
+    <li><h3>Upload it</h3><p>Fill in your name, phone number and email, attach the photo or PDF and press Send.</p></li>
     <li><h3>Pharmacist check</h3><p>Our team reviews the prescription and may call you with a question.</p></li>
     <li><h3>Confirm your order</h3><p>We tell you what is available and the price before you pay.</p></li>
     <li><h3>Delivery or pickup</h3><p>Choose delivery to your location or collect from the pharmacy.</p></li>

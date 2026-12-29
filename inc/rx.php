@@ -17,14 +17,16 @@ function nk_rx_send() {
     if ( ! isset( $_POST['nk_nonce'] ) || ! wp_verify_nonce( $_POST['nk_nonce'], 'nk_rx' ) || ! empty( $_POST['website'] ) ) $done( 'error' );
     $f = array();
     foreach ( array( 'name', 'phone', 'location', 'notes' ) as $k ) $f[ $k ] = sanitize_textarea_field( wp_unslash( $_POST[ $k ] ?? '' ) );
+    $email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+    if ( ! is_email( $email ) ) $done( 'error' );
     $file = $_FILES['rx_file'] ?? null;
     if ( ! $f['name'] || ! $f['phone'] || empty( $_POST['consent'] ) || ! $file || UPLOAD_ERR_OK !== $file['error'] || $file['size'] > 5 * MB_IN_BYTES ) $done( 'error' );
     $type = wp_check_filetype_and_ext( $file['tmp_name'], $file['name'], array( 'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'pdf' => 'application/pdf' ) );
     if ( ! $type['ext'] ) $done( 'error' );
     $path = get_temp_dir() . 'prescription-' . wp_generate_password( 12, false ) . '.' . $type['ext'];
     if ( ! move_uploaded_file( $file['tmp_name'], $path ) ) $done( 'error' );
-    $body = "Name: {$f['name']}\nPhone: {$f['phone']}\nDelivery location: {$f['location']}\nNotes: {$f['notes']}\n";
-    $sent = wp_mail( get_option( 'admin_email' ), 'New prescription from the website', $body, array(), array( $path ) );
+    $body = "Name: {$f['name']}\nPhone: {$f['phone']}\nEmail: {$email}\nDelivery location: {$f['location']}\nNotes: {$f['notes']}\n";
+    $sent = wp_mail( get_option( 'admin_email' ), 'New prescription from the website', $body, array( 'Reply-To: ' . $email ), array( $path ) );
     wp_delete_file( $path );
     $done( $sent ? 'ok' : 'error' );
 }
