@@ -2,7 +2,7 @@
 /* Contact details: change them here only */
 function nk_info( $k ) {
     $d = array( 'phone' => '+254 799 443 065', 'phone2' => '+254 769 297 121', 'wa' => '254799443065',
-        'email' => 'info@devnovatech.co.ke', 'addr' => 'High Point Plaza, Nairobi' );
+        'email' => 'info@devnovatech.co.ke', 'addr' => 'High Point Plaza, Nairobi', 'hours' => 'Mon-Fri 8am-6pm, Sat 8:30am-1pm' );
     return $d[ $k ];
 }
 function nk_img( $f ) { return esc_url( get_template_directory_uri() . '/' . ( 'skincare_hero.webp' === $f ? '' : 'assets/js/images/' ) . $f ); }

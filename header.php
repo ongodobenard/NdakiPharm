@@ -884,6 +884,14 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
 })();
 </script>
 <?php wp_body_open(); ?>
+<div class="nk-topbar">
+  <div class="nk-facts">
+    <span><i class="fa-solid fa-clock"></i> <?php echo nk_info( 'hours' ); ?></span>
+    <span><i class="fa-solid fa-location-dot"></i> <?php echo nk_info( 'addr' ); ?></span>
+    <a href="mailto:<?php echo nk_info( 'email' ); ?>"><i class="fa-solid fa-envelope"></i> <?php echo nk_info( 'email' ); ?></a>
+  </div>
+  <div class="nk-ticker"><span>Better Health Starts Here. Explore Our Pharmacy.</span></div>
+</div>
 <header class="nk-hd">
   <a class="nk-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="Ndaki Pharmacy logo">
     <span><b>Ndaki <em>Pharmacy</em></b><small>Care Beyond Medicine</small></span></a>
@@ -906,7 +914,7 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
   <a class="nk-basket" href="<?php echo function_exists( 'wc_get_cart_url' ) ? esc_url( wc_get_cart_url() ) : '#'; ?>" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><?php echo nk_cart(); ?></a>
 </header>
 <div class="nk-drawer" id="nkDrawer" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="nk-top"><strong>Ndaki Pharmacy</strong><button type="button" data-nk-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="nk-top"><strong><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="">Ndaki Pharmacy</strong><button type="button" data-nk-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
   <a class="nk-btn nk-green" href="<?php echo nk_url( 'submit-prescription' ); ?>"><i class="fa-solid fa-file-arrow-up"></i> Upload a Prescription</a>
   <div class="nk-group"><h2>Menu</h2><?php foreach ( nk_links() as $t => $l ) echo '<a href="' . $l[0] . '"><i class="fa-solid fa-' . $l[1] . '"></i>' . $t . '<i class="fa-solid fa-chevron-right"></i></a>'; ?></div>
   <div class="nk-group"><h2>Help</h2>
