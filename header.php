@@ -884,13 +884,26 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
 })();
 </script>
 <?php wp_body_open(); ?>
-<header class="nk-header">
-  <a class="nk-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="Ndaki Pharmacy logo"><span>Ndaki <em>Pharmacy</em><small>Care Beyond Medicine</small></span></a>
-  <nav class="nk-nav" aria-label="Primary"><?php foreach ( nk_links() as $t => $l ) echo '<a class="' . ( 'Contact' === $t ? 'nk-btn' : '' ) . '" href="' . $l[0] . '">' . $t . '</a>'; ?></nav>
+<header class="nk-hd">
+  <a class="nk-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="Ndaki Pharmacy logo">
+    <span><b>Ndaki <em>Pharmacy</em></b><small>Care Beyond Medicine</small></span></a>
+  <nav class="nk-menu" aria-label="Primary">
+    <a class="<?php echo is_front_page() ? 'on' : ''; ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>"><i class="fa-solid fa-house"></i> Home</a>
+    <div class="nk-drop">
+      <a class="<?php echo function_exists( 'is_woocommerce' ) && is_woocommerce() ? 'on' : ''; ?>" href="<?php echo nk_shop(); ?>"><i class="fa-solid fa-bag-shopping"></i> Shop <i class="fa-solid fa-chevron-down"></i></a>
+      <div class="nk-sub-menu"><a href="<?php echo nk_shop(); ?>">All products</a><?php
+        $cats = taxonomy_exists( 'product_cat' ) ? get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true, 'number' => 12 ) ) : array();
+        if ( ! is_wp_error( $cats ) ) foreach ( $cats as $c ) echo '<a href="' . esc_url( get_term_link( $c ) ) . '">' . esc_html( $c->name ) . '</a>';
+      ?></div>
+    </div>
+    <a class="<?php echo is_page( 'about-us' ) ? 'on' : ''; ?>" href="<?php echo nk_url( 'about-us' ); ?>"><i class="fa-solid fa-users"></i> About Us</a>
+    <a class="<?php echo is_page( 'submit-prescription' ) ? 'on' : ''; ?>" href="<?php echo nk_url( 'submit-prescription' ); ?>"><i class="fa-solid fa-file-medical"></i> Submit Prescription</a>
+  </nav>
   <div class="nk-s"><form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-    <input type="search" name="s" placeholder="Search medicines, health products..." aria-label="Search products"><input type="hidden" name="post_type" value="product">
-    <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form></div>
-  <a class="nk-cart" href="<?php echo function_exists( 'wc_get_cart_url' ) ? esc_url( wc_get_cart_url() ) : '#'; ?>" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><?php echo nk_cart(); ?></a>
+    <i class="fa-solid fa-magnifying-glass"></i><input type="search" name="s" placeholder="Search medicines, health products..." aria-label="Search products"><input type="hidden" name="post_type" value="product">
+    <button type="submit">Search</button></form></div>
+  <a class="nk-btn nk-call" href="<?php echo nk_url( 'contact' ); ?>"><i class="fa-solid fa-phone"></i> Contact <i class="fa-solid fa-chevron-right"></i></a>
+  <a class="nk-basket" href="<?php echo function_exists( 'wc_get_cart_url' ) ? esc_url( wc_get_cart_url() ) : '#'; ?>" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><?php echo nk_cart(); ?></a>
 </header>
 <div class="nk-drawer" id="nkDrawer" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="nk-top"><strong>Ndaki Pharmacy</strong><button type="button" data-nk-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
