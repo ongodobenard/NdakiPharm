@@ -19,7 +19,7 @@ $th_pg = function ( array $slugs, $fallback ) {
     return home_url( $fallback );
 };
 
-$th_wa    = preg_replace( '/\D+/', '', $th_opt( array( 'travotech_wa', 'trovatech_wa' ), '254720737151' ) );
+$th_wa    = preg_replace( '/\D+/', '', $th_opt( array( 'travotech_wa', 'trovatech_wa' ), '254713864580' ) );
 $th_phone = $th_opt( array( 'travotech_phone_display', 'trovatech_phone_display' ), '+254 720 737 151' );
 $th_email = function_exists( 'travotech_email' ) ? travotech_email() : $th_opt( array( 'travotech_email', 'trovatech_email' ), 'sales@travotechagencies.co.ke' );
 $th_addr  = function_exists( 'travotech_address' ) ? travotech_address() : $th_opt( array( 'travotech_location', 'trovatech_location' ), 'Nairobi, Kenya' );

@@ -5,8 +5,8 @@ Template Name: Projects
 
 /* ---- pj-v1: edit these to match your business ---- */
 $pj_phone_show = '0720737151';
-$pj_phone_link = '+254720737151';
-$pj_wa         = '254720737151';
+$pj_phone_link = '+254713864580';
+$pj_wa         = '254713864580';
 $pj_email      = 'sales@travotechagencies.co.ke';
 $contact       = home_url( '/contact/' );
 $shop          = ( function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) ? get_permalink( wc_get_page_id( 'shop' ) ) : home_url( '/shop/' );

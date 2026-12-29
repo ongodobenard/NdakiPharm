@@ -6,7 +6,7 @@ $d    = $all[ $slug ];
 require_once __DIR__ . '/lab-faq-extra.php';
 $d['faq'] += th_lab_more_faq( $slug );
 $img  = get_template_directory_uri() . '/assets/js/images/' . $d['img'];
-$wa   = 'https://wa.me/254720737151?text=';
+$wa   = 'https://wa.me/254713864580?text=';
 
 $items = array(); $cat = '';
 if ( function_exists( 'wc_get_products' ) ) {

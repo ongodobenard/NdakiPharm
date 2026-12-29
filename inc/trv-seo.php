@@ -169,7 +169,7 @@ if ( ! trv_seo_plugin_active() ) {
             'name'        => 'Ndaki Pharmacy',
             'url'         => home_url( '/' ),
             'description' => 'Affordable, professional laboratory and hospital equipment supplier in Nairobi, serving Thika and all of Kenya.',
-            'telephone'   => '+254720737151',
+            'telephone'   => '+254713864580',
             'email'       => 'sales@travotechagencies.co.ke',
             'address'     => array(
                 '@type'           => 'PostalAddress',

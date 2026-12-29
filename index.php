@@ -18,7 +18,7 @@ $hp_pg   = function ( array $slugs, $fallback ) {
 };
 $hp_contact = $hp_pg( array( 'contact', 'contact-us' ), '/contact/' );
 $hp_about_u = $hp_pg( array( 'about-us', 'about' ), '/about-us/' );
-$hp_wa      = preg_replace( '/\D+/', '', (string) get_option( 'travotech_wa', '254720737151' ) );
+$hp_wa      = preg_replace( '/\D+/', '', (string) get_option( 'travotech_wa', '254713864580' ) );
 
 $hp_trust = array(
 	array( 'fa-shield-halved', 'Quality assured products' ),

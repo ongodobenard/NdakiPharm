@@ -78,7 +78,7 @@ function travotech_enqueue() {
 add_action( 'wp_enqueue_scripts', 'travotech_enqueue' );
 
 // ─── HELPERS ──────────────────────────────────
-function travotech_wa()      { return get_option( 'travotech_wa',      '254720737151' ); }
+function travotech_wa()      { return get_option( 'travotech_wa',      '254713864580' ); }
 function travotech_phone()   { return get_option( 'travotech_phone',   '+254 720 737 151' ); }
 function travotech_address() { return get_option( 'travotech_address', 'Nairobi, Kenya' ); }
 function travotech_tagline() { return get_option( 'travotech_tagline', 'Trusted Care, Delivered Daily' ); }
@@ -697,7 +697,7 @@ function travotech_send_customer_confirmation( $email, $fname, $lname, $phone, $
     }
 
     // ── FIX: Use STORE WhatsApp number so customer contacts the shop, not themselves ──
-    $store_wa = preg_replace( '/[^0-9]/', '', function_exists( 'travotech_wa' ) ? travotech_wa() : '254720737151' );
+    $store_wa = preg_replace( '/[^0-9]/', '', function_exists( 'travotech_wa' ) ? travotech_wa() : '254713864580' );
 
     $html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#eefcfc;">
     <table width="100%" cellpadding="0" cellspacing="0" style="background:#eefcfc;padding:30px 0;">
@@ -775,7 +775,7 @@ function travotech_send_customer_confirmation( $email, $fname, $lname, $phone, $
 
           <tr><td style="padding:24px 32px;text-align:center;">
             <a href="https://wa.me/' . esc_attr( $store_wa ) . '" style="display:inline-block;background:#25d366;color:#fff;padding:12px 24px;border-radius:14px !important;font-size:14px;font-weight:800;text-decoration:none;margin:0 6px 10px;">Chat on WhatsApp</a>
-            <a href="tel:+254720737151" style="display:inline-block;background:#0a55d9;color:#fff;padding:12px 24px;border-radius:14px !important;font-size:14px;font-weight:800;text-decoration:none;margin:0 6px 10px;">Call Us</a>
+            <a href="tel:+254713864580" style="display:inline-block;background:#0a55d9;color:#fff;padding:12px 24px;border-radius:14px !important;font-size:14px;font-weight:800;text-decoration:none;margin:0 6px 10px;">Call Us</a>
           </td></tr>
 
           <tr><td style="background:#f9fefe;border-top:2px solid #e5fbfb;padding:16px 32px;text-align:center;">
@@ -1080,7 +1080,7 @@ function travotech_settings_page() {
                     <th>WhatsApp Number</th>
                     <td>
                         <input type="text" name="travotech_wa" value="<?php echo esc_attr( travotech_wa() ); ?>" class="regular-text">
-                        <p class="description">Numbers only, no spaces or + e.g. <strong>254720737151</strong></p>
+                        <p class="description">Numbers only, no spaces or + e.g. <strong>254713864580</strong></p>
                     </td>
                 </tr>
                 <tr>

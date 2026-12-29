@@ -11,8 +11,8 @@ $rp_restock = '10%';
 $rp_updated = 'November 2026';
 
 $rp_phone_show = '0720737151';
-$rp_phone_link = '+254720737151';
-$rp_wa = '254720737151';
+$rp_phone_link = '+254713864580';
+$rp_wa = '254713864580';
 $rp_email = 'sales@travotechagencies.co.ke';
 $contact = home_url( '/contact/' );
 $shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
