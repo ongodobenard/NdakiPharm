@@ -42,3 +42,5 @@ add_action( 'pre_get_posts', function ( $q ) {
 }, PHP_INT_MAX );
 
 require_once __DIR__ . '/rx.php';
+
+require_once __DIR__ . '/contact.php';

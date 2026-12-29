@@ -473,3 +473,17 @@ html body .nk-how ol{flex:1;display:flex;flex-direction:column}
 html body .nk-how li{flex:1}
 html body .nk-how li:last-child{flex:none}
 }
+/* nk-contact */
+html body .nk-reach{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-areas:"info form";gap:20px;margin-bottom:28px}
+html body main.nk .nk-reach>section.nk-form{grid-area:form;margin:0}
+html body .nk-reach-info{grid-area:info;background:#eef5ff;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
+html body main.nk .nk-reach-info h2{text-align:left;margin:0}
+html body .nk-reach-info>a,html body .nk-reach-info>div{flex:1;display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:12px 14px;color:#082a6b;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.nk-reach-info i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#0a55d9;color:#fff;font-size:1.1rem}
+.nk-reach-info b{display:block;font-size:.8rem;color:#24913a}
+.nk-map iframe{display:block;width:100%;height:380px;border:1px solid #d5e4fb;border-radius:14px}
+@media(max-width:900px){
+html body .nk-reach{grid-template-columns:1fr;grid-template-areas:"form" "info"}
+html body .nk-reach-info{padding:16px}
+.nk-map iframe{height:280px}
+}
