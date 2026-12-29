@@ -1,4 +1,4 @@
-/* Travotech Agencies — main.js */
+/* Ndaki Pharmacy — main.js */
 
 // ─── HERO SLIDER (exact from prototype) ───────
 let cur = 0;

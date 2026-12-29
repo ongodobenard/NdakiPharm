@@ -4,7 +4,7 @@ Template Name: About Us
 */
 if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) ) {
     add_filter( 'pre_get_document_title', function () {
-        return 'About Travotech Agencies | Laboratory & Healthcare Supplier Kenya';
+        return 'About Ndaki Pharmacy | Laboratory & Healthcare Supplier Kenya';
     } );
 }
 get_header();
@@ -30,7 +30,7 @@ $ab_team = array(
 /* Meta description (skipped when Yoast or Rank Math handles it) */
 if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) ) {
     add_action( 'wp_head', function () {
-        echo '<meta name="description" content="' . esc_attr( 'Travotech Agencies Limited is a trusted supplier of quality pharmaceutical, laboratory and healthcare products in Nairobi and across Kenya. Meet our mission, values and team.' ) . '">' . "\n";
+        echo '<meta name="description" content="' . esc_attr( 'Ndaki Pharmacy is a trusted supplier of quality pharmaceutical, laboratory and healthcare products in Nairobi and across Kenya. Meet our mission, values and team.' ) . '">' . "\n";
     }, 1 );
 }
 ?>
@@ -38,11 +38,11 @@ if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) ) {
 <?php echo wp_json_encode( array(
     '@context' => 'https://schema.org',
     '@type'    => 'AboutPage',
-    'name'     => 'About Travotech Agencies Limited',
+    'name'     => 'About Ndaki Pharmacy',
     'url'      => get_permalink(),
     'about'    => array(
         '@type' => 'Organization',
-        'name'  => 'Travotech Agencies Limited',
+        'name'  => 'Ndaki Pharmacy',
         'url'   => home_url( '/' ),
         'areaServed' => 'Kenya',
     ),
@@ -200,11 +200,11 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 <main class="ab">
 
 <div class="ab-hero">
-<img src="<?php echo $img . $ab_hero; ?>" alt="Travotech Agencies Limited healthcare and pharmacy team in Kenya" width="1600" height="500" fetchpriority="high">
+<img src="<?php echo $img . $ab_hero; ?>" alt="Ndaki Pharmacy healthcare and pharmacy team in Kenya" width="1600" height="500" fetchpriority="high">
 <div class="ab-hero-in">
 <h1>Trusted Laboratory, Pharmaceutical &amp; Healthcare Supplier in Kenya</h1>
 <span class="ab-hero-line"></span>
-<p>Travotech Agencies Limited supplies quality laboratory equipment, pharmaceutical and healthcare products to hospitals, clinics, pharmacies and laboratories in Nairobi and across Kenya.</p>
+<p>Ndaki Pharmacy supplies quality laboratory equipment, pharmaceutical and healthcare products to hospitals, clinics, pharmacies and laboratories in Nairobi and across Kenya.</p>
 </div>
 </div>
 
@@ -213,7 +213,7 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 <div>
 <span class="ab-pill">About Us</span>
 <h2>Who <span>We Are</span></h2>
-<p>Travotech Agencies Limited is a trusted provider of quality pharmaceutical, laboratory and healthcare products in Kenya. We are committed to improving health and wellness through safe, reliable and affordable products.</p>
+<p>Ndaki Pharmacy is a trusted provider of quality pharmaceutical, laboratory and healthcare products in Kenya. We are committed to improving health and wellness through safe, reliable and affordable products.</p>
 <div class="ab-who-line"></div>
 </div>
 <div class="ab-tiles">
@@ -223,7 +223,7 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 <div class="ab-tile"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><b>Better Health</b></div>
 </div>
 <div class="ab-who-img">
-<img src="<?php echo $img . $ab_who; ?>" alt="Travotech Agencies Limited, pharmaceutical and laboratory equipment supplier in Nairobi" width="600" height="450" loading="lazy">
+<img src="<?php echo $img . $ab_who; ?>" alt="Ndaki Pharmacy, pharmaceutical and laboratory equipment supplier in Nairobi" width="600" height="450" loading="lazy">
 </div>
 </div>
 </section>
@@ -264,10 +264,10 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 
 <section class="ab-why">
 <div class="ab-why-img">
-<img src="<?php echo $img . $ab_why; ?>" alt="Healthcare professionals supporting Travotech customers" width="800" height="600" loading="lazy">
+<img src="<?php echo $img . $ab_why; ?>" alt="Healthcare professionals supporting Ndaki Pharmacy customers" width="800" height="600" loading="lazy">
 </div>
 <div class="ab-why-txt">
-<h2>Why Choose Travotech</h2>
+<h2>Why Choose Ndaki Pharmacy</h2>
 <p>We are your trusted healthcare partner, offering quality products and professional support.</p>
 <ul class="ab-ticks">
 <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Wide range of genuine pharmaceutical and laboratory products</li>
@@ -282,7 +282,7 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 <img src="<?php echo $img . $ab_quality; ?>" alt="" aria-hidden="true" loading="lazy">
 <div class="ab-commit-in">
 <h2>Our Commitment to Quality</h2>
-<p>At Travotech Agencies Limited, quality is at the heart of everything we do. We source our products from verified and reputable suppliers and adhere to strict quality assurance standards.</p>
+<p>At Ndaki Pharmacy, quality is at the heart of everything we do. We source our products from verified and reputable suppliers and adhere to strict quality assurance standards.</p>
 <a class="ab-btn" href="<?php echo esc_url( $shop ); ?>">Browse products <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 </section>
@@ -304,7 +304,7 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 <?php foreach ( $ab_team as $m ) : ?>
 <article class="ab-member">
 <div class="ab-member-img">
-<img src="<?php echo $img . esc_attr( $m[0] ); ?>" alt="<?php echo esc_attr( $m[1] . ', ' . $m[2] . ' at Travotech Agencies Limited' ); ?>" width="400" height="420" loading="lazy">
+<img src="<?php echo $img . esc_attr( $m[0] ); ?>" alt="<?php echo esc_attr( $m[1] . ', ' . $m[2] . ' at Ndaki Pharmacy' ); ?>" width="400" height="420" loading="lazy">
 </div>
 <div class="ab-member-body">
 <h3><?php echo esc_html( $m[1] ); ?></h3>

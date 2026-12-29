@@ -1,6 +1,6 @@
 <?php
 /**
- * Travotech Agencies - front-page.php (Home page)
+ * Ndaki Pharmacy - front-page.php (Home page)
  * Uses the theme variables from header.php (--th-g, --th-dk, --th-red ...).
  * All classes are prefixed hp- so nothing clashes with old CSS.
  */
@@ -88,13 +88,13 @@ if ( function_exists( 'wc_get_products' ) ) {
 }
 
 /* ---------- SEO: description + schema (skipped if an SEO plugin is active) ---------- */
-$hp_desc = 'Travotech Agencies supplies quality laboratory and hospital equipment in Nairobi, Thika and across Kenya: monitoring, laboratory, diagnostic and medical consumables with fast delivery.';
+$hp_desc = 'Ndaki Pharmacy supplies quality laboratory and hospital equipment in Nairobi, Thika and across Kenya: monitoring, laboratory, diagnostic and medical consumables with fast delivery.';
 if ( ! defined( 'WPSEO_VERSION' ) && ! class_exists( 'RankMath' ) ) {
 	echo '<meta name="description" content="' . esc_attr( $hp_desc ) . '">' . "\n";
 }
 echo '<script type="application/ld+json">' . wp_json_encode( array(
 	'@context' => 'https://schema.org', '@type' => 'Organization',
-	'name' => 'Travotech Agencies', 'url' => home_url( '/' ),
+	'name' => 'Ndaki Pharmacy', 'url' => home_url( '/' ),
 	'description' => $hp_desc, 'areaServed' => 'Kenya',
 	'contactPoint' => array( '@type' => 'ContactPoint', 'telephone' => '+' . $hp_wa, 'contactType' => 'sales' ),
 ), JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
@@ -225,11 +225,11 @@ echo '<script type="application/ld+json">' . wp_json_encode( array(
 
 	<!-- HERO: one image, no slider -->
 	<section class="hp-hero" aria-labelledby="hp-h1">
-		<img src="<?php echo esc_url( $hp_hero ); ?>" alt="Laboratory and hospital equipment supplied by Travotech Agencies in Kenya" width="1600" height="700" fetchpriority="high" decoding="async">
+		<img src="<?php echo esc_url( $hp_hero ); ?>" alt="Laboratory and hospital equipment supplied by Ndaki Pharmacy in Kenya" width="1600" height="700" fetchpriority="high" decoding="async">
 		<div class="hp-wrap">
 			<div class="hp-hero-txt">
 				<h1 id="hp-h1">Laboratory &amp; Hospital Equipment Supplier in Kenya</h1>
-				<p>Quality, reliability and better healthcare. Travotech Agencies supplies monitoring, laboratory and diagnostic equipment to hospitals, clinics and laboratories in Nairobi, Thika and across Kenya.</p>
+				<p>Quality, reliability and better healthcare. Ndaki Pharmacy supplies monitoring, laboratory and diagnostic equipment to hospitals, clinics and laboratories in Nairobi, Thika and across Kenya.</p>
 				<div class="hp-hero-btns">
 					<a class="hp-btn hp-btn-red" href="<?php echo esc_url( $hp_shop ); ?>"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Shop equipment</a>
 					<a class="hp-btn hp-btn-ghost" href="<?php echo esc_url( $hp_contact ); ?>"><i class="fa-solid fa-phone" aria-hidden="true"></i> Request a quote</a>
@@ -239,7 +239,7 @@ echo '<script type="application/ld+json">' . wp_json_encode( array(
 	</section>
 
 	<!-- TRUST STRIP -->
-	<section class="hp-trust" aria-label="Why buy from Travotech">
+	<section class="hp-trust" aria-label="Why buy from Ndaki Pharmacy">
 		<div class="hp-wrap">
 			<ul>
 				<?php foreach ( $hp_trust as $t ) : ?>
@@ -310,10 +310,10 @@ echo '<script type="application/ld+json">' . wp_json_encode( array(
 	<!-- ABOUT -->
 	<section class="hp-sec alt" aria-labelledby="hp-about-h">
 		<div class="hp-wrap hp-about">
-			<img src="<?php echo esc_url( $hp_about ); ?>" alt="Travotech Agencies laboratory and hospital supplies" loading="lazy" width="640" height="440">
+			<img src="<?php echo esc_url( $hp_about ); ?>" alt="Ndaki Pharmacy laboratory and hospital supplies" loading="lazy" width="640" height="440">
 			<div>
-				<h2 id="hp-about-h">About Travotech Agencies</h2>
-				<p>Travotech Agencies is a trusted supplier of laboratory and hospital equipment in Kenya. We help hospitals, clinics, laboratories and healthcare professionals find reliable, affordable and innovative solutions.</p>
+				<h2 id="hp-about-h">About Ndaki Pharmacy</h2>
+				<p>Ndaki Pharmacy is a trusted supplier of laboratory and hospital equipment in Kenya. We help hospitals, clinics, laboratories and healthcare professionals find reliable, affordable and innovative solutions.</p>
 				<ul class="hp-ticks">
 					<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Genuine laboratory and hospital equipment</li>
 					<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Advice from a team that knows the products</li>
@@ -327,7 +327,7 @@ echo '<script type="application/ld+json">' . wp_json_encode( array(
 	<!-- WHY CHOOSE US -->
 	<section class="hp-sec" aria-labelledby="hp-why-h">
 		<div class="hp-wrap">
-			<div class="hp-head"><h2 id="hp-why-h">Why Choose Travotech Agencies?</h2></div>
+			<div class="hp-head"><h2 id="hp-why-h">Why Choose Ndaki Pharmacy?</h2></div>
 			<div class="hp-why">
 				<?php foreach ( $hp_why as $w ) : ?>
 				<div>
@@ -364,7 +364,7 @@ echo '<script type="application/ld+json">' . wp_json_encode( array(
 		<div class="hp-wrap">
 			<div>
 				<h2 id="hp-cta-h">Let&rsquo;s Build a Healthier Future Together</h2>
-				<p>Partner with Travotech Agencies for all your laboratory and hospital equipment needs.</p>
+				<p>Partner with Ndaki Pharmacy for all your laboratory and hospital equipment needs.</p>
 			</div>
 			<a class="hp-btn hp-btn-red" href="<?php echo esc_url( $hp_contact ); ?>"><i class="fa-solid fa-phone" aria-hidden="true"></i> Contact us</a>
 		</div>

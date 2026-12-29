@@ -89,7 +89,7 @@ foreach ( $d['faq'] as $q => $a ) { $schema[] = array( '@type' => 'Question', 'n
     <section class="tt-hero tt-hero--static" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
         <div class="tt-track">
             <div class="tt-slide is-active">
-                <img class="tt-bg" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $tt_eyebrow . ' supplied by Travotech Agencies in Kenya' ); ?>" width="1600" height="700" decoding="async" fetchpriority="high">
+                <img class="tt-bg" src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $tt_eyebrow . ' supplied by Ndaki Pharmacy in Kenya' ); ?>" width="1600" height="700" decoding="async" fetchpriority="high">
                 <div class="hp-wrap">
                     <div class="tt-copy">
                         <span class="tt-eyebrow"><?php echo esc_html( $tt_eyebrow ); ?></span>

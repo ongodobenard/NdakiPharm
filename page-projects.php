@@ -31,7 +31,7 @@ foreach ( $pj_projects as $x ) { $pj_counties[ $x[2] ] = true; }
 $pj_counties = array_keys( $pj_counties );
 
 $pj_faq = array(
-    array( 'Who offers professional medical equipment installation in Kenya?', 'Travotech Agencies supplies and installs laboratory and hospital equipment for hospitals, clinics, pharmacies, schools and laboratories in Nairobi, Kisumu, Nyeri and across Kenya.' ),
+    array( 'Who offers professional medical equipment installation in Kenya?', 'Ndaki Pharmacy supplies and installs laboratory and hospital equipment for hospitals, clinics, pharmacies, schools and laboratories in Nairobi, Kisumu, Nyeri and across Kenya.' ),
     array( 'Do you serve Kisumu, Nyeri and other counties, not only Nairobi?', 'Yes. We deliver and support customers in Nairobi, Kisumu, Nyeri, Mombasa, Nakuru, Eldoret, Thika, Meru and many other counties.' ),
     array( 'Are your prices affordable for small clinics?', 'We aim to give fair, clear pricing for individual buyers, small clinics and institutions that buy in bulk. Send us your list and we will send a quotation.' ),
     array( 'Do you train our staff after installation?', 'Our team can guide your staff on safe daily use and basic care, and we stay available for questions after the sale.' ),
@@ -45,7 +45,7 @@ $pj_faq = array(
     array( 'Can I pay by M-Pesa or bank transfer?', 'Yes. We accept M-Pesa, bank transfer and other methods shown at checkout or on your quotation.' ),
 );
 
-$pj_title = 'Medical Equipment Projects in Kenya | Travotech Agencies';
+$pj_title = 'Medical Equipment Projects in Kenya | Ndaki Pharmacy';
 $pj_desc  = 'Top, professional and affordable medical equipment supply and installation in Nairobi, Kisumu, Nyeri and across Kenya.';
 
 if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) ) {
@@ -73,7 +73,7 @@ foreach ( $pj_faq as $q ) {
     'name'       => 'Our Projects',
     'url'        => get_permalink(),
     'description'=> $pj_desc,
-    'publisher'  => array( '@type' => 'Organization', 'name' => 'Travotech Agencies Limited', 'url' => home_url( '/' ), 'areaServed' => 'Kenya' ),
+    'publisher'  => array( '@type' => 'Organization', 'name' => 'Ndaki Pharmacy', 'url' => home_url( '/' ), 'areaServed' => 'Kenya' ),
     'mainEntity' => array( '@type' => 'ItemList', 'itemListElement' => $pj_items ),
 ), JSON_UNESCAPED_SLASHES ); ?>
 </script>
@@ -328,9 +328,9 @@ html body main.pj .pj-top-txt p{max-width:880px;}
 <!-- WHY -->
 <section class="pj-sec alt" aria-labelledby="pj-why-h">
 <div class="pj-wrap">
-<div class="pj-head"><h2 id="pj-why-h">Why Kenyan Facilities Choose Travotech Agencies</h2></div>
+<div class="pj-head"><h2 id="pj-why-h">Why Kenyan Facilities Choose Ndaki Pharmacy</h2></div>
 <div class="pj-copy">
-<p>Looking for the best supplier of professional, affordable medical and laboratory equipment in Kenya? Travotech Agencies helps hospitals, clinics, pharmacies, schools and laboratories get the right equipment at a fair price, with professional installation and friendly support. Whether you are in Nairobi, Kisumu, Nyeri or another county, we make the process simple from the first call to the final handover.</p>
+<p>Looking for the best supplier of professional, affordable medical and laboratory equipment in Kenya? Ndaki Pharmacy helps hospitals, clinics, pharmacies, schools and laboratories get the right equipment at a fair price, with professional installation and friendly support. Whether you are in Nairobi, Kisumu, Nyeri or another county, we make the process simple from the first call to the final handover.</p>
 </div>
 <div class="pj-feat">
 <div><i class="fa-solid fa-user-doctor" aria-hidden="true"></i><h3>Professional team</h3><p>Experienced staff who understand hospital and laboratory equipment.</p></div>

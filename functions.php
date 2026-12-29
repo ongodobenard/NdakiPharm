@@ -1,6 +1,6 @@
 <?php
 /**
- * Travotech Agencies — functions.php
+ * Ndaki Pharmacy — functions.php
  * Updated: April 2026
  *
  * CHANGES:
@@ -379,14 +379,14 @@ function travotech_contact() {
         wp_send_json_error( [ 'msg' => 'Please enter your message (at least 5 characters).' ] );
 
     $to      = travotech_email();
-    $subject = "[Travotech Contact] {$dept} - {$name}";
+    $subject = "[Ndaki Pharmacy Contact] {$dept} - {$name}";
     $body    = "New contact form submission from travotechagencies.co.ke\n\n";
     $body   .= "Name:        {$name}\n";
     $body   .= "Email:       {$email}\n";
     $body   .= "Phone:       {$phone}\n";
     $body   .= "Department:  {$dept}\n\n";
     $body   .= "Message:\n{$msg}\n\n";
-    $body   .= "Sent via Travotech Agencies website contact form.\n";
+    $body   .= "Sent via Ndaki Pharmacy website contact form.\n";
 
     $headers = [
         'Content-Type: text/plain; charset=UTF-8',
@@ -457,7 +457,7 @@ function travotech_submit_prescription() {
     }
 
     $to      = 'sales@travotechagencies.co.ke';
-    $subject = '[Travotech Prescription] ' . $fname . ' ' . $lname . ' - ' . $phone;
+    $subject = '[Ndaki Pharmacy Prescription] ' . $fname . ' ' . $lname . ' - ' . $phone;
     $body    = "New Prescription Submission from travotechagencies.co.ke\n\n";
     $body   .= "================================\n";
     $body   .= "PATIENT DETAILS\n";
@@ -555,7 +555,7 @@ function travotech_build_and_send_order( $args ) {
 
             if ( $notes ) $order->add_order_note( 'Customer note: ' . $notes, 1 );
             $order->add_order_note(
-                'Order placed via Travotech ' . ( $via === 'whatsapp' ? 'WhatsApp button' : 'website checkout' ) . '.',
+                'Order placed via Ndaki Pharmacy ' . ( $via === 'whatsapp' ? 'WhatsApp button' : 'website checkout' ) . '.',
                 0
             );
 
@@ -1058,7 +1058,7 @@ function travotech_wc_order_badge() {
 
 // ─── ADMIN SETTINGS PAGE ──────────────────────
 function travotech_admin_menu() {
-    add_menu_page( 'Travotech Settings', 'Travotech Settings', 'manage_options', 'medicare-settings', 'travotech_settings_page', 'dashicons-heart', 60 );
+    add_menu_page( 'Ndaki Pharmacy Settings', 'Ndaki Pharmacy Settings', 'manage_options', 'medicare-settings', 'travotech_settings_page', 'dashicons-heart', 60 );
 }
 add_action( 'admin_menu', 'travotech_admin_menu' );
 
@@ -1072,7 +1072,7 @@ function travotech_settings_page() {
     }
     ?>
     <div class="wrap">
-        <h1>Travotech Settings</h1>
+        <h1>Ndaki Pharmacy Settings</h1>
         <form method="post">
             <?php wp_nonce_field( 'travotech_settings_save' ); ?>
             <table class="form-table">

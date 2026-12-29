@@ -9,7 +9,7 @@ function th_lab_pages() {
         'h1' => 'Orthopedic and Homecare Products in Nairobi, Kenya', 'kw' => 'orthopedic products in Kenya',
         'title' => 'Orthopedic Products in Kenya | Homecare & Rehab Supplies Nairobi',
         'desc' => 'Affordable orthopedic, rehabilitation and homecare products in Kenya: supports, braces and mobility aids from a Nairobi supplier.',
-        'answer' => 'Travotech Agencies supplies orthopedic, rehabilitation and homecare products from Nairobi, with delivery across Kenya. Browse the products below or ask for a quote on WhatsApp.',
+        'answer' => 'Ndaki Pharmacy supplies orthopedic, rehabilitation and homecare products from Nairobi, with delivery across Kenya. Browse the products below or ask for a quote on WhatsApp.',
         'intro' => 'Find affordable orthopedic products in Kenya for recovery at home, physiotherapy clinics, hospitals and care homes. Tell us who the item is for and we will help you choose a suitable size and type.',
         'sections' => array(
             'Orthopedic supports and braces' => '<ul><li>Knee, ankle and wrist supports</li><li>Back and lumbar belts</li><li>Cervical collars</li><li>Arm slings and splints</li></ul>',
@@ -17,7 +17,7 @@ function th_lab_pages() {
             'Best and affordable orthopedic supplier in Nairobi' => '<p>Looking for the best price or cheap orthopedic products in Nairobi? Compare size, material, weight limit and fit as well as cost. A trusted supplier confirms availability and price in writing before you pay. Ask your doctor or physiotherapist which support suits your condition.</p>',
             'Orthopedic product delivery across Kenya' => '<p>We serve Nairobi, Thika, Kiambu, Machakos, Nakuru, Eldoret, Kisumu, Mombasa, Meru and Nyeri. Delivery time and cost are confirmed with your order.</p>' ),
         'faq' => array(
-            'Where can I buy orthopedic products in Nairobi?' => 'Order from Travotech Agencies online, by phone or on WhatsApp at +254 720 737 151.',
+            'Where can I buy orthopedic products in Nairobi?' => 'Order from Ndaki Pharmacy online, by phone or on WhatsApp at +254 720 737 151.',
             'How much do orthopedic supports cost in Kenya?' => 'Price depends on the type, size and material. Listed products show their current price.',
             'Where can I get affordable wheelchairs in Kenya?' => 'Send us the user weight and intended use, and we will quote the options available.',
             'How do I choose the right knee brace size?' => 'Measure as the product instructions show, often around the knee or thigh, or ask a physiotherapist.',
@@ -33,11 +33,11 @@ function th_lab_pages() {
     $more = array(
         'school-laboratory-equipment-kenya' => array( 'Best and affordable school lab equipment in Nairobi',
             '<p>Schools searching for top, affordable or cheap science lab equipment in Kenya should compare quality, quantity and delivery, not price alone. A trusted school lab supplier in Nairobi gives an itemised quote for microscopes, glassware and physics apparatus.</p>',
-            array( 'Who is a trusted school lab equipment supplier in Kenya?' => 'Choose one that quotes in writing and confirms stock. Travotech Agencies does this from Nairobi.',
+            array( 'Who is a trusted school lab equipment supplier in Kenya?' => 'Choose one that quotes in writing and confirms stock. Ndaki Pharmacy does this from Nairobi.',
                    'Do you supply microscopes for schools?' => 'Yes. Tell us the class level and quantity for a quotation.' ) ),
         'hospital-laboratory-equipment-kenya' => array( 'Affordable medical laboratory equipment in Nairobi',
             '<p>Whether you want the best analyzer, a low cost centrifuge or an affordable autoclave in Kenya, match the machine to your sample load and check servicing. Clinics in Nairobi can ask us for a written quote before buying.</p>',
-            array( 'Where can I find affordable lab machines in Kenya?' => 'Ask Travotech Agencies for options that fit your budget and tests.',
+            array( 'Where can I find affordable lab machines in Kenya?' => 'Ask Ndaki Pharmacy for options that fit your budget and tests.',
                    'What should I ask a medical equipment supplier?' => 'Ask about price, warranty, spare parts, training and delivery time.' ) ),
         'school-laboratory-chemicals-reagents-kenya' => array( 'Affordable school lab chemicals and reagents in Kenya',
             '<p>For cheap but properly labelled school chemicals in Nairobi, send one complete list early in the term. Compare pack sizes and grades, and buy from a trusted supplier that can provide safety information.</p>',
@@ -45,11 +45,11 @@ function th_lab_pages() {
                    'Do you supply KCSE practical chemicals?' => 'Send your school requirement list and we will confirm what is available.' ) ),
         'hospital-laboratory-chemicals-reagents-kenya' => array( 'Trusted laboratory reagent supplier in Nairobi',
             '<p>Laboratories looking for affordable reagents and chemistry kits in Kenya should compare cost per test, expiry date and analyzer compatibility. The best value kit is one that suits your method and is stored correctly.</p>',
-            array( 'Where can I get affordable chemistry kits in Kenya?' => 'Request a quote from Travotech Agencies with your monthly test volumes.',
+            array( 'Where can I get affordable chemistry kits in Kenya?' => 'Request a quote from Ndaki Pharmacy with your monthly test volumes.',
                    'Do you supply blood grouping reagents in Nairobi?' => 'Yes. Ask us to confirm pack size and expiry date.' ) ),
         'theatre-icu-equipment-kenya' => array( 'Best value theatre and ICU equipment in Kenya',
             '<p>Hospitals comparing top or affordable ICU beds, patient monitors and theatre lights in Nairobi should check servicing and spare parts alongside price. Cheap equipment without support can cost more later.</p>',
-            array( 'Who supplies affordable ICU equipment in Nairobi?' => 'Travotech Agencies quotes ICU equipment to match your budget and needs.',
+            array( 'Who supplies affordable ICU equipment in Nairobi?' => 'Ndaki Pharmacy quotes ICU equipment to match your budget and needs.',
                    'Do you supply theatre lights in Kenya?' => 'Yes. Tell us whether you need a ceiling or mobile light.' ) ),
     );
     foreach ( $more as $slug => $m ) {
@@ -60,27 +60,27 @@ function th_lab_pages() {
     /* lab-content-v2 */
     $rich = array(
         'school-laboratory-equipment-kenya' => array(
-            'Where to buy school lab equipment in Nairobi' => 'You can buy school laboratory equipment in Nairobi from Travotech Agencies. We quote science lab apparatus for primary, junior secondary (JSS) and senior schools, including microscopes, beakers, test tubes, Bunsen burners and physics kits.',
+            'Where to buy school lab equipment in Nairobi' => 'You can buy school laboratory equipment in Nairobi from Ndaki Pharmacy. We quote science lab apparatus for primary, junior secondary (JSS) and senior schools, including microscopes, beakers, test tubes, Bunsen burners and physics kits.',
             'School laboratory apparatus prices in Kenya' => 'Lab apparatus prices in Kenya depend on material, size and quantity. To get an affordable price list, send your school requirement list with quantities and ask for an itemised quotation.',
             'CBC and KCSE science practical equipment' => 'Preparing CBC lessons or KCSE Physics, Chemistry and Biology practicals? Share the official requirement list early so we can confirm which items are available before the term or exam dates.' ),
         'hospital-laboratory-equipment-kenya' => array(
-            'Where to buy medical laboratory equipment in Nairobi' => 'Travotech Agencies is a medical laboratory equipment supplier in Nairobi serving clinics, hospitals and diagnostic labs. Ask for analyzers, centrifuges, microscopes, autoclaves and laboratory balances.',
+            'Where to buy medical laboratory equipment in Nairobi' => 'Ndaki Pharmacy is a medical laboratory equipment supplier in Nairobi serving clinics, hospitals and diagnostic labs. Ask for analyzers, centrifuges, microscopes, autoclaves and laboratory balances.',
             'Lab equipment prices in Kenya' => 'The price of laboratory machines in Kenya varies with brand, model and capacity. Compare the purchase price together with reagents, consumables, servicing and warranty.',
             'What does a new clinic laboratory need in Kenya?' => 'A new clinic lab usually starts with a microscope, centrifuge, sterilizer and test kits, then adds analyzers as patient numbers grow. Confirm licensing requirements with the relevant Kenyan regulators.' ),
         'school-laboratory-chemicals-reagents-kenya' => array(
-            'Where to buy school laboratory chemicals in Nairobi' => 'Schools can order laboratory chemicals in Nairobi from Travotech Agencies, including acids, alkalis, salts, indicators and food test solutions, subject to availability.',
+            'Where to buy school laboratory chemicals in Nairobi' => 'Schools can order laboratory chemicals in Nairobi from Ndaki Pharmacy, including acids, alkalis, salts, indicators and food test solutions, subject to availability.',
             'School chemicals and reagents price list in Kenya' => 'For a current school reagents price list, send the chemical names, grades, concentrations and quantities. Ordering the whole list together makes prices easier to compare.',
             'Which chemicals are used in KCSE Chemistry practicals?' => 'Common examples are hydrochloric acid, sodium hydroxide, indicators and various salts. Always follow the confidential requirement list issued to your school for each examination.' ),
         'hospital-laboratory-chemicals-reagents-kenya' => array(
-            'Where to buy laboratory reagents in Nairobi' => 'Travotech Agencies supplies medical laboratory reagents and chemistry reagent kits in Nairobi for hospitals, clinics and diagnostic laboratories across Kenya.',
+            'Where to buy laboratory reagents in Nairobi' => 'Ndaki Pharmacy supplies medical laboratory reagents and chemistry reagent kits in Nairobi for hospitals, clinics and diagnostic laboratories across Kenya.',
             'Chemistry reagent kit prices in Kenya' => 'Reagent kit prices depend on the test, pack size and brand. Ask for prices on LFT, UEC, lipid profile, blood grouping and serology products and compare the cost per test.',
             'How do laboratories choose a reagent supplier?' => 'Look for a supplier that confirms analyzer compatibility, expiry dates, storage conditions and delivery time before you order.' ),
         'theatre-icu-equipment-kenya' => array(
-            'Where to buy theatre equipment in Nairobi' => 'Travotech Agencies is a theatre and ICU equipment supplier in Nairobi. Request operating tables, theatre lights, anaesthesia machines, suction machines and patient monitors.',
+            'Where to buy theatre equipment in Nairobi' => 'Ndaki Pharmacy is a theatre and ICU equipment supplier in Nairobi. Request operating tables, theatre lights, anaesthesia machines, suction machines and patient monitors.',
             'ICU bed and theatre equipment prices in Kenya' => 'ICU bed prices in Kenya depend on manual or electric operation and features. Send your list for a written quotation that shows each item separately.',
             'What equipment is needed to set up an ICU?' => 'A basic ICU bed space commonly has an ICU bed, patient monitor, ventilator, infusion and syringe pumps, suction and oxygen supply. Your clinical team should confirm the final list.' ),
         'orthopedic-homecare-products-kenya' => array(
-            'Where to buy orthopedic products in Nairobi' => 'Travotech Agencies is an orthopedic and homecare supplies shop serving Nairobi and Kenya. Ask for knee braces, lumbar belts, cervical collars, arm slings, crutches and wheelchairs.',
+            'Where to buy orthopedic products in Nairobi' => 'Ndaki Pharmacy is an orthopedic and homecare supplies shop serving Nairobi and Kenya. Ask for knee braces, lumbar belts, cervical collars, arm slings, crutches and wheelchairs.',
             'Wheelchair, crutches and knee brace prices in Kenya' => 'Prices depend on size, material and weight capacity. For cheap or affordable options, tell us your budget and the user needs so we can quote suitable items.',
             'What homecare equipment helps after surgery?' => 'People recovering at home may need crutches or a walking frame, a commode chair or a home care bed. Follow the advice of your doctor or physiotherapist.' ),
     );

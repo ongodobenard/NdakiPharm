@@ -1,6 +1,6 @@
 <?php
 /**
- * Travotech Agencies - front-page.php (Home page)
+ * Ndaki Pharmacy - front-page.php (Home page)
  * Uses the theme variables from header.php (--th-g, --th-dk, --th-red ...).
  * All classes are prefixed hp- so nothing clashes with old CSS.
  */
@@ -68,7 +68,7 @@ $hp_card = function ( $p ) use ( $hp_wa ) {
     if ( ! $brs || is_wp_error( $brs ) ) { $brs = get_the_terms( $pid, 'pa_brand' ); }
     $brand = ( $brs && ! is_wp_error( $brs ) ) ? $brs[0]->name : '';
     $pshow = $isvar ? (float) $p->get_variation_price( 'min' ) : (float) $pc;
-    $wamsg = rawurlencode( "Hello Travotech Agencies, I'd like to order: *" . $name . '*' . ( $pc !== '' ? ' - KES ' . number_format( $pshow, 2 ) : '' ) . '. Link: ' . $url );
+    $wamsg = rawurlencode( "Hello Ndaki Pharmacy, I'd like to order: *" . $name . '*' . ( $pc !== '' ? ' - KES ' . number_format( $pshow, 2 ) : '' ) . '. Link: ' . $url );
     ?>
     <article class="hp-card">
         <a class="hp-card-img" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $name ); ?>">
@@ -118,13 +118,13 @@ if ( function_exists( 'wc_get_products' ) ) {
 }
 
 /* ---------- SEO: description + schema (skipped if an SEO plugin is active) ---------- */
-$hp_desc = 'Travotech Agencies supplies quality laboratory and hospital equipment in Nairobi, Thika and across Kenya: monitoring, laboratory, diagnostic and medical consumables with fast delivery.';
+$hp_desc = 'Ndaki Pharmacy supplies quality laboratory and hospital equipment in Nairobi, Thika and across Kenya: monitoring, laboratory, diagnostic and medical consumables with fast delivery.';
 if ( ! defined( 'WPSEO_VERSION' ) && ! class_exists( 'RankMath' ) ) {
     echo '<meta name="description" content="' . esc_attr( $hp_desc ) . '">' . "\n";
 }
 echo '<script type="application/ld+json">' . wp_json_encode( array(
     '@context' => 'https://schema.org', '@type' => 'Organization',
-    'name' => 'Travotech Agencies', 'url' => home_url( '/' ),
+    'name' => 'Ndaki Pharmacy', 'url' => home_url( '/' ),
     'description' => $hp_desc, 'areaServed' => 'Kenya',
     'contactPoint' => array( '@type' => 'ContactPoint', 'telephone' => '+' . $hp_wa, 'contactType' => 'sales' ),
 ), JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
@@ -420,7 +420,7 @@ $tt_slides = array(
         'btn'     => 'Shop ICU & Theatre',
         'icon'    => 'fa-heart-pulse',
         'url'     => home_url( '/product-category/theatre-icu-equipment/' ),
-        'alt'     => 'ICU and theatre equipment supplied by Travotech Agencies in Kenya',
+        'alt'     => 'ICU and theatre equipment supplied by Ndaki Pharmacy in Kenya',
     ),
     array(
         'img'     => 'travotech_orthopedic_hero.webp',
@@ -430,7 +430,7 @@ $tt_slides = array(
         'btn'     => 'Shop Orthopedic & Physio',
         'icon'    => 'fa-bone',
         'url'     => home_url( '/product-category/orthopedic-physiotherapy/' ),
-        'alt'     => 'Orthopedic and physiotherapy equipment supplied by Travotech Agencies in Kenya',
+        'alt'     => 'Orthopedic and physiotherapy equipment supplied by Ndaki Pharmacy in Kenya',
     ),
 );
 ?>
@@ -501,7 +501,7 @@ $tt_slides = array(
     <!-- /tt-hero -->
 
     <!-- TRUST STRIP -->
-    <section class="hp-trust" aria-label="Why buy from Travotech">
+    <section class="hp-trust" aria-label="Why buy from Ndaki Pharmacy">
         <div class="hp-wrap">
             <ul>
                 <?php foreach ( $hp_trust as $t ) : ?>
@@ -592,7 +592,7 @@ if ( $ofr_on ) : ?>
                     <p>Offer ends 31 December 2026. Order online or on WhatsApp.</p>
                     <div class="ofr-btns">
                         <a class="hp-btn hp-btn-red" href="<?php echo esc_url( $hp_shop ); ?>">Shop the offers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                        <a class="hp-btn hp-btn-ghost" href="https://wa.me/<?php echo esc_attr( $hp_wa ); ?>?text=<?php echo rawurlencode( 'Hello Travotech Agencies, I would like to know about your current offers.' ); ?>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
+                        <a class="hp-btn hp-btn-ghost" href="https://wa.me/<?php echo esc_attr( $hp_wa ); ?>?text=<?php echo rawurlencode( 'Hello Ndaki Pharmacy, I would like to know about your current offers.' ); ?>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
                     </div>
                 </div>
                 <div class="ofr-timer" role="timer" aria-live="off" aria-label="Time left for the offer">
@@ -631,10 +631,10 @@ if ( $ofr_on ) : ?>
 	<!-- ABOUT -->
     <section class="hp-sec alt" aria-labelledby="hp-about-h">
         <div class="hp-wrap hp-about">
-            <img src="<?php echo esc_url( $hp_about ); ?>" alt="Travotech Agencies laboratory and hospital supplies" loading="lazy" width="640" height="440">
+            <img src="<?php echo esc_url( $hp_about ); ?>" alt="Ndaki Pharmacy laboratory and hospital supplies" loading="lazy" width="640" height="440">
             <div>
-                <h2 id="hp-about-h">About Travotech Agencies</h2>
-                <p>Travotech Agencies is a trusted supplier of laboratory and hospital equipment in Kenya. We help hospitals, clinics, laboratories and healthcare professionals find reliable, affordable and innovative solutions.</p>
+                <h2 id="hp-about-h">About Ndaki Pharmacy</h2>
+                <p>Ndaki Pharmacy is a trusted supplier of laboratory and hospital equipment in Kenya. We help hospitals, clinics, laboratories and healthcare professionals find reliable, affordable and innovative solutions.</p>
                 <ul class="hp-ticks">
                     <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Genuine laboratory and hospital equipment</li>
                     <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Advice from a team that knows the products</li>
@@ -648,7 +648,7 @@ if ( $ofr_on ) : ?>
     <!-- WHY CHOOSE US -->
     <section class="hp-sec" aria-labelledby="hp-why-h">
         <div class="hp-wrap">
-            <div class="hp-head"><h2 id="hp-why-h">Why Choose Travotech Agencies?</h2></div>
+            <div class="hp-head"><h2 id="hp-why-h">Why Choose Ndaki Pharmacy?</h2></div>
             <div class="hp-why">
                 <?php foreach ( $hp_why as $w ) : ?>
                 <div>
@@ -665,18 +665,18 @@ if ( $ofr_on ) : ?>
     <?php
     /* SAMPLE reviews: replace each with a real customer review before going live */
     $gr_list = array(
-        array( 'Wanjiku Mwangi',  'Medical Director, Lakeview Clinic, Nairobi',   'Travotech supplied our patient monitors and pulse oximeters in Nairobi within two days. The equipment is genuine, well packaged and came with clear guidance on setup.', 'WM', '#4285F4' ),
-        array( 'Brian Otieno',    'Lab Manager, Kisumu Diagnostics',              'We bought a laboratory centrifuge and microscope from Travotech. Fair prices, honest advice and quick delivery to Kisumu. Our lab team is very happy.', 'BO', '#EA4335' ),
+        array( 'Wanjiku Mwangi',  'Medical Director, Lakeview Clinic, Nairobi',   'Ndaki Pharmacy supplied our patient monitors and pulse oximeters in Nairobi within two days. The equipment is genuine, well packaged and came with clear guidance on setup.', 'WM', '#4285F4' ),
+        array( 'Brian Otieno',    'Lab Manager, Kisumu Diagnostics',              'We bought a laboratory centrifuge and microscope from Ndaki Pharmacy. Fair prices, honest advice and quick delivery to Kisumu. Our lab team is very happy.', 'BO', '#EA4335' ),
         array( 'Faith Njeri',     'Procurement Officer, Thika Community Hospital', 'Reliable supplier of hospital equipment in Thika. They handled our bulk order of medical consumables professionally and the invoice matched the quote exactly.', 'FN', '#FBBC05' ),
         array( 'Hassan Abdalla',  'Pharmacist, Mombasa Road Pharmacy',            'Good range of diagnostic devices and glucometers at competitive prices. The support team answered all my questions on WhatsApp the same day.', 'HA', '#34A853' ),
-        array( 'Mercy Chebet',    'Clinical Officer, Nakuru Family Health',       'Excellent after-sale support. Travotech helped us choose the right sterilisation and examination equipment for our clinic in Nakuru, and delivery was on time.', 'MC', '#4285F4' ),
+        array( 'Mercy Chebet',    'Clinical Officer, Nakuru Family Health',       'Excellent after-sale support. Ndaki Pharmacy helped us choose the right sterilisation and examination equipment for our clinic in Nakuru, and delivery was on time.', 'MC', '#4285F4' ),
         array( 'Kevin Kamau',     'Owner, Westlands Medical Laboratory, Nairobi', 'Quality laboratory equipment in Kenya at honest prices. I have ordered three times and every item arrived exactly as described. Highly recommended.', 'KK', '#EA4335' ),
     );
     ?>
     <section class="hp-sec alt gr-sec" aria-labelledby="hp-rev-h">
         <div class="hp-wrap">
             <div class="hp-head">
-                <h2 id="hp-rev-h">What Hospitals, Clinics &amp; Laboratories in Kenya Say About Travotech</h2>
+                <h2 id="hp-rev-h">What Hospitals, Clinics &amp; Laboratories in Kenya Say About Ndaki Pharmacy</h2>
                 <p>Trusted laboratory and hospital equipment supplier serving Nairobi, Thika, Mombasa, Nakuru, Kisumu and the rest of Kenya.</p>
             </div>
             <div class="gr-slider" id="hpGr" aria-roledescription="carousel" aria-label="Customer reviews">
@@ -742,7 +742,7 @@ if ( $ofr_on ) : ?>
         <div class="hp-wrap">
             <div>
                 <h2 id="hp-cta-h">Let&rsquo;s Build a Healthier Future Together</h2>
-                <p>Partner with Travotech Agencies for all your laboratory and hospital equipment needs.</p>
+                <p>Partner with Ndaki Pharmacy for all your laboratory and hospital equipment needs.</p>
             </div>
             <a class="hp-btn hp-btn-red" href="<?php echo esc_url( $hp_contact ); ?>"><i class="fa-solid fa-phone" aria-hidden="true"></i> Contact us</a>
         </div>

@@ -1,7 +1,7 @@
 <?php
 /**
- * Travotech Agencies - header.php
- * Layout follows the Family Drugmart header, in the Travotech green palette.
+ * Ndaki Pharmacy - header.php
+ * Layout follows the Family Drugmart header, in the Ndaki Pharmacy green palette.
  * Every class is prefixed th- so older CSS cannot clash with it.
  */
 $th_opt = function ( array $keys, $default = '' ) {
@@ -952,8 +952,8 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
 <div class="th-bar">
     <button class="th-burger" id="thBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 
-    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="th-logo" aria-label="Travotech Agencies - Go to homepage">
-        <span class="th-logo-box"><img src="<?php echo esc_url( $th_logo ); ?>" alt="Travotech Agencies" width="160" height="48" loading="eager" decoding="async"></span>
+    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="th-logo" aria-label="Ndaki Pharmacy - Go to homepage">
+        <span class="th-logo-box"><img src="<?php echo esc_url( $th_logo ); ?>" alt="Ndaki Pharmacy" width="160" height="48" loading="eager" decoding="async"></span>
     </a>
 
     <div class="th-search">

@@ -1,8 +1,8 @@
 <?php
 /**
- * Travotech Agencies — footer.php
+ * Ndaki Pharmacy — footer.php
  * Layout and type follow the Leshavin reference footer (Oswald headings, Inter body).
- * Palette is the Travotech green. Everything is prefixed trv- so it cannot clash with older CSS.
+ * Palette is the Ndaki Pharmacy green. Everything is prefixed trv- so it cannot clash with older CSS.
  */
 
 $trv_pick = function ( array $fns, $default ) {
@@ -98,11 +98,11 @@ $trv_social_icons = array(
     'x'         => '<i class="fa-brands fa-x-twitter" aria-hidden="true"></i>',
 );
 $trv_social_labels = array(
-    'facebook'  => 'Travotech Agencies on Facebook',
-    'instagram' => 'Travotech Agencies on Instagram',
-    'tiktok'    => 'Travotech Agencies on TikTok',
-    'linkedin'  => 'Travotech Agencies on LinkedIn',
-    'x'         => 'Travotech Agencies on X',
+    'facebook'  => 'Ndaki Pharmacy on Facebook',
+    'instagram' => 'Ndaki Pharmacy on Instagram',
+    'tiktok'    => 'Ndaki Pharmacy on TikTok',
+    'linkedin'  => 'Ndaki Pharmacy on LinkedIn',
+    'x'         => 'Ndaki Pharmacy on X',
 );
 
 $trv_wa_icon = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
@@ -122,8 +122,8 @@ $trv_fmt_cat = function ( $name ) {
     );
 };
 
-$trv_quote_link = 'https://wa.me/' . $trv_wa . '?text=' . rawurlencode( 'Hello Travotech Agencies, I would like a quote for lab / hospital equipment.' );
-$trv_order_link = 'https://wa.me/' . $trv_wa . '?text=' . rawurlencode( 'Hello Travotech Agencies! I would like to place an order.' );
+$trv_quote_link = 'https://wa.me/' . $trv_wa . '?text=' . rawurlencode( 'Hello Ndaki Pharmacy, I would like a quote for lab / hospital equipment.' );
+$trv_order_link = 'https://wa.me/' . $trv_wa . '?text=' . rawurlencode( 'Hello Ndaki Pharmacy! I would like to place an order.' );
 ?>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -470,7 +470,7 @@ html body .trv-footer .trv-foot-soc i{font-size:1.05rem !important;}
 
       <div class="trv-foot-col trv-foot-brand">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="trv-foot-logo">
-          <span class="trv-foot-logo-img"><img src="<?php echo esc_url( $trv_logo ); ?>" alt="Travotech Agencies Limited — laboratory and hospital supplies in Nairobi, Kenya" width="160" height="52" loading="lazy"></span>
+          <span class="trv-foot-logo-img"><img src="<?php echo esc_url( $trv_logo ); ?>" alt="Ndaki Pharmacy — laboratory and hospital supplies in Nairobi, Kenya" width="160" height="52" loading="lazy"></span>
           <span class="trv-foot-logo-tag">The Home of Laboratory &amp; Hospital Supplies</span>
         </a>
         <p class="trv-foot-desc">Trusted Nairobi supplier of laboratory and hospital equipment, delivered across Kenya.</p>
@@ -559,7 +559,7 @@ html body .trv-footer .trv-foot-soc i{font-size:1.05rem !important;}
 
   <div class="trv-foot-bottom">
     <div class="trv-foot-bottom-inner">
-      <div class="trv-foot-copy">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Travotech Agencies Limited. All rights reserved.</div>
+      <div class="trv-foot-copy">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Ndaki Pharmacy. All rights reserved.</div>
       <div class="trv-foot-credit">
         Designed and Developed By <a href="https://devnovatech.co.ke/" target="_blank" rel="noopener noreferrer">DevNovaTech Software Developers</a>
       </div>
@@ -571,7 +571,7 @@ html body .trv-footer .trv-foot-soc i{font-size:1.05rem !important;}
   </div>
 </footer>
 
-<a href="<?php echo esc_url( $trv_order_link ); ?>" class="trv-fab-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat with Travotech Agencies on WhatsApp">
+<a href="<?php echo esc_url( $trv_order_link ); ?>" class="trv-fab-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat with Ndaki Pharmacy on WhatsApp">
   <span class="trv-fab-tip">Chat on WhatsApp</span>
   <?php echo $trv_wa_icon; ?>
 </a>

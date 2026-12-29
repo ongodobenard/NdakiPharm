@@ -1,6 +1,6 @@
 <?php
 /**
- * Travotech Agencies — fonts and local SEO.
+ * Ndaki Pharmacy — fonts and local SEO.
  * Titles, descriptions, social tags and LocalBusiness schema are only added when no SEO
  * plugin (Yoast, Rank Math, All in One SEO, SEOPress) is active.
  */
@@ -37,7 +37,7 @@ function trv_seo_plugin_active() {
 }
 
 function trv_seo_meta() {
-    $brand = 'Travotech Agencies';
+    $brand = 'Ndaki Pharmacy';
 
     if ( is_front_page() ) {
         return array(
@@ -134,7 +134,7 @@ if ( ! trv_seo_plugin_active() ) {
         echo '<meta name="description" content="' . esc_attr( $m['desc'] ) . '">' . "\n";
         echo '<meta property="og:locale" content="en_KE">' . "\n";
         echo '<meta property="og:type" content="' . esc_attr( $type ) . '">' . "\n";
-        echo '<meta property="og:site_name" content="Travotech Agencies">' . "\n";
+        echo '<meta property="og:site_name" content="Ndaki Pharmacy">' . "\n";
         echo '<meta property="og:title" content="' . esc_attr( $m['title'] ) . '">' . "\n";
         echo '<meta property="og:description" content="' . esc_attr( $m['desc'] ) . '">' . "\n";
         echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
@@ -166,7 +166,7 @@ if ( ! trv_seo_plugin_active() ) {
         $schema = array(
             '@context'    => 'https://schema.org',
             '@type'       => array( 'LocalBusiness', 'Store' ),
-            'name'        => 'Travotech Agencies Limited',
+            'name'        => 'Ndaki Pharmacy',
             'url'         => home_url( '/' ),
             'description' => 'Affordable, professional laboratory and hospital equipment supplier in Nairobi, serving Thika and all of Kenya.',
             'telephone'   => '+254720737151',

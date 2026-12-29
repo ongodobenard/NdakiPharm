@@ -18,8 +18,8 @@ $ct_social = array(
 );
 $ct_branches = array(
     array( 'Head Office - Kahawa Sukari', 'Kahawa Sukari, Bungoma Road, Bungoma Close - Gate No.4', '0720737151', 'Kahawa Sukari, Bungoma Road, Bungoma Close, Nairobi, Kenya' ),
-    array( 'Travotech Nairobi', 'Tom Mboya Street - Nyambene House, 1st floor, meters away from Afya Centre', '0729080053', 'Nyambene House, Tom Mboya Street, Nairobi, Kenya' ),
-    array( 'Travotech Meru', 'Tom Mboya Street, Meru Town, directly opposite Post Bank Meru / YETU Sacco', '0725282453', 'Tom Mboya Street, Meru Town, Kenya' ),
+    array( 'Ndaki Pharmacy Nairobi', 'Tom Mboya Street - Nyambene House, 1st floor, meters away from Afya Centre', '0729080053', 'Nyambene House, Tom Mboya Street, Nairobi, Kenya' ),
+    array( 'Ndaki Pharmacy Meru', 'Tom Mboya Street, Meru Town, directly opposite Post Bank Meru / YETU Sacco', '0725282453', 'Tom Mboya Street, Meru Town, Kenya' ),
 );
 $img = esc_url( get_template_directory_uri() ) . '/assets/js/images/';
 $ct_bg  = 'contact.png';  /* hero background */
@@ -54,16 +54,16 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['ct_submit'] ) ) {
 
 if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) ) {
     add_filter( 'pre_get_document_title', function () {
-        return 'Contact Travotech Agencies | Medical & Laboratory Equipment Nairobi';
+        return 'Contact Ndaki Pharmacy | Medical & Laboratory Equipment Nairobi';
     } );
     add_action( 'wp_head', function () {
-        echo '<meta name="description" content="' . esc_attr( 'Contact Travotech Agencies in Nairobi, Kenya for laboratory analyzers, hospital beds, patient monitors, reagents and medical supplies. Call, WhatsApp, email or visit our Nairobi, Kahawa Sukari and Meru offices.' ) . '">' . "\n";
+        echo '<meta name="description" content="' . esc_attr( 'Contact Ndaki Pharmacy in Nairobi, Kenya for laboratory analyzers, hospital beds, patient monitors, reagents and medical supplies. Call, WhatsApp, email or visit our Nairobi, Kahawa Sukari and Meru offices.' ) . '">' . "\n";
     }, 1 );
 }
 get_header();
 ?>
 <script type="application/ld+json">
-<?php echo wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'LocalBusiness', 'name' => 'Travotech Agencies Limited', 'url' => home_url( '/' ), 'telephone' => '+254' . substr( $ct_phone2, 1 ), 'email' => $ct_email2, 'address' => array( '@type' => 'PostalAddress', 'streetAddress' => 'Nyambene House, Tom Mboya Street', 'addressLocality' => 'Nairobi', 'addressCountry' => 'KE' ) ), JSON_UNESCAPED_SLASHES ); ?>
+<?php echo wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'LocalBusiness', 'name' => 'Ndaki Pharmacy', 'url' => home_url( '/' ), 'telephone' => '+254' . substr( $ct_phone2, 1 ), 'email' => $ct_email2, 'address' => array( '@type' => 'PostalAddress', 'streetAddress' => 'Nyambene House, Tom Mboya Street', 'addressLocality' => 'Nairobi', 'addressCountry' => 'KE' ) ), JSON_UNESCAPED_SLASHES ); ?>
 </script>
 
 <style>
@@ -249,7 +249,7 @@ html body main.ct .ct-people-m img{width:135% !important;margin-left:-17.5% !imp
 <div class="ct-band-bg"><img src="<?php echo $img . $ct_bg; ?>" alt="" width="1672" height="941" fetchpriority="high"></div>
 <div class="ct-band-in">
 <div class="ct-txt">
-<h1>Contact Us <small>Travotech Agencies, Medical &amp; Laboratory Equipment Supplier in Nairobi, Kenya</small></h1>
+<h1>Contact Us <small>Ndaki Pharmacy, Medical &amp; Laboratory Equipment Supplier in Nairobi, Kenya</small></h1>
 <p class="ct-sub">We&rsquo;re here to support your healthcare needs.</p>
 <p>Get in touch for quotes, product inquiries, delivery and after-sales support on laboratory analyzers, hospital beds, patient monitors, reagents and medical supplies across Kenya. Our team is always ready to help.</p>
 <span class="ct-band-line"></span>
@@ -258,7 +258,7 @@ html body main.ct .ct-people-m img{width:135% !important;margin-left:-17.5% !imp
 </div>
 </div>
 
-<div class="ct-people-d"><img src="<?php echo $img . $ct_ppl; ?>" alt="Travotech Agencies healthcare team ready to help customers in Nairobi, Kenya" width="500" height="600" loading="lazy"></div>
+<div class="ct-people-d"><img src="<?php echo $img . $ct_ppl; ?>" alt="Ndaki Pharmacy healthcare team ready to help customers in Nairobi, Kenya" width="500" height="600" loading="lazy"></div>
 
 <div class="ct-cards-wrap" id="send">
 <div class="ct-cards">
@@ -281,7 +281,7 @@ html body main.ct .ct-people-m img{width:135% !important;margin-left:-17.5% !imp
 <div class="ct-title"><i class="fa-solid fa-phone" aria-hidden="true"></i><h2>Our Contact Details</h2></div>
 <div class="ct-det"><i class="fa-solid fa-phone" aria-hidden="true"></i><div><b>Phone / WhatsApp</b><a href="tel:+254<?php echo esc_attr( substr( $ct_phone1, 1 ) ); ?>"><?php echo esc_html( $ct_phone1 ); ?></a><a href="tel:+254<?php echo esc_attr( substr( $ct_phone2, 1 ) ); ?>"><?php echo esc_html( $ct_phone2 ); ?></a></div></div>
 <div class="ct-det"><i class="fa-solid fa-envelope" aria-hidden="true"></i><div><b>Email Us</b><a href="mailto:<?php echo esc_attr( $ct_email1 ); ?>"><?php echo esc_html( $ct_email1 ); ?></a><a href="mailto:<?php echo esc_attr( $ct_email2 ); ?>"><?php echo esc_html( $ct_email2 ); ?></a></div></div>
-<div class="ct-det"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><b>Our Location</b><span>Travotech Nairobi, Tom Mboya Street, Nyambene House, 1st floor, Nairobi, Kenya</span></div></div>
+<div class="ct-det"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><b>Our Location</b><span>Ndaki Pharmacy Nairobi, Tom Mboya Street, Nyambene House, 1st floor, Nairobi, Kenya</span></div></div>
 <?php $ct_have = array_filter( $ct_social, function ( $s ) { return '' !== $s[2]; } ); ?>
 <?php if ( $ct_have ) : ?>
 <div class="ct-follow"><b>Follow Us</b><div class="ct-soc">
@@ -298,8 +298,8 @@ html body main.ct .ct-people-m img{width:135% !important;margin-left:-17.5% !imp
 <div class="ct-lower">
 
 <div class="ct-map">
-<div class="ct-map-tag"><b>Travotech Nairobi</b><span>Nyambene House, Tom Mboya Street</span><a href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo rawurlencode( 'Nyambene House, Tom Mboya Street, Nairobi, Kenya' ); ?>" target="_blank" rel="noopener">View larger map</a></div>
-<iframe title="Map of Travotech Nairobi, Nyambene House, Tom Mboya Street" src="https://www.google.com/maps?q=<?php echo rawurlencode( 'Nyambene House, Tom Mboya Street, Nairobi, Kenya' ); ?>&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<div class="ct-map-tag"><b>Ndaki Pharmacy Nairobi</b><span>Nyambene House, Tom Mboya Street</span><a href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo rawurlencode( 'Nyambene House, Tom Mboya Street, Nairobi, Kenya' ); ?>" target="_blank" rel="noopener">View larger map</a></div>
+<iframe title="Map of Ndaki Pharmacy Nairobi, Nyambene House, Tom Mboya Street" src="https://www.google.com/maps?q=<?php echo rawurlencode( 'Nyambene House, Tom Mboya Street, Nairobi, Kenya' ); ?>&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </div>
 
 <div class="ct-cta">

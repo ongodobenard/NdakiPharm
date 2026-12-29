@@ -1,6 +1,6 @@
 <?php
 /**
- * Travotech Agencies - archive-product.php (Shop + category pages)
+ * Ndaki Pharmacy - archive-product.php (Shop + category pages)
  * Classes are prefixed sh- so older CSS cannot clash. Uses theme variables from header.php.
  */
 get_header();
@@ -416,7 +416,7 @@ if ( is_wp_error( $sh_cats ) ) { $sh_cats = array(); }
 <main class="sh" id="main">
 
     <section class="sh-hero" aria-labelledby="sh-h1">
-        <img src="<?php echo esc_url( $sh_hero ); ?>" alt="Laboratory and hospital equipment on sale at Travotech Agencies" width="1600" height="400" fetchpriority="high" decoding="async">
+        <img src="<?php echo esc_url( $sh_hero ); ?>" alt="Laboratory and hospital equipment on sale at Ndaki Pharmacy" width="1600" height="400" fetchpriority="high" decoding="async">
         <div class="sh-hero-in">
             <div class="sh-hero-box">
                 <h1 id="sh-h1"><?php echo esc_html( $sh_title ); ?></h1>
@@ -488,7 +488,7 @@ if ( is_wp_error( $sh_cats ) ) { $sh_cats = array(); }
             </div>
 			<div class="sh-widget sh-promo">
                 <div class="sh-promo-img">
-                    <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/js/images/homebg2.png" alt="Laboratory and hospital equipment supplier in Kenya - Travotech" loading="lazy" width="600" height="400">
+                    <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/js/images/homebg2.png" alt="Laboratory and hospital equipment supplier in Kenya - Ndaki Pharmacy" loading="lazy" width="600" height="400">
                 </div>
                 <div class="sh-promo-text">
                     <h2 class="sh-wt"><i class="fa-solid fa-flask-vial" aria-hidden="true"></i> Trusted Equipment Supplier in Kenya</h2>
@@ -500,7 +500,7 @@ if ( is_wp_error( $sh_cats ) ) { $sh_cats = array(); }
                 <h2 class="sh-wt"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Quick order</h2>
                 <div class="sh-wb" style="padding:14px 16px 16px;">
                     <p>Can&rsquo;t find what you need? Send us a WhatsApp message.</p>
-                    <a class="sh-btn sh-btn-wa" href="https://wa.me/<?php echo esc_attr( $sh_wa ); ?>?text=<?php echo rawurlencode( "Hello Travotech Agencies, I'm looking for a product and need help." ); ?>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a>
+                    <a class="sh-btn sh-btn-wa" href="https://wa.me/<?php echo esc_attr( $sh_wa ); ?>?text=<?php echo rawurlencode( "Hello Ndaki Pharmacy, I'm looking for a product and need help." ); ?>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a>
                 </div>
             </div>
         </aside>
@@ -551,7 +551,7 @@ if ( is_wp_error( $sh_cats ) ) { $sh_cats = array(); }
                 $oos   = ! $product->is_in_stock();
                 $short = mb_strlen( $pname ) > 30 ? mb_substr( $pname, 0, 30 ) . '...' : $pname;
                 $pshow = $isvar ? (float) $product->get_variation_price( 'min' ) : (float) $pc;
-                $wamsg = rawurlencode( "Hello Travotech Agencies, I'd like to order: *" . $pname . '*' . ( $pc !== '' ? ' - KES ' . number_format( $pshow, 2 ) : '' ) . '. Link: ' . $purl );
+                $wamsg = rawurlencode( "Hello Ndaki Pharmacy, I'd like to order: *" . $pname . '*' . ( $pc !== '' ? ' - KES ' . number_format( $pshow, 2 ) : '' ) . '. Link: ' . $purl );
                 $thumb = get_the_post_thumbnail( $pid, 'woocommerce_thumbnail', array( 'loading' => 'lazy', 'alt' => $pname ) );
                 ?>
                 <article class="sh-card" id="pcard-<?php echo (int) $pid; ?>">

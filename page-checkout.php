@@ -662,7 +662,7 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#22adb0;border-radius
     var grandTotal='';
     var totRow=document.querySelector('.woocommerce-checkout-review-order-table tfoot .order-total .amount');
     if(totRow)grandTotal=totRow.textContent.trim();
-    var msg='Hello Travotech Agencies,\n\nORDER REQUEST\n============================\n\nCUSTOMER DETAILS:\n';
+    var msg='Hello Ndaki Pharmacy,\n\nORDER REQUEST\n============================\n\nCUSTOMER DETAILS:\n';
     msg+='Name: '+fname+' '+lname+'\n';
     if(company)msg+='Company: '+company+'\n';
     msg+='Phone: '+phone+'\nEmail: '+email+'\nAddress: '+addr1+'\n\nORDER ITEMS:\n';

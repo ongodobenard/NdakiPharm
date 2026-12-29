@@ -14,16 +14,16 @@ $refund = home_url( '/return-refund-policy/' ); /* change if your refund page us
 
 if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) ) {
     add_filter( 'pre_get_document_title', function () {
-        return 'Terms & Conditions | Travotech Agencies Kenya';
+        return 'Terms & Conditions | Ndaki Pharmacy Kenya';
     } );
     add_action( 'wp_head', function () {
-        echo '<meta name="description" content="' . esc_attr( 'Read the Travotech Agencies terms and conditions for buying laboratory analyzers, hospital beds, patient monitors, reagents and medical equipment in Kenya.' ) . '">' . "\n";
+        echo '<meta name="description" content="' . esc_attr( 'Read the Ndaki Pharmacy terms and conditions for buying laboratory analyzers, hospital beds, patient monitors, reagents and medical equipment in Kenya.' ) . '">' . "\n";
     }, 1 );
 }
 get_header();
 ?>
 <script type="application/ld+json">
-<?php echo wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => 'Terms and Conditions', 'url' => get_permalink(), 'publisher' => array( '@type' => 'Organization', 'name' => 'Travotech Agencies Limited', 'url' => home_url( '/' ) ) ), JSON_UNESCAPED_SLASHES ); ?>
+<?php echo wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => 'Terms and Conditions', 'url' => get_permalink(), 'publisher' => array( '@type' => 'Organization', 'name' => 'Ndaki Pharmacy', 'url' => home_url( '/' ) ) ), JSON_UNESCAPED_SLASHES ); ?>
 </script>
 
 <style>
@@ -163,7 +163,7 @@ html body main.tm .tm-hero.tm-hero.tm-hero.tm-hero.tm-hero::after{content:none !
 <span class="tm-badge"><i class="fa-solid fa-file-contract" aria-hidden="true"></i> Legal</span>
 <h1>Terms &amp; Conditions for Buying Medical and Laboratory Equipment in Kenya</h1>
 <span class="tm-hero-line"></span>
-<p>These simple terms explain how you can use our website and buy from Travotech Agencies Limited. Please read them before you place an order.</p>
+<p>These simple terms explain how you can use our website and buy from Ndaki Pharmacy. Please read them before you place an order.</p>
 <p class="tm-upd"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Last updated: <?php echo esc_html( $tm_updated ); ?></p>
 </div>
 </div>
@@ -202,7 +202,7 @@ html body main.tm .tm-hero.tm-hero.tm-hero.tm-hero.tm-hero::after{content:none !
 
 <section id="about">
 <h2><i class="fa-solid fa-circle-info" aria-hidden="true"></i> About these terms</h2>
-<p>Travotech Agencies Limited supplies laboratory equipment, patient monitoring, hospital furniture and medical consumables to hospitals, clinics, pharmacies, schools and laboratories across Kenya.</p>
+<p>Ndaki Pharmacy supplies laboratory equipment, patient monitoring, hospital furniture and medical consumables to hospitals, clinics, pharmacies, schools and laboratories across Kenya.</p>
 <p>By using this website or placing an order, you agree to these terms. If you do not agree, please do not use the site or place an order.</p>
 </section>
 
@@ -212,7 +212,7 @@ html body main.tm .tm-hero.tm-hero.tm-hero.tm-hero.tm-hero::after{content:none !
 <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Use the site only for lawful purposes and to find or buy our products.</li>
 <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Give correct information when you contact us or place an order.</li>
 <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Do not try to damage the site, copy its data or interfere with how it works.</li>
-<li><i class="fa-solid fa-circle" aria-hidden="true"></i> All text, images and logos on this site belong to Travotech Agencies or its partners. Please do not copy them without our permission.</li>
+<li><i class="fa-solid fa-circle" aria-hidden="true"></i> All text, images and logos on this site belong to Ndaki Pharmacy or its partners. Please do not copy them without our permission.</li>
 </ul>
 </section>
 

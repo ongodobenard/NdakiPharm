@@ -19,16 +19,16 @@ $shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'sho
 
 if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) ) {
     add_filter( 'pre_get_document_title', function () {
-        return 'Return & Refund Policy | Travotech Agencies Kenya';
+        return 'Return & Refund Policy | Ndaki Pharmacy Kenya';
     } );
     add_action( 'wp_head', function () {
-        echo '<meta name="description" content="' . esc_attr( 'Read the Travotech Agencies return and refund policy for laboratory analyzers, hospital beds, patient monitors, reagents and medical equipment in Kenya, including terms and conditions.' ) . '">' . "\n";
+        echo '<meta name="description" content="' . esc_attr( 'Read the Ndaki Pharmacy return and refund policy for laboratory analyzers, hospital beds, patient monitors, reagents and medical equipment in Kenya, including terms and conditions.' ) . '">' . "\n";
     }, 1 );
 }
 get_header();
 ?>
 <script type="application/ld+json">
-<?php echo wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => 'Return and Refund Policy', 'url' => get_permalink(), 'publisher' => array( '@type' => 'Organization', 'name' => 'Travotech Agencies Limited', 'url' => home_url( '/' ) ) ), JSON_UNESCAPED_SLASHES ); ?>
+<?php echo wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => 'Return and Refund Policy', 'url' => get_permalink(), 'publisher' => array( '@type' => 'Organization', 'name' => 'Ndaki Pharmacy', 'url' => home_url( '/' ) ) ), JSON_UNESCAPED_SLASHES ); ?>
 </script>
 
 <style>
@@ -164,7 +164,7 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 <span class="rp-badge"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Customer policy</span>
 <h1>Return &amp; Refund Policy for Medical and Laboratory Equipment in Kenya</h1>
 <span class="rp-hero-line"></span>
-<p>Buy with confidence from Travotech Agencies Limited. This page explains how returns, refunds and exchanges work for hematology and chemistry analyzers, hospital beds, patient monitors, reagents and other medical supplies, together with our terms and conditions.</p>
+<p>Buy with confidence from Ndaki Pharmacy. This page explains how returns, refunds and exchanges work for hematology and chemistry analyzers, hospital beds, patient monitors, reagents and other medical supplies, together with our terms and conditions.</p>
 <p class="rp-upd"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Last updated: <?php echo esc_html( $rp_updated ); ?></p>
 </div>
 </div>
@@ -202,7 +202,7 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 
 <section id="overview">
 <h2><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Overview</h2>
-<p>Travotech Agencies Limited supplies laboratory equipment, patient monitoring, hospital furniture and medical consumables to hospitals, clinics, pharmacies, schools and laboratories across Kenya. Many of our products are clinical items, so some have stricter return rules to keep patients and staff safe.</p>
+<p>Ndaki Pharmacy supplies laboratory equipment, patient monitoring, hospital furniture and medical consumables to hospitals, clinics, pharmacies, schools and laboratories across Kenya. Many of our products are clinical items, so some have stricter return rules to keep patients and staff safe.</p>
 <p>By placing an order with us you agree to this policy and to the terms and conditions below.</p>
 </section>
 

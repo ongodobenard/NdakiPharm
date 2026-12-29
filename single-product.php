@@ -771,7 +771,7 @@ $spx_star = function ( $n ) { $o = ''; for ( $i = 1; $i <= 5; $i++ ) { $o .= '<i
       var qty      = qtyInput ? Math.max(1, parseInt(qtyInput.value) || 1) : 1;
       var total    = unitP * qty;
 
-      var msg = 'Hello Travotech Agencies,\n\n'
+      var msg = 'Hello Ndaki Pharmacy,\n\n'
               + 'ORDER REQUEST\n'
               + '============================\n\n'
               + 'PRODUCT DETAILS:\n'
