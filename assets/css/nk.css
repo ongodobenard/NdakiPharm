@@ -743,7 +743,7 @@ html body main .nk-wish h2{margin:0 0 6px;color:#fff;font-size:1.45rem;text-alig
 .nk-real::before{content:"";width:1px;height:var(--s);background:#8a9ac0}
 .nk-real svg{width:70px;height:98px;margin-top:-1px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.2))}
 .nk-real.named svg{width:86px;height:120px}
-.nk-real.named{--s:6px!important}
+
 .nk-real svg text{font-family:"Segoe UI",system-ui,sans-serif;paint-order:stroke;stroke:rgba(0,0,0,.3);stroke-width:2px}
 @keyframes nk-swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 /* balloon shape for the greeting card too */
@@ -759,7 +759,7 @@ html body main .nk-wish h2{margin:0 0 6px;color:#fff;font-size:1.45rem;text-alig
 .nk-spray{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .nk-sky{height:96px}
 .nk-real svg{width:40px;height:48px}.nk-real.named svg{width:64px;height:77px}
-.nk-real.named{--s:4px!important}
+
 .nk-stick{display:contents}
 @media(min-width:901px){
 html body .nk-stick{display:block;position:sticky;top:0;z-index:9995}
@@ -784,3 +784,25 @@ html body .nk-wish .nk-wish-b{margin-top:0;height:86px}
 html body .nk-wish .nk-real svg{width:42px;height:50px}
 .nk-real svg{filter:drop-shadow(0 5px 6px rgba(0,0,0,.28))}
 @media(prefers-reduced-motion:reduce){.nk-hang span{animation:none}}
+/* nk-fix-30 */
+/* phones: balloons stay with the header while scrolling */
+@media(max-width:900px){
+html body .nk-stick{display:block;position:sticky;top:0;z-index:9995}
+html body.admin-bar .nk-stick{top:46px}
+html body .nk-stick header.nk-hd{position:relative!important;top:auto!important}
+html body .nk-stick .nk-sky{height:80px}
+html body .nk-stick .nk-real{--s:2px!important}
+html body .nk-stick .nk-real:nth-child(even){--s:9px!important}
+html body .nk-stick .nk-real svg,html body .nk-stick .nk-real.named svg{width:52px;height:62px}
+}
+@media(max-width:600px){html body.admin-bar .nk-stick{top:0}}
+/* card: strings start at the top border */
+html body main .nk-wish>div{padding-top:0}
+html body .nk-wish .nk-hang span::before{height:24px}
+html body .nk-wish .nk-hang span:nth-child(even)::before{height:36px}
+html body .nk-wish .nk-wish-b{height:232px;margin-top:-104px;display:flex;justify-content:space-around;align-items:flex-start}
+html body .nk-wish .nk-hang{height:104px;align-items:flex-start;z-index:5}
+html body .nk-wish .nk-wish-b .nk-real::before{height:var(--s);width:1.5px;background:#c7d3f3}
+html body .nk-wish .nk-wish-b .nk-real{animation-name:nk-sway}
+html body .nk-wish .nk-wish-b .nk-real svg{width:72px;height:86px}
+@keyframes nk-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}

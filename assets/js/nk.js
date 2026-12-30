@@ -218,11 +218,11 @@ window.nkSeason=/[?&]nk_party=on/.test(location.search)||(Date.now()>=Date.UTC(2
   /* a balloon hanging from its knot: string on top, round end down */
   function balloon(color,words,drop,i){
     var id='nkh'+(uid++),one=words.length===1;
-    var text=words.map(function(w,k){return '<text x="50" y="'+(one?100:84+k*20)+'" text-anchor="middle" font-size="'+(one?30:(w.length>5?15:19))+'" font-weight="900" fill="#fff">'+w+'</text>';}).join('');
-    return '<span class="nk-real'+(words.length?' named':'')+'" style="--s:'+drop+'px;animation-delay:'+(-i*0.5)+'s"><svg viewBox="0 20 100 120" aria-hidden="true">'+
+    var text=words.map(function(w,k){return '<text x="50" y="'+(one?100:84+k*20)+'" text-anchor="middle" font-size="'+(one?(w.length>4?22:30):(w.length>5?15:19))+'" font-weight="900" fill="#fff">'+w+'</text>';}).join('');
+    return '<span class="nk-real'+(words.length?' named':'')+'" style="--s:'+drop+'px;animation-delay:'+(-i*0.5)+'s"><svg viewBox="0 19 100 120" aria-hidden="true">'+
       '<defs><radialGradient id="'+id+'" cx="34%" cy="55%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="'+color+'" stop-opacity=".85"/><stop offset=".7" stop-color="'+color+'"/><stop offset="1" stop-color="#2a1038"/></radialGradient></defs>'+
-      '<path transform="rotate(180 50 84)" d="M50 31C22 31 5 53 5 80c0 30 27 53 45 57 18-4 45-27 45-57C95 53 78 31 50 31Z" fill="url(#'+id+')"/>'+
-      '<path d="M50 32l-8-11h16z" fill="'+color+'"/><ellipse cx="27" cy="82" rx="6" ry="14" transform="rotate(-24 27 82)" fill="#fff" opacity=".55"/>'+text+'</svg></span>';
+      '<path d="M50 29C62 29 95 52 95 88C95 116 75 138 50 138C25 138 5 116 5 88C5 52 38 29 50 29Z" fill="url(#'+id+')"/>'+
+      '<path d="M50 31L42 19Q50 23 58 19Z" fill="'+color+'"/><ellipse cx="27" cy="82" rx="6" ry="14" transform="rotate(-24 27 82)" fill="#fff" opacity=".55"/>'+text+'</svg></span>';
   }
   function row(cls,list){
     var d=document.createElement('div');d.className=cls;
@@ -230,14 +230,14 @@ window.nkSeason=/[?&]nk_party=on/.test(location.search)||(Date.now()>=Date.UTC(2
     return d;
   }
 
-  var list=[[C[0],0,8],[C[1],0,18],[C[2],['HAPPY','NEW YEAR'],4],[C[3],0,20],[C[4],0,10],[C[5],['2027'],4],[C[6],0,16],[C[2],0,8],[C[0],0,14]];
-  if(window.innerWidth<700)list=[list[0],list[2],list[3],list[5],list[1]];
+  var list=[[C[1],['NDAKI'],4],[C[0],['CARE'],16],[C[2],['HAPPY'],4],[C[3],['NEW'],18],[C[4],['YEAR'],6],[C[5],['2027'],14],[C[6],['JOY'],4],[C[2],['LOVE'],18],[C[0],['HEALTH'],6]];
+  if(window.innerWidth<700)list=[list[0],list[2],list[3],list[4],list[5]];
   var sky=row('nk-sky',list);sky.setAttribute('role','img');sky.setAttribute('aria-label','Happy New Year 2027');
   var stick=document.createElement('div');stick.className='nk-stick';
   head.parentNode.insertBefore(stick,head);stick.appendChild(sky);stick.appendChild(head);
 
   var wish=document.querySelector('.nk-wish-b');
-  if(wish)wish.innerHTML=row('',[[C[2],0,6],[C[3],0,16],[C[0],0,8],[C[1],0,18],[C[5],0,4],[C[4],0,14]]).innerHTML;
+  if(wish)wish.innerHTML=row('',[[C[2],['HAPPY'],104],[C[3],['NEW'],132],[C[0],['YEAR'],112]]).innerHTML;
 
   function fountain(host,amount){
     if(still||!host)return;
