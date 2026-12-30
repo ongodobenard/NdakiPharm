@@ -169,3 +169,18 @@
   mini.addEventListener('mouseenter',size);mini.addEventListener('focusin',size);
   window.addEventListener('resize',size);size();
 })();
+/* nk-mini-five: show five items, scroll the rest */
+(function(){
+  var mini=document.querySelector('.nk-mini');
+  if(!mini)return;
+  function fit(){
+    var list=mini.querySelector('ul.cart_list');
+    if(!list)return;
+    var li=list.querySelectorAll('li'),h=0;
+    for(var i=0;i<li.length&&i<5;i++)h+=li[i].offsetHeight;
+    var room=window.innerHeight-mini.getBoundingClientRect().bottom-150;
+    list.style.setProperty('max-height',Math.max(120,Math.min(h||300,room))+'px','important');
+  }
+  mini.addEventListener('mouseenter',fit);mini.addEventListener('focusin',fit);
+  new MutationObserver(fit).observe(mini,{childList:true,subtree:true});
+})();

@@ -73,3 +73,15 @@ add_action( 'wp_head', function () {
 
 /* No "Cart updated" bar */
 add_filter( 'woocommerce_add_success', function ( $m ) { return false !== stripos( $m, 'cart updated' ) ? '' : $m; } );
+
+/* Newsletter sign-ups are emailed to the admin address */
+function nk_subscribe() {
+    $back = wp_get_referer() ? wp_get_referer() : home_url( '/' );
+    $email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+    if ( is_email( $email ) && isset( $_POST['nk_sub_nonce'] ) && wp_verify_nonce( $_POST['nk_sub_nonce'], 'nk_sub' )
+        && wp_mail( get_option( 'admin_email' ), 'New newsletter sign-up', $email ) ) $back = add_query_arg( 'subscribed', '1', $back );
+    wp_safe_redirect( $back . '#nk-sub' );
+    exit;
+}
+add_action( 'admin_post_nk_sub', 'nk_subscribe' );
+add_action( 'admin_post_nopriv_nk_sub', 'nk_subscribe' );
