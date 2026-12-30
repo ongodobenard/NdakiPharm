@@ -282,3 +282,58 @@ window.nkSeason=/[?&]nk_party=on/.test(location.search)||(Date.now()>=Date.UTC(2
   if(!window.nkSeason)return;
   var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap';document.head.appendChild(l);
 })();
+/* nk-popup-2027: New Year greeting, once per device, same dates as the card */
+(function(){
+  if(!window.nkSeason||document.querySelector('.cart-page-wrap,.chkp-wrap'))return;
+  var preview=/[?&]nk_party=on/.test(location.search),KEY='nk_newyear_popup_2027';
+  try{if(!preview&&localStorage.getItem(KEY))return;}catch(e){}
+  var logo=document.querySelector('.nk-brand img');
+  if(!logo)return;
+  var base=logo.src.replace(/[^\/]*$/,''),
+      pics=['homehero_bg.webp','jamieson_hero.webp','shophero_bg.webp','pharmacare_healthcare_banner.webp','prescription_hero.webp'],
+      pic=base+pics[Math.random()*pics.length|0],
+      chat=document.querySelector('.nk-chat'),shop=document.querySelectorAll('.nk-bar a')[1],
+      pop=document.createElement('div');
+  var font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap';document.head.appendChild(font);
+  pop.className='nk-np';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-label','Happy New Year');
+  pop.innerHTML='<div class="nk-np-card"><canvas aria-hidden="true"></canvas><div class="nk-np-copy">'+
+    '<div class="nk-np-icons" aria-hidden="true"><i class="fa-solid fa-capsules"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-champagne-glasses"></i><i class="fa-solid fa-heart"></i><i class="fa-solid fa-gift"></i></div>'+
+    '<p class="nk-np-title">Happy New Year</p><p class="nk-np-text">Wishing every Ndaki Pharmacy client a healthy, joyful and prosperous 2027. Thank you for trusting us with your care.</p></div>'+
+    '<div class="nk-np-pic"><img alt=""><div class="nk-np-actions"><a class="w" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a class="s"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a></div></div>'+
+    '<button type="button" aria-label="Close greeting"><i class="fa-solid fa-xmark"></i></button></div>';
+  pop.querySelector('img').src=pic;
+  pop.querySelector('.w').href=chat?chat.href:'https://wa.me/254713864580';
+  pop.querySelector('.s').href=shop?shop.href:'/shop/';
+  var card=pop.querySelector('.nk-np-card'),cv=pop.querySelector('canvas'),x=cv.getContext('2d'),
+      C=['#ffc400','#ff3e9a','#2ecc71','#35c8ff','#ffffff','#9b5cff'],parts=[],W,H,last,raf,timer,closed=false;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function launch(p){p.x=W*[0.2,0.5,0.8][Math.random()*3|0];p.y=H+8;p.vx=rnd(-150,150);p.vy=-Math.sqrt(2*800*H*rnd(0.35,1));p.s=rnd(2,5);p.c=C[Math.random()*C.length|0];p.wait=rnd(0,1.4);}
+  function loop(t){
+    var d=Math.min((t-last)/1000,0.05);last=t;x.clearRect(0,0,W,H);
+    parts.forEach(function(p){
+      if(p.wait>0){p.wait-=d;return;}
+      p.vy+=800*d;p.x+=p.vx*d;p.y+=p.vy*d;
+      if(p.vy>0&&p.y>H+12){launch(p);return;}
+      x.fillStyle=p.c;x.shadowColor=p.c;x.shadowBlur=p.s*3;x.beginPath();x.arc(p.x,p.y,p.s,0,6.283);x.fill();
+    });
+    raf=requestAnimationFrame(loop);
+  }
+  function key(e){if(e.key==='Escape')close();}
+  function close(){
+    if(closed)return;closed=true;clearTimeout(timer);cancelAnimationFrame(raf);document.removeEventListener('keydown',key);
+    pop.classList.remove('on');setTimeout(function(){pop.remove();},450);
+  }
+  function open(){
+    document.body.appendChild(pop);
+    try{if(!preview)localStorage.setItem(KEY,'1');}catch(e){}
+    requestAnimationFrame(function(){
+      pop.classList.add('on');W=cv.width=card.offsetWidth;H=cv.height=card.offsetHeight||420;
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(var i=0;i<80;i++){var p={};launch(p);parts.push(p);}last=performance.now();raf=requestAnimationFrame(loop);}
+    });
+    timer=setTimeout(close,15000);
+  }
+  pop.querySelector('button').addEventListener('click',close);
+  pop.addEventListener('click',function(e){if(e.target===pop)close();});
+  document.addEventListener('keydown',key);
+  var img=new Image();img.onload=img.onerror=function(){setTimeout(open,900);};img.src=pic;
+})();
