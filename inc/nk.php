@@ -50,3 +50,23 @@ function nk_total() {
     return '<span class="nk-total">' . wp_kses_post( $sum ) . '</span>';
 }
 add_filter( 'woocommerce_add_to_cart_fragments', function ( $f ) { $f['span.nk-total'] = nk_total(); return $f; } );
+
+/* Orders and messages must never go to the previous business */
+add_filter( 'wp_mail', function ( $a ) {
+    $mine = get_option( 'admin_email' );
+    $old = '/[A-Za-z0-9._+-]+@travotechagencies\.co\.ke/i';
+    $a['to'] = preg_replace( $old, $mine, $a['to'] );
+    $a['headers'] = preg_replace( $old, $mine, $a['headers'] );
+    $a['message'] = preg_replace( $old, $mine, $a['message'] );
+    return $a;
+}, PHP_INT_MAX );
+
+/* Meta description for product pages when no SEO plugin is active */
+add_action( 'wp_head', function () {
+    if ( ! function_exists( 'is_product' ) || ! is_product() || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) ) return;
+    $post = get_queried_object();
+    $text = $post->post_excerpt ? $post->post_excerpt : $post->post_content;
+    $text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( strip_shortcodes( $text ) ) ) );
+    if ( ! $text ) $text = $post->post_title . ' available from Ndaki Pharmacy in Nairobi.';
+    echo '<meta name="description" content="' . esc_attr( wp_html_excerpt( $text, 155, '...' ) ) . '">' . "\n";
+}, 2 );

@@ -525,3 +525,26 @@ html body main.nk .nk-info h1{font-size:1.3rem}
 html body .nk-buy>.nk-btn{flex:1}
 html body .nk-buy>.nk-green{flex-basis:100%}
 }
+/* nk-cart */
+/* badge sits on the cart icon */
+html body .nk-basket .nk-count{top:-8px;left:calc(50% + 6px);right:auto}
+/* cart and checkout in the Ndaki theme */
+html body .cart-banner,html body .chkp-banner{background:#082a6b!important;padding:18px 4%!important}
+html body .cart-banner::before,html body .cart-banner::after,html body .chkp-banner::before,html body .chkp-banner::after{display:none!important}
+html body .cart-card,html body .cart-totals-card,html body .chkp-card,html body .chkp-summary-card{background:#fff!important;border:1px solid #d5e4fb!important;border-radius:14px!important;box-shadow:none!important;overflow:hidden}
+html body .cart-card-head,html body .chkp-card-head{background:#eef5ff!important;border-bottom:1px solid #d5e4fb!important}
+html body .cart-card-head,html body .cart-card-head *,html body .chkp-card-head *{color:#082a6b!important}
+html body .cart-totals-head,html body .chkp-summary-head{background:#0a55d9!important}
+html body .cart-totals-head *,html body .chkp-summary-head *{color:#fff!important}
+html body .cart-checkout-btn,html body .chkp-place-btn{background:#24913a!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important}
+html body .cart-checkout-btn *,html body .chkp-place-btn *{color:#fff!important}
+html body .qty-wrap,html body .mobile-apply-btn,html body .cart-actions-bar .button{border-radius:10px!important}
+html body .qty-btn{background:#eef5ff!important;color:#0a55d9!important}
+html body .cart-page-wrap input[type=text],html body .chkp-wrap input,html body .chkp-wrap select,html body .chkp-wrap textarea{border-radius:10px!important;font-size:16px!important}
+html body .cart-page-wrap,html body .chkp-wrap{background:#fff!important;max-width:1360px;margin-left:auto!important;margin-right:auto!important}
+html body .mci-name{display:block;padding-right:38px;overflow-wrap:anywhere}
+@media(max-width:600px){
+html body .cart-banner,html body .chkp-banner{padding:12px 14px!important}
+html body .cart-banner h1,html body .chkp-banner h1{font-size:1.25rem!important}
+html body .cart-page-wrap,html body .chkp-wrap{padding-left:10px!important;padding-right:10px!important}
+}

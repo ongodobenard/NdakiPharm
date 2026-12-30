@@ -668,7 +668,7 @@ button[name="update_cart"].cart-changed {
     <!-- ══ LEFT: Cart items ══ -->
     <div class="cart-card">
       <div class="cart-card-head">
-        <span class="dashicons dashicons-cart"></span>
+        <i class="fa-solid fa-cart-shopping"></i>
         <h2>Products in Cart
           <?php if (function_exists('WC') && WC()->cart):
             $cnt = WC()->cart->get_cart_contents_count();
@@ -857,7 +857,7 @@ button[name="update_cart"].cart-changed {
       <?php else: ?>
 
         <div class="cart-empty-box">
-          <div class="cei"><span class="dashicons dashicons-cart"></span></div>
+          <div class="cei"><i class="fa-solid fa-cart-shopping"></i></div>
           <h3>Your cart is empty</h3>
           <p>Looks like you haven't added any products yet.</p>
           <a href="<?php echo esc_url(function_exists('wc_get_page_id') ? get_permalink(wc_get_page_id('shop')) : home_url('/shop')); ?>" class="btn-shop">
@@ -875,7 +875,7 @@ button[name="update_cart"].cart-changed {
       <div class="cart-totals-card">
 
         <div class="cart-totals-head">
-          <span class="dashicons dashicons-calculator"></span>
+          <i class="fa-solid fa-calculator"></i>
           <h2>Cart Totals</h2>
         </div>
 
@@ -925,11 +925,11 @@ button[name="update_cart"].cart-changed {
 
         <div class="cart-pay-note">
           <div class="pn-row nairobi">
-            <span class="dashicons dashicons-location"></span>
+            <i class="fa-solid fa-location-dot"></i>
             <span><strong>Nairobi:</strong> Pay on delivery: Cash</span>
           </div>
           <div class="pn-row county">
-            <span class="dashicons dashicons-warning"></span>
+            <i class="fa-solid fa-triangle-exclamation"></i>
             <span><strong>Other Counties:</strong> Full payment required before dispatch</span>
           </div>
         </div>

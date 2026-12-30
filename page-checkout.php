@@ -353,7 +353,7 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
 <div class="chkp-steps" id="chkp-steps-bar">
   <div class="chkp-steps-inner">
     <div class="chkp-step done">
-      <div class="chkp-step-num"><span class="dashicons dashicons-yes" style="font-size:10px;width:10px;height:10px;"></span></div>
+      <div class="chkp-step-num"><i class="fa-solid fa-check" style="font-size:10px;width:10px;height:10px;"></i></div>
       <span class="chkp-step-lbl">Cart</span>
     </div>
     <div class="chkp-step-line done"></div>
@@ -395,7 +395,7 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
       <!-- YOUR DETAILS (simple) -->
       <div class="chkp-card" id="chkp-card-billing">
         <div class="chkp-card-head">
-          <span class="dashicons dashicons-admin-users"></span>
+          <i class="fa-solid fa-user"></i>
           <h3>Your Details</h3>
         </div>
         <div class="chkp-card-body">
@@ -452,14 +452,14 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
           <!-- Success banner -->
           <div class="chkp-success-banner" id="chkp-success-desktop">
             <div class="chkp-success-banner-title">
-              <span class="dashicons dashicons-yes-alt" style="color:#0a55d9;font-size:18px;width:18px;height:18px;"></span>
+              <i class="fa-solid fa-circle-check" style="color:#0a55d9;font-size:18px;width:18px;height:18px;"></i>
               Order Placed Successfully
             </div>
             <div class="chkp-success-banner-body">
               Your order has been saved and our team will contact you shortly to confirm delivery.<br>
               For urgent enquiries: <a href="https://wa.me/254713864580" target="_blank">WhatsApp +254 720 737 151</a>
               <div class="chkp-success-email-note" id="chkp-email-note-desktop" style="display:none;">
-                <span class="dashicons dashicons-email-alt" style="font-size:13px;width:13px;height:13px;color:#0a55d9;flex-shrink:0;"></span>
+                <i class="fa-solid fa-envelope" style="font-size:13px;width:13px;height:13px;color:#0a55d9;flex-shrink:0;"></i>
                 <span id="chkp-email-note-text-desktop">A confirmation email has been sent to your inbox.</span>
               </div>
               <div><span class="chkp-success-banner-order" id="chkp-order-badge-desktop"></span></div>
@@ -477,11 +477,11 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
             <div class="chkp-or">OR place order on website</div>
             <button type="button" class="chkp-place-btn" id="chkp-place-btn-desktop">
               <span class="cv-spin"></span>
-              <span class="dashicons dashicons-yes-alt" style="font-size:15px;width:15px;height:15px;"></span>
+              <i class="fa-solid fa-circle-check" style="font-size:15px;width:15px;height:15px;"></i>
               <span class="chkp-btn-label">Place Order<small class="chkp-btn-sub">Order via website</small></span>
             </button>
             <a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="chkp-back">
-              <span class="dashicons dashicons-arrow-left-alt" style="font-size:13px;width:13px;height:13px;"></span>
+              <i class="fa-solid fa-arrow-left" style="font-size:13px;width:13px;height:13px;"></i>
               Return to Cart
             </a>
           </div>
@@ -489,7 +489,7 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
           <a href="<?php echo esc_url( function_exists( 'wc_get_page_id' ) ? get_permalink( wc_get_page_id( 'shop' ) ) : home_url( '/shop' ) ); ?>"
              class="chkp-place-btn" id="chkp-continue-desktop"
              style="display:none;text-decoration:none;margin-top:10px;background:#0a55d9;">
-             <span class="dashicons dashicons-cart" style="font-size:14px;width:14px;height:14px;"></span>
+             <i class="fa-solid fa-cart-shopping" style="font-size:14px;width:14px;height:14px;"></i>
              Continue Shopping
           </a>
         </div>
@@ -503,13 +503,13 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
   <div class="chkp-sidebar">
     <div class="chkp-summary-card">
       <div class="chkp-summary-head">
-        <span class="dashicons dashicons-list-view"></span>
+        <i class="fa-solid fa-list"></i>
         <h3 id="chkp-summary-title">Order Summary <?php $cnt = intval( WC()->cart->get_cart_contents_count() ); echo '(' . $cnt . ' item' . ( $cnt !== 1 ? 's' : '' ) . ')'; ?></h3>
       </div>
       <div class="chkp-scroll" id="chkp-scroll"><?php woocommerce_order_review(); ?></div>
       <div class="chkp-pay-note">
-        <div class="chkp-pnr nairobi"><span class="dashicons dashicons-location"></span><span><strong>Nairobi:</strong> Pay on delivery: Cash</span></div>
-        <div class="chkp-pnr county"><span class="dashicons dashicons-warning"></span><span><strong>Other Counties:</strong> Full payment before dispatch</span></div>
+        <div class="chkp-pnr nairobi"><i class="fa-solid fa-location-dot"></i><span><strong>Nairobi:</strong> Pay on delivery: Cash</span></div>
+        <div class="chkp-pnr county"><i class="fa-solid fa-triangle-exclamation"></i><span><strong>Other Counties:</strong> Full payment before dispatch</span></div>
         
       </div>
     </div>
@@ -524,14 +524,14 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
 
     <div class="chkp-success-banner" id="chkp-success-mobile">
       <div class="chkp-success-banner-title">
-        <span class="dashicons dashicons-yes-alt" style="color:#0a55d9;font-size:18px;width:18px;height:18px;"></span>
+        <i class="fa-solid fa-circle-check" style="color:#0a55d9;font-size:18px;width:18px;height:18px;"></i>
         Order Placed Successfully
       </div>
       <div class="chkp-success-banner-body">
         Your order has been saved and our team will contact you shortly to confirm delivery.<br>
         <a href="https://wa.me/254713864580" target="_blank">WhatsApp +254 720 737 151</a>
         <div class="chkp-success-email-note" id="chkp-email-note-mobile" style="display:none;">
-          <span class="dashicons dashicons-email-alt" style="font-size:13px;width:13px;height:13px;color:#0a55d9;flex-shrink:0;"></span>
+          <i class="fa-solid fa-envelope" style="font-size:13px;width:13px;height:13px;color:#0a55d9;flex-shrink:0;"></i>
           <span id="chkp-email-note-text-mobile">A confirmation email has been sent to your inbox.</span>
         </div>
         <div><span class="chkp-success-banner-order" id="chkp-order-badge-mobile"></span></div>
@@ -548,19 +548,19 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
 
     <button type="button" id="chkp-place-btn-mobile" class="chkp-place-btn">
       <span class="cv-spin"></span>
-      <span class="dashicons dashicons-yes-alt" style="font-size:15px;width:15px;height:15px;"></span>
+      <i class="fa-solid fa-circle-check" style="font-size:15px;width:15px;height:15px;"></i>
       <span class="chkp-btn-label">Place Order<small class="chkp-btn-sub">Order via website</small></span>
     </button>
 
     <a href="<?php echo esc_url( function_exists( 'wc_get_page_id' ) ? get_permalink( wc_get_page_id( 'shop' ) ) : home_url( '/shop' ) ); ?>"
        class="chkp-place-btn" id="chkp-continue-mobile"
        style="display:none;text-decoration:none;background:#0a55d9;">
-       <span class="dashicons dashicons-cart" style="font-size:14px;width:14px;height:14px;"></span>
+       <i class="fa-solid fa-cart-shopping" style="font-size:14px;width:14px;height:14px;"></i>
        Continue Shopping
     </a>
 
     <a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="chkp-back">
-      <span class="dashicons dashicons-arrow-left-alt" style="font-size:13px;width:13px;height:13px;"></span>
+      <i class="fa-solid fa-arrow-left" style="font-size:13px;width:13px;height:13px;"></i>
       Return to Cart
     </a>
   </div>
@@ -810,7 +810,7 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
       step2.classList.remove('active');
       step2.classList.add('done');
       var num = step2.querySelector('.chkp-step-num');
-      if(num) num.innerHTML = '<span class="dashicons dashicons-yes" style="font-size:10px;width:10px;height:10px;"></span>';
+      if(num) num.innerHTML = '<i class="fa-solid fa-check" style="font-size:10px;width:10px;height:10px;"></i>';
     }
 
     if(succEl) succEl.scrollIntoView({behavior:'smooth',block:'center'});
