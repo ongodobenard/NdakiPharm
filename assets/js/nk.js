@@ -161,3 +161,11 @@
   var mini=document.querySelector('.nk-mini');
   if(mini&&window.jQuery)mini.addEventListener('mouseenter',function(){jQuery(document.body).trigger('wc_fragment_refresh');});
 })();
+/* nk-mini-room: measure the space left below the header */
+(function(){
+  var mini=document.querySelector('.nk-mini'),box=document.querySelector('.nk-minibox');
+  if(!mini||!box)return;
+  function size(){box.style.setProperty('--nk-room',Math.max(180,window.innerHeight-mini.getBoundingClientRect().bottom-40)+'px');}
+  mini.addEventListener('mouseenter',size);mini.addEventListener('focusin',size);
+  window.addEventListener('resize',size);size();
+})();
