@@ -824,3 +824,19 @@ html body .nk-np .nk-np-card .nk-np-title.nk-np-title:not(#_){margin:4px 0;font-
 @media(max-width:600px){.nk-np-copy{padding:40px 16px 10px}.nk-np-pic img{aspect-ratio:3/2}.nk-np-actions a{flex:1;padding:0 6px}}
 /* use the elegant lettering on the hanging 2027 as well */
 html body .nk-wish .nk-hang.nk-hang span:not(#_):not(.x):not(.y){font-family:"Playfair Display",Georgia,serif!important}
+/* nk-fix-31: compact greeting card */
+@media(max-width:900px){
+html body main.nk section.nk-wish.nk-wish{margin:0 0 20px;padding:4px}
+html body main section.nk-wish.nk-wish>div{position:relative;height:var(--nk-h,180px);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:0 10px 8px;background:linear-gradient(rgba(0,30,80,.87),rgba(0,30,80,.9)),var(--nk-pic,none) center/cover,#001e50}
+html body main .nk-wish.nk-wish .nk-hang{height:auto;margin:0;gap:6px}
+html body main .nk-wish.nk-wish .nk-hang span{font-size:1.9rem;line-height:1.1}
+html body main .nk-wish.nk-wish .nk-hang span::before{height:8px}
+html body main .nk-wish.nk-wish .nk-hang span:nth-child(even)::before{height:16px}
+html body main .nk-wish.nk-wish .nk-wish-b{position:absolute;left:8px;right:8px;top:0;height:auto;margin:0;display:flex;justify-content:space-between;pointer-events:none}
+html body main .nk-wish.nk-wish .nk-wish-b .nk-real{--s:10px!important}
+html body main .nk-wish.nk-wish .nk-wish-b .nk-real:nth-child(2){display:none}
+html body main .nk-wish.nk-wish .nk-wish-b .nk-real svg{width:42px;height:50px}
+html body main .nk-wish.nk-wish h2{margin:4px 0 2px;font-size:1.12rem;line-height:1.2}
+html body main .nk-wish.nk-wish p{margin:0;font-size:.7rem;line-height:1.35;text-align:center}
+html body main .nk-wish.nk-wish p:last-of-type{display:none}
+}

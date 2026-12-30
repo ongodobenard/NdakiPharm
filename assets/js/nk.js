@@ -205,7 +205,7 @@ window.nkSeason=/[?&]nk_party=on/.test(location.search)||(Date.now()>=Date.UTC(2
   var row=wish.querySelector('.nk-wish-b');
   colors.forEach(function(c,i){balloon(row,c,i);});
   var blocks=main.querySelectorAll(':scope > section, :scope > div, :scope > nav, :scope > form');
-  main.insertBefore(wish,blocks[2]||null);
+  main.insertBefore(wish,blocks[1]||null);
 })();
 
 /* nk-party: hanging balloons, fountain and sparkles */
@@ -336,4 +336,16 @@ window.nkSeason=/[?&]nk_party=on/.test(location.search)||(Date.now()>=Date.UTC(2
   pop.addEventListener('click',function(e){if(e.target===pop)close();});
   document.addEventListener('keydown',key);
   var img=new Image();img.onload=img.onerror=function(){setTimeout(open,900);};img.src=pic;
+})();
+/* nk-wish-fit: faint random picture, same height as the delivery card */
+(function(){
+  var box=document.querySelector('.nk-wish>div'),logo=document.querySelector('.nk-brand img');
+  if(!box||!logo)return;
+  var pics=['homehero_bg.webp','jamieson_hero.webp','shophero_bg.webp','prescription_hero.webp','contacthero_bg.webp'];
+  box.style.setProperty('--nk-pic','url("'+logo.src.replace(/[^\/]*$/,'')+pics[Math.random()*pics.length|0]+'")');
+  function fit(){
+    var promo=document.querySelectorAll('.nk-promo')[1];
+    box.style.setProperty('--nk-h',Math.max(176,promo?promo.offsetHeight:180)+'px');
+  }
+  window.addEventListener('load',fit);window.addEventListener('resize',fit);fit();
 })();
