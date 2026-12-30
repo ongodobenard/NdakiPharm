@@ -184,3 +184,25 @@
   mini.addEventListener('mouseenter',fit);mini.addEventListener('focusin',fit);
   new MutationObserver(fit).observe(mini,{childList:true,subtree:true});
 })();
+/* nk-newyear: removes itself from 1 February 2027 */
+(function(){
+  if(new Date()>=new Date(2027,1,1))return;
+  var head=document.querySelector('.nk-hd'),colors=['#ff3b5c','#ffc233','#2ecc71','#2f86ff','#ff5fb3','#9b5cff'];
+  function add(tag,cls,parent){var e=document.createElement(tag);e.className=cls;parent.appendChild(e);return e;}
+  function balloon(parent,c,i){var b=add('i','nk-balloon',parent);b.style.setProperty('--c',c);b.style.animationDelay=(-i*0.6)+'s';return b;}
+  if(head){
+    var g=add('div','nk-garland',head);g.setAttribute('aria-hidden','true');
+    var n=Math.max(10,Math.floor(window.innerWidth/48));
+    for(var i=0;i<n;i++){var l=add('i','nk-bulb',g);l.style.setProperty('--c',colors[i%colors.length]);l.style.animationDelay=(i%6)*0.25+'s';}
+    [0,1,2,3].forEach(function(k){balloon(g,colors[k],k).className+=' p'+k;});
+    add('span','nk-year',g).textContent='Happy New Year 2027';
+  }
+  var main=document.querySelector('main');
+  if(!main)return;
+  var wish=document.createElement('section');wish.className='nk-wish';
+  wish.innerHTML='<div><span class="nk-wish-b"></span><p class="y">2027</p><h2>Happy New Year!</h2><p><b>Ndaki Pharmacy is launching our new online pharmacy.</b></p><p>Wishing you and your family a healthy, joyful year. Thank you for letting us care for you.</p></div>';
+  var row=wish.querySelector('.nk-wish-b');
+  colors.forEach(function(c,i){balloon(row,c,i);});
+  var blocks=main.querySelectorAll(':scope > section, :scope > div, :scope > nav, :scope > form');
+  main.insertBefore(wish,blocks[2]||null);
+})();
