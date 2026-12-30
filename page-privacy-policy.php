@@ -53,13 +53,13 @@ wp_enqueue_style( 'dashicons' );
   text-decoration: underline;
   font-weight: 700;
 }
-.privacy-policy-page .pp-breadcrumb a:hover { color: #b0f4f3; }
+.privacy-policy-page .pp-breadcrumb a:hover { color: #b0c9f4; }
 
 /* ── Content section — bubble stage ─────────────── */
 .privacy-policy-page .pp-content {
   position: relative;
   padding: 60px 5%;
-  background: #e9fbfb;
+  background: #e9f0fb;
   overflow: hidden; /* clips bubbles to this zone only */
   z-index: 1;
 }
@@ -84,17 +84,17 @@ wp_enqueue_style( 'dashicons' );
   -webkit-backdrop-filter: blur(18px);
   padding: 44px 52px;
   border-radius: 20px;
-  border: 1.5px solid rgba(176,244,243,.7);
-  box-shadow: 0 8px 40px rgba(34,173,176,.12), 0 2px 12px rgba(0,0,0,.04);
+  border: 1.5px solid rgba(176,201,244,.7);
+  box-shadow: 0 8px 40px rgba(34,86,176,.12), 0 2px 12px rgba(0,0,0,.04);
 }
 .privacy-policy-page .policy-inner h2 {
   font-family: 'Inter',system-ui,sans-serif;
-  color: #103837;
+  color: #101f38;
   font-size: 1.15rem;
   font-weight: 800;
   margin: 36px 0 10px;
   padding-bottom: 10px;
-  border-bottom: 2px solid #e5fbfb;
+  border-bottom: 2px solid #e5edfb;
 }
 .privacy-policy-page .policy-inner h2:first-of-type { margin-top: 0; }
 .privacy-policy-page .policy-inner p {
@@ -106,9 +106,9 @@ wp_enqueue_style( 'dashicons' );
 }
 .privacy-policy-page .policy-inner .pp-intro {
   font-size: .95rem;
-  color: #103837;
+  color: #101f38;
   font-weight: 600;
-  background: #eefcfc;
+  background: #eef3fc;
   border-left: 4px solid #0a55d9;
   padding: 16px 20px;
   border-radius: 0 10px 10px 0;
@@ -116,7 +116,7 @@ wp_enqueue_style( 'dashicons' );
 }
 .privacy-policy-page .policy-inner .pp-date {
   font-size: .78rem;
-  color: #5bd9d7;
+  color: #5b89d9;
   font-style: italic;
   margin-bottom: 32px;
   display: block;
@@ -130,8 +130,8 @@ wp_enqueue_style( 'dashicons' );
 
 /* ── Contact box ─────────────────────────────────── */
 .privacy-policy-page .policy-inner .pp-contact-box {
-  background: #eefcfc;
-  border: 1.5px solid #b0f4f3;
+  background: #eef3fc;
+  border: 1.5px solid #b0c9f4;
   border-radius: 12px;
   padding: 22px 26px;
   margin-top: 10px;
@@ -389,11 +389,11 @@ wp_enqueue_style( 'dashicons' );
 
   /* ── Bubble colours — theme greens ── */
   const COLORS = [
-    'rgba(34,173,176,BASE)',
-    'rgba(34,173,176,BASE)',
-    'rgba(34,173,176,BASE)',
-    'rgba(176,244,243,BASE)',
-    'rgba(95,217,215,BASE)',
+    'rgba(34,86,176,BASE)',
+    'rgba(34,86,176,BASE)',
+    'rgba(34,86,176,BASE)',
+    'rgba(176,201,244,BASE)',
+    'rgba(95,140,217,BASE)',
   ];
 
   const COUNT   = 18;

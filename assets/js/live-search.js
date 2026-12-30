@@ -4,7 +4,7 @@
 
   /* styles for the dropdown */
   var st=document.createElement('style');
-  st.textContent='.th-search{position:relative}.ls-box{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1.5px solid #d5e4fb;border-radius:10px;box-shadow:0 14px 36px rgba(9,60,60,.22);z-index:99999;overflow:hidden;display:none;font-family:var(--th-fb,Inter,sans-serif);color:#183332}'
+  st.textContent='.th-search{position:relative}.ls-box{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1.5px solid #d5e4fb;border-radius:10px;box-shadow:0 14px 36px rgba(9,28,60,.22);z-index:99999;overflow:hidden;display:none;font-family:var(--th-fb,Inter,sans-serif);color:#182233}'
    +'.ls-box.on{display:block}.ls-list{max-height:min(420px,60vh);overflow-y:auto}'
    +'.ls-item{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid #f2f7ff;text-decoration:none;color:inherit}.ls-item:hover,.ls-item.hl{background:#eef5ff}'
    +'.ls-item img,.ls-ph{width:44px;height:44px;object-fit:contain;background:#f5f9ff;border-radius:6px;flex-shrink:0}'

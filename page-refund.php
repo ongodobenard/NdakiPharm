@@ -32,8 +32,8 @@ get_header();
 </script>
 
 <style>
-.rp{--rp-g:var(--th-g,#0a55d9);--rp-gd:var(--th-gd,#0a55d9);--rp-dk:var(--th-dk,#082a6b);--rp-red:var(--th-red,#d32f2f);--rp-tint:#e6fafa;--rp-line:#cdf1f0;
-font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
+.rp{--rp-g:var(--th-g,#0a55d9);--rp-gd:var(--th-gd,#0a55d9);--rp-dk:var(--th-dk,#082a6b);--rp-red:var(--th-red,#d32f2f);--rp-tint:#e6edfa;--rp-line:#cddaf1;
+font-family:'Inter',system-ui,sans-serif;color:#1d2d48;overflow-x:hidden;}
 .rp *,.rp *::before,.rp *::after{box-sizing:border-box;}
 .rp h1,.rp h2,.rp h3{font-family:var(--th-fh,'Oswald',sans-serif);color:var(--rp-dk);margin:0;line-height:1.2;letter-spacing:.01em;}
 .rp p{margin:0 0 12px;line-height:1.75;font-size:.95rem;}
@@ -49,11 +49,11 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 .rp .rp-hero h1{color:#fff;font-size:clamp(1.7rem,4.4vw,3rem);margin-bottom:14px;}
 .rp-hero-line{display:block;width:70px;height:4px;background:var(--rp-red);border-radius:2px;margin-bottom:16px;}
 .rp .rp-hero p{color:rgba(255,255,255,.9);font-size:clamp(.95rem,1.8vw,1.1rem);margin:0;}
-.rp-upd{margin-top:16px !important;font-size:.85rem !important;color:#90efee !important;}
+.rp-upd{margin-top:16px !important;font-size:.85rem !important;color:#90b3ef !important;}
 
 /* Summary cards */
 .rp-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-34px;position:relative;z-index:3;}
-.rp-sum div{background:#fff;border:1px solid var(--rp-line);border-radius:10px;padding:18px 16px;box-shadow:0 8px 22px rgba(9,60,60,.10);}
+.rp-sum div{background:#fff;border:1px solid var(--rp-line);border-radius:10px;padding:18px 16px;box-shadow:0 8px 22px rgba(9,28,60,.10);}
 .rp-sum i{font-size:1.5rem;color:var(--rp-g);margin-bottom:8px;display:block;}
 .rp-sum b{display:block;font-family:var(--th-fh,'Oswald',sans-serif);font-weight:500;color:var(--rp-dk);font-size:1.02rem;margin-bottom:4px;}
 .rp-sum span{font-size:.85rem;line-height:1.55;display:block;}
@@ -138,7 +138,7 @@ font-family:'Inter',system-ui,sans-serif;color:#1d4847;overflow-x:hidden;}
 .rp-contact{grid-template-columns:repeat(auto-fit,minmax(230px,1fr)) !important;}
 
 /* ---- rp-call: both numbers in one card ---- */
-.rp-contact .rp-call{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #cdf1f0;border-radius:10px;padding:14px;font-weight:600;font-size:.9rem;color:#082a6b;}
+.rp-contact .rp-call{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #cddaf1;border-radius:10px;padding:14px;font-weight:600;font-size:.9rem;color:#082a6b;}
 .rp-contact .rp-call a{display:block;background:none;border:0;border-radius:0;padding:0;color:#082a6b;font-weight:600;text-decoration:none;line-height:1.7;}
 .rp-contact .rp-call a:hover{color:#0a55d9;}
 </style>

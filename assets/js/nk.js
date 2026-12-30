@@ -113,3 +113,25 @@
   }
   r.addEventListener('input',paint);window.addEventListener('resize',paint);paint();
 })();
+/* nk-cart-header: keep the header cart in step with the cart page */
+(function(){
+  var page=document.querySelector('.cart-page-wrap');
+  if(!page)return;
+  var waiting=false;
+  function sync(){
+    waiting=false;
+    var qty={};
+    page.querySelectorAll('input[name$="[qty]"]').forEach(function(i){
+      if(!(i.name in qty)||i.offsetParent!==null)qty[i.name]=parseInt(i.value,10)||0;
+    });
+    var count=Object.keys(qty).reduce(function(a,k){return a+qty[k];},0);
+    var cell=page.querySelector('.cart-totals-table tbody tr:first-child td');
+    var total=cell&&count?cell.textContent.trim():'';
+    document.querySelectorAll('.nk-count').forEach(function(e){if(e.textContent!==String(count))e.textContent=count;});
+    document.querySelectorAll('.nk-total').forEach(function(e){if(e.textContent!==total)e.textContent=total;});
+  }
+  function later(){if(!waiting){waiting=true;setTimeout(sync,60);}}
+  ['input','change','click'].forEach(function(ev){page.addEventListener(ev,later,true);});
+  new MutationObserver(later).observe(page,{childList:true,subtree:true,characterData:true});
+  sync();
+})();

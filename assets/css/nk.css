@@ -548,3 +548,27 @@ html body .cart-banner,html body .chkp-banner{padding:12px 14px!important}
 html body .cart-banner h1,html body .chkp-banner h1{font-size:1.25rem!important}
 html body .cart-page-wrap,html body .chkp-wrap{padding-left:10px!important;padding-right:10px!important}
 }
+/* nk-fix-19 */
+/* round badge that stays clear of the top of the header */
+html body .nk-basket{padding-top:12px}
+html body .nk-basket .nk-count{top:2px;left:calc(50% + 4px);right:auto;min-width:22px;width:auto;height:22px;padding:0 4px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:.68rem;line-height:1}
+/* many colours for category and service icons */
+html body .nk-cats a:nth-child(6n+1) i:not(#_),html body .nk-tile:nth-child(4n+1)>i:not(#_){background:#e53950!important;color:#fff!important}
+html body .nk-cats a:nth-child(6n+2) i:not(#_),html body .nk-tile:nth-child(4n+2)>i:not(#_){background:#e6458f!important;color:#fff!important}
+html body .nk-cats a:nth-child(6n+3) i:not(#_),html body .nk-tile:nth-child(4n+3)>i:not(#_){background:#f08a1d!important;color:#fff!important}
+html body .nk-cats a:nth-child(6n+4) i:not(#_),html body .nk-tile:nth-child(4n)>i:not(#_){background:#7b4bd1!important;color:#fff!important}
+html body .nk-cats a:nth-child(6n+5) i:not(#_){background:#24913a!important}
+html body .nk-cats a:nth-child(6n) i:not(#_){background:#0a55d9!important}
+html body .nk-tile>i{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;font-size:1.5rem}
+/* simple cart and checkout forms */
+html body .chkp-steps{display:none!important}
+html body .chkp-wrap label,html body .cart-page-wrap label{color:#082a6b!important;font-weight:700}
+html body .chkp-wrap input:not([type=radio]):not([type=checkbox]),html body .chkp-wrap select,html body .chkp-wrap textarea,html body .cart-page-wrap input[type=text]{width:100%;border:1px solid #cbd8ee!important;background:#fff!important;color:#082a6b!important;box-shadow:none!important;border-radius:10px!important}
+html body .chkp-wrap input:not([type=radio]):not([type=checkbox]),html body .chkp-wrap select{height:46px}
+html body .chkp-wrap input:focus,html body .chkp-wrap select:focus,html body .chkp-wrap textarea:focus,html body .cart-page-wrap input:focus{border-color:#0a55d9!important;outline:2px solid #d5e4fb}
+html body .qty-wrap,html body .qty-wrap *,html body .cart-actions-bar,html body .cart-actions-bar .button,html body .cart-card *,html body .chkp-card *{border-color:#d5e4fb}
+html body .cart-totals-table th,html body .mci-subtotal-label{color:#082a6b!important}
+@media(max-width:600px){
+html body .chkp-card-body{padding:12px!important}
+html body .chkp-card{margin-bottom:12px!important}
+}
