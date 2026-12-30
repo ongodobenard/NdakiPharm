@@ -677,3 +677,32 @@ html body a.nk-chat b{border-radius:50%!important;animation:nk-ring 1.8s ease-ou
 @media(prefers-reduced-motion:reduce){html body a.nk-chat b{animation:none}}
 /* layered blue waves across the top of the footer */
 html body .nk-ft{background-color:#001e50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'%3E%3Cpath fill='%23062860' d='M130 0H1440V180H1140C960 140 830 50 640 40S300 90 130 70Z'/%3E%3Cpath fill='%23001e50' d='M230 0H880C990 50 1090 110 1210 180H130V70C170 40 200 20 230 0Z'/%3E%3Cpath fill='%23063474' d='M860 0H1440V130C1330 160 1210 150 1100 110S940 30 860 0Z'/%3E%3Cpath fill='%23094289' d='M1000 0H1440V75C1360 112 1250 115 1160 80S1060 30 1000 0Z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:top center;background-size:100% 180px}
+/* nk-fix-25 */
+/* header stays at the top on every screen size */
+html,body{overflow-x:clip!important;overflow-y:visible!important}
+html body header.nk-hd{position:-webkit-sticky!important;position:sticky!important;top:0!important;z-index:9995!important}
+html body.admin-bar header.nk-hd{top:32px!important}
+@media(max-width:782px){html body.admin-bar header.nk-hd{top:46px!important}}
+@media(max-width:600px){html body.admin-bar header.nk-hd{top:0!important}}
+/* footer: smaller, quieter and closer to the mockup */
+html body .nk-ft{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 110' preserveAspectRatio='none'%3E%3Cpath fill='%23032357' d='M60 0H600V100C500 122 420 90 330 55S160 30 60 0Z'/%3E%3Cpath fill='%23062b66' d='M250 0H600V66C530 92 450 80 390 48S310 14 250 0Z'/%3E%3C/svg%3E")!important;background-position:top right!important;background-size:46% 100px!important}
+.nk-wv.top{height:38px}.nk-wv.bottom{height:24px}
+html body .nk-ft-in{max-width:1280px;gap:30px;padding:8px 32px 24px}
+html body .nk-ft h3{font-size:1.05rem;margin-bottom:14px;padding-top:11px}
+html body .nk-ft h3::before{width:36px;height:3px}
+html body .nk-ft h4{font-size:.95rem}
+html body .nk-ft p{font-size:.82rem;line-height:1.6;margin-bottom:12px}
+.nk-ft-id{margin-bottom:12px}.nk-ft-id>span{width:64px;height:64px}.nk-ft-id img{width:52px;height:52px}
+.nk-ft-id strong{font-size:1.25rem}.nk-ft-id small{font-size:.82rem}
+.nk-ft-pill{padding:8px 14px;font-size:.8rem}.nk-ft-pill i{font-size:1rem}
+html body .nk-ft nav>a,html body .nk-ft-contact>a,html body .nk-ft-contact>span{font-size:.83rem;margin-bottom:11px;gap:11px}
+.nk-ft-contact i{width:28px;height:28px;font-size:.75rem}
+.nk-ft-social{gap:8px;padding-bottom:14px;margin-bottom:14px}
+html body .nk-ft .nk-ft-social a{width:34px;height:34px;border-radius:8px!important;font-size:.95rem;background:#e9efff}
+html body .nk-ft form input[type=email],html body .nk-ft form button{height:38px;font-size:.82rem}
+html body .nk-ft-base{max-width:1280px;margin:0 auto;font-size:.76rem;padding-top:12px;padding-bottom:10px}
+@media(max-width:600px){
+html body .nk-ft{background-size:80% 70px!important}
+html body .nk-ft-in{padding:6px 18px 20px}
+html body .nk-ft form input[type=email]{font-size:16px}
+}

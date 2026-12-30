@@ -2,7 +2,7 @@
 /* Contact details: change them here only */
 function nk_info( $k ) {
     $d = array( 'phone' => '+254 713 864 580', 'phone2' => '+254 713 864 580', 'wa' => '254713864580',
-        'email' => 'info@devnovatech.co.ke', 'addr' => 'High Point Plaza, Nairobi', 'hours' => 'Mon-Fri 8am-6pm, Sat 8:30am-1pm' );
+        'email' => 'sales@ndakipharmaceuticals.co.ke', 'addr' => 'High Point Plaza, Nairobi', 'hours' => 'Mon-Fri 8am-6pm, Sat 8:30am-1pm' );
     return $d[ $k ];
 }
 function nk_img( $f ) { return esc_url( get_template_directory_uri() . '/' . ( 'skincare_hero.webp' === $f ? '' : 'assets/js/images/' ) . $f ); }
@@ -85,3 +85,12 @@ function nk_subscribe() {
 }
 add_action( 'admin_post_nk_sub', 'nk_subscribe' );
 add_action( 'admin_post_nopriv_nk_sub', 'nk_subscribe' );
+
+function nk_favicon() {
+    $u = nk_img( 'ndaki_logo.webp' );
+    echo '<link rel="icon" type="image/webp" href="' . $u . '"><link rel="apple-touch-icon" href="' . $u . '">' . "\n";
+}
+remove_action( 'wp_head', 'wp_site_icon', 99 );
+add_action( 'wp_head', 'nk_favicon', 100 );
+add_action( 'admin_head', 'nk_favicon' );
+add_action( 'login_head', 'nk_favicon' );
