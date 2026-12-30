@@ -498,3 +498,30 @@ html body main.nk.nk-rx-page .nk-abanner>div{background:rgba(255,255,255,.64)}
 html body main.nk.nk-rx-page .nk-abanner h1,html body main.nk.nk-rx-page .nk-abanner p{text-shadow:0 0 8px #fff,0 0 3px #fff!important}
 html body main.nk.nk-rx-page .nk-abanner p{font-weight:600}
 }
+/* nk-product */
+html body .nk-basket{display:flex;flex-direction:column;align-items:center;gap:4px}
+.nk-total{font-size:.72rem;font-weight:800;line-height:1;color:#24913a;white-space:nowrap}
+html body.single-product .site-breadcrumb{display:none}
+html body main.nk .nk-crumbs{font-size:.8rem;margin:0 0 12px}.nk-crumbs a{color:#0a55d9;text-decoration:none}
+html body main.nk section.nk-pwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+html body .nk-gallery,html body .nk-info{border:1px solid #d5e4fb;border-radius:14px;background:#fff;padding:22px}
+html body .nk-gallery>img{display:block;width:100%;height:420px;object-fit:contain}
+.nk-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nk-thumbs button{width:70px;height:70px;padding:4px;border:1px solid #d5e4fb;border-radius:10px;background:#fff}.nk-thumbs img{width:100%;height:100%;object-fit:contain}
+.nk-tags a{display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border-radius:20px;background:#eef5ff;color:#0a55d9;font-size:.75rem;font-weight:700;text-decoration:none}
+html body main.nk .nk-info h1{margin:6px 0;font-size:1.7rem;line-height:1.25;color:#082a6b}
+html body .nk-info>.nk-price{font-size:1.6rem;color:#24913a;margin:0 0 6px}
+.nk-stock{font-weight:700;color:#24913a}.nk-stock.out{color:#c0243d}
+.nk-rxnote{background:#fff6e0;border-radius:10px;padding:10px 12px;font-size:.86rem}
+.nk-buy{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+html body .nk-buy input#sp-qty-input{width:80px;height:42px;margin:0;border:1px solid #d5e4fb;border-radius:10px;text-align:center;font-size:16px}
+.nk-assure{list-style:none;display:flex;flex-wrap:wrap;gap:14px;margin:0;padding:14px 0 0;border-top:1px solid #d5e4fb;font-size:.82rem;font-weight:700}.nk-assure i{color:#24913a}
+html body main.nk section.nk-desc{border:1px solid #d5e4fb;border-radius:14px;padding:22px}
+html body main.nk .nk-desc h2{text-align:left}
+@media(max-width:900px){
+html body main.nk section.nk-pwrap{grid-template-columns:minmax(0,1fr)}
+html body .nk-gallery,html body .nk-info{padding:14px}
+html body .nk-gallery>img{height:280px}
+html body main.nk .nk-info h1{font-size:1.3rem}
+html body .nk-buy>.nk-btn{flex:1}
+html body .nk-buy>.nk-green{flex-basis:100%}
+}

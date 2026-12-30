@@ -1,7 +1,7 @@
 <?php
 /* Contact details: change them here only */
 function nk_info( $k ) {
-    $d = array( 'phone' => '+254 769 297 121', 'phone2' => '+254 769 297 121', 'wa' => '254713864580',
+    $d = array( 'phone' => '+254 713 864 580', 'phone2' => '+254 713 864 580', 'wa' => '254713864580',
         'email' => 'info@devnovatech.co.ke', 'addr' => 'High Point Plaza, Nairobi', 'hours' => 'Mon-Fri 8am-6pm, Sat 8:30am-1pm' );
     return $d[ $k ];
 }
@@ -44,3 +44,9 @@ add_action( 'pre_get_posts', function ( $q ) {
 require_once __DIR__ . '/rx.php';
 
 require_once __DIR__ . '/contact.php';
+
+function nk_total() {
+    $sum = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_subtotal() : '';
+    return '<span class="nk-total">' . wp_kses_post( $sum ) . '</span>';
+}
+add_filter( 'woocommerce_add_to_cart_fragments', function ( $f ) { $f['span.nk-total'] = nk_total(); return $f; } );
