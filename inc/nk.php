@@ -70,3 +70,6 @@ add_action( 'wp_head', function () {
     if ( ! $text ) $text = $post->post_title . ' available from Ndaki Pharmacy in Nairobi.';
     echo '<meta name="description" content="' . esc_attr( wp_html_excerpt( $text, 155, '...' ) ) . '">' . "\n";
 }, 2 );
+
+/* No "Cart updated" bar */
+add_filter( 'woocommerce_add_success', function ( $m ) { return false !== stripos( $m, 'cart updated' ) ? '' : $m; } );

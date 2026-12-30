@@ -427,6 +427,11 @@ html body .chkp-scroll::-webkit-scrollbar-thumb{background:#0a55d9;border-radius
 
           </div>
 
+          <div class="chkp-fg nk-notes">
+            <label for="order_comments">Order notes (optional)</label>
+            <textarea name="order_comments" id="order_comments" rows="3" placeholder="Delivery instructions, allergies or anything we should know"></textarea>
+          </div>
+
           <!-- defaults for the fields we no longer ask for -->
           <input type="hidden" name="billing_country" id="billing_country" value="KE">
           

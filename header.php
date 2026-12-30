@@ -911,7 +911,7 @@ html body .hp-trust li{ padding:clamp(12px,1.6vw,18px) 12px !important; }
     <i class="fa-solid fa-magnifying-glass"></i><input type="search" name="s" placeholder="Search medicines, health products..." aria-label="Search products"><input type="hidden" name="post_type" value="product">
     <button type="submit">Search</button></form></div>
   <a class="nk-btn nk-call" href="<?php echo nk_url( 'contact' ); ?>"><i class="fa-solid fa-phone"></i> Contact <i class="fa-solid fa-chevron-right"></i></a>
-  <a class="nk-basket" href="<?php echo function_exists( 'wc_get_cart_url' ) ? esc_url( wc_get_cart_url() ) : '#'; ?>" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><?php echo nk_cart(); ?><?php echo nk_total(); ?></a>
+  <div class="nk-mini"><a class="nk-basket" href="<?php echo function_exists( 'wc_get_cart_url' ) ? esc_url( wc_get_cart_url() ) : '#'; ?>" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><?php echo nk_cart(); ?><?php echo nk_total(); ?></a><div class="nk-minibox"><div class="widget_shopping_cart_content"><?php if ( function_exists( 'woocommerce_mini_cart' ) && WC()->cart ) woocommerce_mini_cart(); ?></div></div></div>
 </header>
 <div class="nk-drawer" id="nkDrawer" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="nk-top"><strong><img src="<?php echo nk_img( 'ndaki_logo.webp' ); ?>" alt="">Ndaki Pharmacy</strong><button type="button" data-nk-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>

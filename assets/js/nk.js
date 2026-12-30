@@ -59,7 +59,7 @@
     var u=new URL(form.action,location.origin);
     if(q.value.trim()){u.searchParams.set('s',q.value.trim());u.searchParams.set('post_type','product');}
     if(cat.value)u.searchParams.set('product_cat',cat.value);
-    if(+range.value<+range.max)u.searchParams.set('max_price',range.value);
+    var low=form.querySelector('[name="min_price"]');if(low&&+low.value>0)u.searchParams.set('min_price',low.value);if(+range.value<+range.max)u.searchParams.set('max_price',range.value);
     return u;
   }
   function load(){
@@ -75,10 +75,10 @@
   }
   function later(){clearTimeout(timer);timer=setTimeout(load,400);}
   q.addEventListener('input',later);
-  range.addEventListener('input',function(){label.textContent='KSh '+(+range.value).toLocaleString('en-KE');later();});
+  
   cat.addEventListener('change',function(){
     var u=new URL(cat.options[cat.selectedIndex].getAttribute('data-url'),location.origin);
-    if(+range.value<+range.max)u.searchParams.set('max_price',range.value);
+    var low=form.querySelector('[name="min_price"]');if(low&&+low.value>0)u.searchParams.set('min_price',low.value);if(+range.value<+range.max)u.searchParams.set('max_price',range.value);
     location.href=u;
   });
   form.addEventListener('submit',function(e){e.preventDefault();clearTimeout(timer);load();});
@@ -134,4 +134,30 @@
   ['input','change','click'].forEach(function(ev){page.addEventListener(ev,later,true);});
   new MutationObserver(later).observe(page,{childList:true,subtree:true,characterData:true});
   sync();
+})();
+/* nk-dual-price: two handles that cannot cross */
+(function(){
+  var box=document.querySelector('.nk-dual');
+  if(!box)return;
+  var lo=box.querySelector('[name="min_price"]'),hi=box.querySelector('[name="max_price"]'),
+      label=document.querySelector('.nk-range b'),form=box.closest('form'),timer;
+  function fmt(v){return 'KSh '+(+v).toLocaleString('en-KE');}
+  function paint(e){
+    if(+lo.value>+hi.value){if(e&&e.target===lo)lo.value=hi.value;else hi.value=lo.value;}
+    box.style.setProperty('--a',(lo.value/lo.max*100)+'%');
+    box.style.setProperty('--b',(hi.value/hi.max*100)+'%');
+    label.textContent=fmt(lo.value)+' to '+fmt(hi.value);
+    lo.style.zIndex=(+lo.value>lo.max/2)?3:2;
+  }
+  function changed(e){
+    paint(e);clearTimeout(timer);
+    timer=setTimeout(function(){form.dispatchEvent(new Event('submit',{cancelable:true}));},400);
+  }
+  lo.addEventListener('input',changed);hi.addEventListener('input',changed);paint();
+})();
+
+/* nk-mini-cart: refresh the list when pointed at */
+(function(){
+  var mini=document.querySelector('.nk-mini');
+  if(mini&&window.jQuery)mini.addEventListener('mouseenter',function(){jQuery(document.body).trigger('wc_fragment_refresh');});
 })();

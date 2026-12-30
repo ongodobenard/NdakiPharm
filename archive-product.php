@@ -41,7 +41,9 @@ $max = isset( $_GET['max_price'] ) && '' !== $_GET['max_price'] ? absint( $_GET[
   <label class="nk-f-cat">Category<select name="product_cat"><option value="" data-url="<?php echo $shop; ?>">All categories</option>
     <?php foreach ( $cats as $c ) echo '<option data-url="' . esc_url( get_term_link( $c ) ) . '" value="' . esc_attr( $c->slug ) . '"' . selected( $current, $c->slug, false ) . '>' . esc_html( $c->name ) . '</option>'; ?></select></label>
   <?php global $wpdb; $top = (float) $wpdb->get_var( "SELECT MAX(max_price) FROM {$wpdb->prefix}wc_product_meta_lookup" ); $top = $top > 0 ? (int) ceil( $top / 500 ) * 500 : 10000; $val = '' === $max ? $top : min( $max, $top ); ?>
-  <label class="nk-range"><span>Price: KSh 0 to <b>KSh <?php echo number_format( $val ); ?></b></span><span class="nk-track"><input type="range" name="max_price" min="0" max="<?php echo $top; ?>" step="50" value="<?php echo $val; ?>"><output>KSh <?php echo number_format( $val ); ?></output></span></label>
+  <?php $low = '' === $min ? 0 : min( $min, $val ); ?>
+  <div class="nk-range"><span>Price: <b>KSh <?php echo number_format( $low ); ?> to KSh <?php echo number_format( $val ); ?></b></span>
+    <div class="nk-dual"><input type="range" name="min_price" aria-label="Minimum price" min="0" max="<?php echo $top; ?>" step="50" value="<?php echo $low; ?>"><input type="range" name="max_price" aria-label="Maximum price" min="0" max="<?php echo $top; ?>" step="50" value="<?php echo $val; ?>"></div></div>
   <input type="hidden" name="post_type" value="product">
   <button class="nk-btn" type="submit"><i class="fa-solid fa-filter"></i> Filter</button>
 </form>
