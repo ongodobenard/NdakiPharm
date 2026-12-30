@@ -754,3 +754,22 @@ html body main .nk-wish h2{margin:0 0 6px;color:#fff;font-size:1.45rem;text-alig
 .nk-real.named svg{width:70px;height:98px}
 }
 @media(prefers-reduced-motion:reduce){.nk-real{animation:none}}
+/* nk-fix-28 */
+.nk-sky,.nk-wish>div{position:relative}
+.nk-spray{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.nk-sky{height:96px}
+.nk-real svg{width:40px;height:48px}.nk-real.named svg{width:64px;height:77px}
+.nk-real.named{--s:4px!important}
+.nk-stick{display:contents}
+@media(min-width:901px){
+html body .nk-stick{display:block;position:sticky;top:0;z-index:9995}
+html body.admin-bar .nk-stick{top:32px}
+html body .nk-stick header.nk-hd{position:relative!important;top:auto!important}
+}
+@media(max-width:700px){.nk-sky{height:96px}.nk-real svg{width:36px;height:43px}.nk-real.named svg{width:60px;height:72px}}
+/* greeting card: hanging balloons and a moving border */
+html body .nk-wish .nk-wish-b{display:flex;justify-content:space-around;align-items:flex-start;height:74px;margin-top:-18px}
+html body .nk-wish .nk-real svg{width:32px;height:38px}
+html body main section.nk-wish{background:linear-gradient(90deg,#ff3b5c,#ffc233,#2ecc71,#2f86ff,#9b5cff,#ff5fb3,#ff3b5c);background-size:300% 100%;animation:nk-border 3s linear infinite;padding:5px;box-shadow:0 8px 24px rgba(8,42,107,.25)}
+.nk-wish::before{display:none!important}
+@keyframes nk-border{from{background-position:0 0}to{background-position:150% 0}}

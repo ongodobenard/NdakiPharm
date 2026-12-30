@@ -206,22 +206,73 @@
   var blocks=main.querySelectorAll(':scope > section, :scope > div, :scope > nav, :scope > form');
   main.insertBefore(wish,blocks[2]||null);
 })();
-/* nk-big-balloons: real balloons between the top bar and the header */
+
+/* nk-party: hanging balloons, fountain and sparkles */
 (function(){
   var head=document.querySelector('.nk-hd');
   if(!head||new Date()>=new Date(2027,1,1))return;
-  var strip=document.createElement('div');strip.className='nk-sky';strip.setAttribute('role','img');strip.setAttribute('aria-label','Happy New Year 2027');
-  var list=[['#2f86ff'],['#ff5fb3'],['#e53950',['HAPPY','NEW YEAR']],['#ffc233'],['#9b5cff'],['#24913a',['2027']],['#ff7a1d'],['#e53950'],['#2f86ff']];
+  var C=['#2f86ff','#ff5fb3','#e53950','#ffb400','#9b5cff','#24913a','#ff7a1d'],uid=0,
+      still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* a balloon hanging from its knot: string on top, round end down */
+  function balloon(color,words,drop,i){
+    var id='nkh'+(uid++),one=words.length===1;
+    var text=words.map(function(w,k){return '<text x="50" y="'+(one?100:84+k*20)+'" text-anchor="middle" font-size="'+(one?30:(w.length>5?15:19))+'" font-weight="900" fill="#fff">'+w+'</text>';}).join('');
+    return '<span class="nk-real'+(words.length?' named':'')+'" style="--s:'+drop+'px;animation-delay:'+(-i*0.5)+'s"><svg viewBox="0 20 100 120" aria-hidden="true">'+
+      '<defs><radialGradient id="'+id+'" cx="34%" cy="55%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="'+color+'" stop-opacity=".85"/><stop offset=".7" stop-color="'+color+'"/><stop offset="1" stop-color="'+color+'"/></radialGradient></defs>'+
+      '<path transform="rotate(180 50 84)" d="M50 31C22 31 5 53 5 80c0 30 27 53 45 57 18-4 45-27 45-57C95 53 78 31 50 31Z" fill="url(#'+id+')"/>'+
+      '<path d="M50 32l-8-11h16z" fill="'+color+'"/><ellipse cx="27" cy="82" rx="6" ry="14" transform="rotate(-24 27 82)" fill="#fff" opacity=".55"/>'+text+'</svg></span>';
+  }
+  function row(cls,list){
+    var d=document.createElement('div');d.className=cls;
+    d.innerHTML=list.map(function(b,i){return balloon(b[0],b[1]||[],b[2],i);}).join('');
+    return d;
+  }
+
+  var list=[[C[0],0,8],[C[1],0,18],[C[2],['HAPPY','NEW YEAR'],4],[C[3],0,20],[C[4],0,10],[C[5],['2027'],4],[C[6],0,16],[C[2],0,8],[C[0],0,14]];
+  if(window.innerWidth<700)list=[list[0],list[2],list[3],list[5],list[1]];
+  var sky=row('nk-sky',list);sky.setAttribute('role','img');sky.setAttribute('aria-label','Happy New Year 2027');
+  var stick=document.createElement('div');stick.className='nk-stick';
+  head.parentNode.insertBefore(stick,head);stick.appendChild(sky);stick.appendChild(head);
+
+  var wish=document.querySelector('.nk-wish-b');
+  if(wish)wish.innerHTML=row('',[[C[2],0,6],[C[3],0,16],[C[0],0,8],[C[1],0,18],[C[5],0,4],[C[4],0,14]]).innerHTML;
+
+  function fountain(host,amount){
+    if(still||!host)return;
+    var cv=document.createElement('canvas'),x=cv.getContext('2d'),W=0,H=0,parts=[],last=0,seen=true;
+    cv.className='nk-spray';cv.setAttribute('aria-hidden','true');host.appendChild(cv);
+    function rnd(a,b){return a+Math.random()*(b-a);}
+    function born(p,first){
+      var g=260,n=[0.14,0.5,0.86][Math.random()*3|0];
+      p.x=W*n+rnd(-20,20);p.y=H+6;p.vy=-Math.sqrt(2*g*H*rnd(0.4,1));p.vx=rnd(-70,70);
+      p.wait=rnd(0,first?2:0.8);p.s=rnd(2.5,5.5);p.c=C[Math.random()*C.length|0];p.k=Math.random()*3|0;p.r=rnd(0,6);
+    }
+    function size(){
+      var w=host.clientWidth,h=host.clientHeight;if(!w||!h||(w===W&&h===H))return;
+      W=w;H=h;var d=Math.min(window.devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+      parts=[];for(var i=0;i<amount;i++){var p={};born(p,true);parts.push(p);}
+    }
+    function star(r){x.beginPath();x.moveTo(0,-r);x.quadraticCurveTo(0,0,r,0);x.quadraticCurveTo(0,0,0,r);x.quadraticCurveTo(0,0,-r,0);x.quadraticCurveTo(0,0,0,-r);x.fill();}
+    function draw(ms){
+      var dt=Math.min((ms-last)/1000,0.05);last=ms;
+      if(seen){size();x.clearRect(0,0,W,H);
+        parts.forEach(function(p){
+          if(p.wait>0){p.wait-=dt;return;}
+          p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=3*dt;
+          if(p.vy>0&&p.y>H+10)born(p);
+          x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.shadowColor=p.c;x.shadowBlur=8;x.globalAlpha=0.65+0.35*Math.sin(p.r*3);
+          if(p.k===0)star(p.s*1.8);else if(p.k===1){x.beginPath();x.arc(0,0,p.s*0.6,0,6.3);x.fill();}else x.fillRect(-1,-p.s,2.2,p.s*2);
+          x.restore();
+        });
+      }
+      requestAnimationFrame(draw);
+    }
+    if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting;}).observe(host);
+    requestAnimationFrame(draw);
+  }
   var small=window.innerWidth<700;
-  if(small)list=[list[0],list[2],list[3],list[5],list[1]];
-  strip.innerHTML=list.map(function(b,i){
-    var words=b[1]||[],big=words.length===1,
-        text=words.map(function(w,k){return '<text x="50" y="'+(big?68:(52+k*19))+'" text-anchor="middle" font-size="'+(big?30:(w.length>5?15:19))+'" font-weight="900" fill="#fff">'+w+'</text>';}).join('');
-    return '<span class="nk-real'+(words.length?' named':'')+'" style="--s:'+[8,18,6,22,12,5,20,9,16][i]+'px;animation-delay:'+(-i*0.5)+'s">'+
-      '<svg viewBox="0 0 100 140" aria-hidden="true"><defs><radialGradient id="nkb'+i+'" cx="34%" cy="28%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="'+b[0]+'" stop-opacity=".85"/><stop offset=".65" stop-color="'+b[0]+'"/><stop offset="1" stop-color="'+b[0]+'" style="filter:brightness(.6)"/></radialGradient></defs>'+
-      '<path d="M50 3C22 3 5 25 5 52c0 30 27 53 45 59 18-6 45-29 45-59C95 25 78 3 50 3Z" fill="url(#nkb'+i+')"/>'+
-      '<path d="M50 109l-7 10h14z" fill="'+b[0]+'"/><path d="M50 119q-8 8 0 14t-2 7" fill="none" stroke="#8a9ac0" stroke-width="1.2"/>'+
-      '<ellipse cx="28" cy="30" rx="7" ry="13" transform="rotate(32 28 30)" fill="#fff" opacity=".6"/>'+text+'</svg></span>';
-  }).join('');
-  head.parentNode.insertBefore(strip,head);
+  fountain(sky,small?18:36);
+  fountain(head,small?14:30);
+  fountain(document.querySelector('.nk-wish>div'),small?40:60);
 })();
