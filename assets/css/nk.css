@@ -736,3 +736,21 @@ html body main .nk-wish p.y{margin:0;font-size:3rem;font-weight:900;line-height:
 html body main .nk-wish h2{margin:0 0 6px;color:#fff;font-size:1.45rem;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.nk-bulb,.nk-balloon,.nk-year,.nk-wish::before{animation:none!important}}
+/* nk-fix-27 */
+.nk-garland .nk-balloon,.nk-garland .nk-year{display:none}
+.nk-sky{display:flex;justify-content:space-around;align-items:flex-start;height:136px;overflow:hidden;background:#eef5ff}
+.nk-real{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:nk-swing 3.2s ease-in-out infinite alternate}
+.nk-real::before{content:"";width:1px;height:var(--s);background:#8a9ac0}
+.nk-real svg{width:70px;height:98px;margin-top:-1px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.2))}
+.nk-real.named svg{width:86px;height:120px}
+.nk-real.named{--s:6px!important}
+.nk-real svg text{font-family:"Segoe UI",system-ui,sans-serif;paint-order:stroke;stroke:rgba(0,0,0,.3);stroke-width:2px}
+@keyframes nk-swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+/* balloon shape for the greeting card too */
+.nk-wish .nk-balloon{width:30px;height:38px;border-radius:50% 50% 50% 50%/44% 44% 56% 56%}
+@media(max-width:700px){
+.nk-sky{height:112px}
+.nk-real svg{width:52px;height:73px}
+.nk-real.named svg{width:70px;height:98px}
+}
+@media(prefers-reduced-motion:reduce){.nk-real{animation:none}}
