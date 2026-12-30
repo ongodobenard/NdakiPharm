@@ -1,3 +1,4 @@
+window.nkSeason=/[?&]nk_party=on/.test(location.search)||(Date.now()>=Date.UTC(2026,11,30,21)&&Date.now()<Date.UTC(2027,1,1,21));
 (function(){
   var d=document.getElementById('nkDrawer');
   function menu(on){ if(d){d.classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';} }
@@ -186,7 +187,7 @@
 })();
 /* nk-newyear: removes itself from 1 February 2027 */
 (function(){
-  if(new Date()>=new Date(2027,1,1))return;
+  if(!window.nkSeason)return;
   var head=document.querySelector('.nk-hd'),colors=['#ff3b5c','#ffc233','#2ecc71','#2f86ff','#ff5fb3','#9b5cff'];
   function add(tag,cls,parent){var e=document.createElement(tag);e.className=cls;parent.appendChild(e);return e;}
   function balloon(parent,c,i){var b=add('i','nk-balloon',parent);b.style.setProperty('--c',c);b.style.animationDelay=(-i*0.6)+'s';return b;}
@@ -200,7 +201,7 @@
   var main=document.querySelector('main');
   if(!main)return;
   var wish=document.createElement('section');wish.className='nk-wish';
-  wish.innerHTML='<div><span class="nk-wish-b"></span><p class="y">2027</p><h2>Happy New Year!</h2><p><b>Ndaki Pharmacy is launching our new online pharmacy.</b></p><p>Wishing you and your family a healthy, joyful year. Thank you for letting us care for you.</p></div>';
+  wish.innerHTML='<div><div class="nk-hang" role="img" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></div><span class="nk-wish-b"></span><h2>Happy New Year!</h2><p><b>Ndaki Pharmacy is launching our new online pharmacy.</b></p><p>Wishing you and your family a healthy, joyful year. Thank you for letting us care for you.</p></div>';
   var row=wish.querySelector('.nk-wish-b');
   colors.forEach(function(c,i){balloon(row,c,i);});
   var blocks=main.querySelectorAll(':scope > section, :scope > div, :scope > nav, :scope > form');
@@ -210,8 +211,8 @@
 /* nk-party: hanging balloons, fountain and sparkles */
 (function(){
   var head=document.querySelector('.nk-hd');
-  if(!head||new Date()>=new Date(2027,1,1))return;
-  var C=['#2f86ff','#ff5fb3','#e53950','#ffb400','#9b5cff','#24913a','#ff7a1d'],uid=0,
+  if(!head||!window.nkSeason)return;
+  var C=['#2f86ff','#ff5fb3','#e53950','#ffb400','#9b5cff','#24913a','#ff7a1d'],S=C.concat(['#ffc400','#ffd84d','#ff2e93','#00c4ff']),uid=0,
       still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* a balloon hanging from its knot: string on top, round end down */
@@ -219,7 +220,7 @@
     var id='nkh'+(uid++),one=words.length===1;
     var text=words.map(function(w,k){return '<text x="50" y="'+(one?100:84+k*20)+'" text-anchor="middle" font-size="'+(one?30:(w.length>5?15:19))+'" font-weight="900" fill="#fff">'+w+'</text>';}).join('');
     return '<span class="nk-real'+(words.length?' named':'')+'" style="--s:'+drop+'px;animation-delay:'+(-i*0.5)+'s"><svg viewBox="0 20 100 120" aria-hidden="true">'+
-      '<defs><radialGradient id="'+id+'" cx="34%" cy="55%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="'+color+'" stop-opacity=".85"/><stop offset=".7" stop-color="'+color+'"/><stop offset="1" stop-color="'+color+'"/></radialGradient></defs>'+
+      '<defs><radialGradient id="'+id+'" cx="34%" cy="55%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="'+color+'" stop-opacity=".85"/><stop offset=".7" stop-color="'+color+'"/><stop offset="1" stop-color="#2a1038"/></radialGradient></defs>'+
       '<path transform="rotate(180 50 84)" d="M50 31C22 31 5 53 5 80c0 30 27 53 45 57 18-4 45-27 45-57C95 53 78 31 50 31Z" fill="url(#'+id+')"/>'+
       '<path d="M50 32l-8-11h16z" fill="'+color+'"/><ellipse cx="27" cy="82" rx="6" ry="14" transform="rotate(-24 27 82)" fill="#fff" opacity=".55"/>'+text+'</svg></span>';
   }
@@ -246,7 +247,7 @@
     function born(p,first){
       var g=260,n=[0.14,0.5,0.86][Math.random()*3|0];
       p.x=W*n+rnd(-20,20);p.y=H+6;p.vy=-Math.sqrt(2*g*H*rnd(0.4,1));p.vx=rnd(-70,70);
-      p.wait=rnd(0,first?2:0.8);p.s=rnd(2.5,5.5);p.c=C[Math.random()*C.length|0];p.k=Math.random()*3|0;p.r=rnd(0,6);
+      p.wait=rnd(0,first?2:0.8);p.s=rnd(3,7);p.c=S[Math.random()*S.length|0];p.k=Math.random()*3|0;p.r=rnd(0,6);
     }
     function size(){
       var w=host.clientWidth,h=host.clientHeight;if(!w||!h||(w===W&&h===H))return;
@@ -261,7 +262,7 @@
           if(p.wait>0){p.wait-=dt;return;}
           p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=3*dt;
           if(p.vy>0&&p.y>H+10)born(p);
-          x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.shadowColor=p.c;x.shadowBlur=8;x.globalAlpha=0.65+0.35*Math.sin(p.r*3);
+          x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.shadowColor=p.c;x.shadowBlur=16;x.globalAlpha=0.65+0.35*Math.sin(p.r*3);
           if(p.k===0)star(p.s*1.8);else if(p.k===1){x.beginPath();x.arc(0,0,p.s*0.6,0,6.3);x.fill();}else x.fillRect(-1,-p.s,2.2,p.s*2);
           x.restore();
         });
@@ -272,7 +273,12 @@
     requestAnimationFrame(draw);
   }
   var small=window.innerWidth<700;
-  fountain(sky,small?18:36);
-  fountain(head,small?14:30);
-  fountain(document.querySelector('.nk-wish>div'),small?40:60);
+  fountain(sky,small?40:110);
+  fountain(head,small?30:90);
+  fountain(document.querySelector('.nk-wish>div'),small?70:90);
+})();
+/* nk-fonts: elegant lettering for the hanging year */
+(function(){
+  if(!window.nkSeason)return;
+  var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap';document.head.appendChild(l);
 })();

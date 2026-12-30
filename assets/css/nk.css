@@ -773,3 +773,14 @@ html body .nk-wish .nk-real svg{width:32px;height:38px}
 html body main section.nk-wish{background:linear-gradient(90deg,#ff3b5c,#ffc233,#2ecc71,#2f86ff,#9b5cff,#ff5fb3,#ff3b5c);background-size:300% 100%;animation:nk-border 3s linear infinite;padding:5px;box-shadow:0 8px 24px rgba(8,42,107,.25)}
 .nk-wish::before{display:none!important}
 @keyframes nk-border{from{background-position:0 0}to{background-position:150% 0}}
+/* nk-fix-29 */
+html body .nk-wish>div{padding-top:0;overflow:hidden}
+.nk-hang{display:flex;justify-content:center;gap:10px;position:relative;z-index:5}
+.nk-hang span{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:nk-swing 2.8s ease-in-out infinite alternate;font-family:"Playfair Display",Georgia,serif!important;font-style:italic;font-weight:800;font-size:3.4rem;line-height:1.15;color:#ffd65a;text-shadow:0 0 6px #fff3b0,0 0 18px rgba(255,196,0,.85),0 3px 0 #9a6a00}
+.nk-hang span::before{content:"";width:2px;height:22px;background:linear-gradient(#fff3b0,#c9930a)}
+.nk-hang span:nth-child(even){animation-delay:-1.4s}
+.nk-hang span:nth-child(even)::before{height:38px}
+html body .nk-wish .nk-wish-b{margin-top:0;height:86px}
+html body .nk-wish .nk-real svg{width:42px;height:50px}
+.nk-real svg{filter:drop-shadow(0 5px 6px rgba(0,0,0,.28))}
+@media(prefers-reduced-motion:reduce){.nk-hang span{animation:none}}
