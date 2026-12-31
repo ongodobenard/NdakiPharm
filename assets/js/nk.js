@@ -349,3 +349,11 @@ window.nkSeason=/[?&]nk_party=on/.test(location.search)||(Date.now()>=Date.UTC(2
   }
   window.addEventListener('load',fit);window.addEventListener('resize',fit);fit();
 })();
+/* nk-wish-place: straight after the hero, with the full greeting */
+(function(){
+  var card=document.querySelector('.nk-wish'),hero=document.querySelector('main .nk-banner,main .nk-shead,main .nk-abanner');
+  if(!card)return;
+  if(hero)hero.parentNode.insertBefore(card,hero.nextSibling);
+  var p=card.querySelectorAll('p');
+  if(p.length)p[p.length-1].textContent='Order genuine medicines, upload your prescription and ask us for delivery. Wishing you and your family a healthy, joyful year. Thank you for letting us care for you. Visit our shop today.';
+})();

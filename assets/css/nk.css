@@ -844,3 +844,12 @@ html body main .nk-wish.nk-wish p:last-of-type{display:none}
 @media(max-width:900px){
 html body main .nk-wish.nk-wish p:last-of-type{display:block;margin-top:3px;font-size:.68rem;line-height:1.35}
 }
+/* nk-fix-33: more text, same height */
+@media(max-width:900px){
+html body main .nk-wish.nk-wish .nk-hang span{font-size:1.65rem}
+html body main .nk-wish.nk-wish .nk-hang span::before{height:6px}
+html body main .nk-wish.nk-wish .nk-hang span:nth-child(even)::before{height:12px}
+html body main .nk-wish.nk-wish h2{font-size:1.02rem;margin:2px 0 1px}
+html body main .nk-wish.nk-wish p{font-size:.66rem;line-height:1.3}
+html body main .nk-wish.nk-wish p:last-of-type{display:block;margin-top:2px;font-size:.63rem;line-height:1.3}
+}
