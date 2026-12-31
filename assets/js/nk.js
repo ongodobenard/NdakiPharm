@@ -201,7 +201,7 @@ window.nkSeason=/[?&]nk_party=on/.test(location.search)||(Date.now()>=Date.UTC(2
   var main=document.querySelector('main');
   if(!main)return;
   var wish=document.createElement('section');wish.className='nk-wish';
-  wish.innerHTML='<div><div class="nk-hang" role="img" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></div><span class="nk-wish-b"></span><h2>Happy New Year!</h2><p><b>Ndaki Pharmacy is launching our new online pharmacy.</b></p><p>Wishing you and your family a healthy, joyful year. Thank you for letting us care for you.</p></div>';
+  wish.innerHTML='<div><div class="nk-hang" role="img" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></div><span class="nk-wish-b"></span><h2>Happy New Year!</h2><p><b>Ndaki Pharmacy is launching our new online pharmacy.</b></p><p>Order genuine medicines, upload your prescription and ask us for delivery. Wishing you and your family a healthy, joyful year. Thank you for letting us care for you.</p></div>';
   var row=wish.querySelector('.nk-wish-b');
   colors.forEach(function(c,i){balloon(row,c,i);});
   var blocks=main.querySelectorAll(':scope > section, :scope > div, :scope > nav, :scope > form');

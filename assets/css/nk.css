@@ -840,3 +840,7 @@ html body main .nk-wish.nk-wish h2{margin:4px 0 2px;font-size:1.12rem;line-heigh
 html body main .nk-wish.nk-wish p{margin:0;font-size:.7rem;line-height:1.35;text-align:center}
 html body main .nk-wish.nk-wish p:last-of-type{display:none}
 }
+/* nk-fix-32: show the second sentence inside the same height */
+@media(max-width:900px){
+html body main .nk-wish.nk-wish p:last-of-type{display:block;margin-top:3px;font-size:.68rem;line-height:1.35}
+}
